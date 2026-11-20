@@ -82,7 +82,7 @@ const AILoader = ({ realProgress }) => {
         {/* Animated AI Brain Icon */}
         <div className="ai-loader-icon-wrap">
           <div className="ai-loader-pulse">
-            <Search color="#ffffff" size={32} />
+            <Search color="#2563eb" size={18} />
           </div>
         </div>
 
@@ -622,13 +622,13 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
         {hasSearched && videos.length === 0 && !loading && (
           <div className="discovery-suggestions-box">
             <div className="d-flex align-items-center gap-2 mb-2">
-              <AlertCircle size={20} color="#ef4444" />
+              <AlertCircle size={18} color="#85242B" />
               <h5
                 style={{
                   margin: 0,
-                  fontSize: "1rem",
+                  fontSize: "0.88rem",
                   fontWeight: "700",
-                  color: "#ef4444",
+                  color: "#85242B",
                 }}
               >
                 No videos found for &quot;{filters.query}&quot;
@@ -706,16 +706,16 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
                 <div style={{ marginTop: "14px" }}>
                   <div
                     style={{
-                      fontSize: "0.85rem",
+                      fontSize: "0.74rem",
                       fontWeight: "600",
-                      color: "var(--text-secondary, #64748b)",
+                      color: "#7a7169",
                       marginBottom: "10px",
                       display: "flex",
                       alignItems: "center",
                       gap: "6px",
                     }}
                   >
-                    <Sparkles size={15} color="#3b82f6" />
+                    <Sparkles size={14} color="#2563eb" />
                     <span>Suggested Search Keywords</span>
                   </div>
                   <div
@@ -733,7 +733,7 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
                         onClick={() => handleSuggestedQueryClick(label)}
                         className="discovery-suggestion-chip"
                       >
-                        <Search size={13} color="#3b82f6" />
+                        <Search size={13} color="#2563eb" />
                         <span>{label}</span>
                       </button>
                     ))}
@@ -748,10 +748,10 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
                 style={{
                   marginTop: "16px",
                   padding: "14px 18px",
-                  backgroundColor: "var(--card-bg, #ffffff)",
-                  border: "1.5px solid rgba(37, 99, 235, 0.35)",
-                  borderRadius: "12px",
-                  boxShadow: "0 4px 14px rgba(37, 99, 235, 0.1)",
+                  backgroundColor: "#fafaf7",
+                  border: "1px solid #eee1d4",
+                  borderRadius: "6px",
+                  boxShadow: "0 1px 3px rgba(50, 48, 47, 0.03)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
@@ -769,24 +769,26 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
                 >
                   <div
                     style={{
-                      width: "36px",
-                      height: "36px",
-                      borderRadius: "10px",
-                      backgroundColor: "rgba(37, 99, 235, 0.12)",
+                      width: "32px",
+                      height: "32px",
+                      borderRadius: "6px",
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #eee1d4",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
                     }}
                   >
-                    <Database size={18} color="#3b82f6" />
+                    <Database size={16} color="#2563eb" />
                   </div>
                   <div>
                     <div
                       style={{
-                        fontSize: "0.9rem",
-                        fontWeight: "700",
-                        color: "var(--text-primary, #1e293b)",
+                        fontSize: "0.78rem",
+                        fontWeight: "600",
+                        color: "#1d1d1d",
+                        fontFamily: '"Plus Jakarta Sans", sans-serif',
                         marginBottom: "2px",
                       }}
                     >
@@ -796,8 +798,9 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
                     </div>
                     <div
                       style={{
-                        fontSize: "0.775rem",
-                        color: "var(--text-secondary, #94a3b8)",
+                        fontSize: "0.70rem",
+                        color: "#7a7169",
+                        fontFamily: '"Plus Jakarta Sans", sans-serif',
                       }}
                     >
                       You can view and analyze the previously saved videos directly on the YouTube Data page.
@@ -811,22 +814,27 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
-                    gap: "8px",
-                    padding: "8px 16px",
-                    backgroundColor: "#2563eb",
+                    gap: "6px",
+                    padding: "6px 14px",
+                    background: "#2563eb",
                     color: "#ffffff",
                     border: "none",
-                    borderRadius: "10px",
-                    fontSize: "0.85rem",
-                    fontWeight: "600",
+                    borderRadius: "6px",
+                    fontFamily: '"Plus Jakarta Sans", sans-serif',
+                    fontSize: "0.72rem",
+                    fontWeight: "700",
+                    letterSpacing: "0.03em",
+                    textTransform: "uppercase",
                     cursor: "pointer",
-                    boxShadow: "0 2px 8px rgba(37, 99, 235, 0.25)",
-                    transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+                    boxShadow: "0 1px 4px rgba(37, 99, 235, 0.25)",
+                    transition: "all 0.15s ease",
                     whiteSpace: "nowrap",
                   }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = "#1d4ed8"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = "#2563eb"; }}
                 >
                   <span>View in YouTube Data</span>
-                  <ExternalLink size={14} />
+                  <ExternalLink size={12} />
                 </button>
               </div>
             )}

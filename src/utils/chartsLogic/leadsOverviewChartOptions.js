@@ -4,7 +4,7 @@ export const leadsOverviewChartOptions = {
     },
     series: [20, 15, 10, 18, 10, 15, 16, 14, 10],
     labels: ["New", "Contacted", "Qualified", "Working", "Customer", "Proposal", "Leads", "Prograss", "Others"],
-    colors: ["#3454d1", "#1565c0", "#1976d2", "#1e88e5", "#2196f3", "#42a5f5", "#64b5f6", "#90caf9", "#aad6fa"],
+    colors: ["#0C45C2", "#1a56dc", "#2a66e4", "#387F93", "#428EA6", "#86A86C", "#641319", "#85242B", "#7F545B"],
     stroke: {
         width: 0, lineCap: "round"
     },

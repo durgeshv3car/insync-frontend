@@ -8,7 +8,7 @@ export const topCountryClickChartOptions = () => {
         series: [64, 25, 45],
         stroke: { width: 0 },
         legend: { show: !1 },
-        colors: ["#FF9F43", "#DC3545", "#3454D1"],
+        colors: ["#0C45C2", "#641319", "#86A86C"],
         plotOptions: {
             pie: {
                 donut: {

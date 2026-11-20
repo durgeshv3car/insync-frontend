@@ -29,46 +29,19 @@ const fontFalmily = [
 ]
 const ThemeCustomizer = () => {
     const [open, setOpen] = useState(false)
-    const handleNavigationTheme = (type) => {
-        if (type === "dark") {
-            document.documentElement.classList.add("app-navigation-dark");
-            localStorage.setItem("navigationTheme", "dark");
-            document.getElementById("app-navigation-dark").checked = true;
-            document.getElementById("app-navigation-light").checked = false;
-        } else {
-            document.documentElement.classList.remove("app-navigation-dark");
-            localStorage.setItem("navigationTheme", "light");
-            document.getElementById("app-navigation-dark").checked = false;
-            document.getElementById("app-navigation-light").checked = true;
-        }
+    const handleNavigationTheme = () => {
+        document.documentElement.classList.remove("app-navigation-dark");
+        localStorage.setItem("navigationTheme", "light");
     };
 
-    const handleHeaderTheme = (type) => {
-        if (type === "dark") {
-            document.documentElement.classList.add("app-header-dark");
-            localStorage.setItem("headerTheme", "dark");
-            document.getElementById("app-header-dark").checked = true;
-            document.getElementById("app-header-light").checked = false;
-        } else {
-            document.documentElement.classList.remove("app-header-dark");
-            localStorage.setItem("headerTheme", "light");
-            document.getElementById("app-header-dark").checked = false;
-            document.getElementById("app-header-light").checked = true;
-        }
+    const handleHeaderTheme = () => {
+        document.documentElement.classList.remove("app-header-dark");
+        localStorage.setItem("headerTheme", "light");
     };
 
-    const handleSkinTheme = (type) => {
-        if (type === "dark") {
-            document.documentElement.classList.add("app-skin-dark");
-            localStorage.setItem("skinTheme", "dark");
-            document.getElementById("app-skin-dark").checked = true;
-            document.getElementById("app-skin-light").checked = false;
-        } else {
-            document.documentElement.classList.remove("app-skin-dark");
-            localStorage.setItem("skinTheme", "light");
-            document.getElementById("app-skin-dark").checked = false;
-            document.getElementById("app-skin-light").checked = true;
-        }
+    const handleSkinTheme = () => {
+        document.documentElement.classList.remove("app-skin-dark");
+        localStorage.setItem("skinTheme", "light");
     };
 
     const handleFontFamily = (font, id) => {
@@ -137,13 +110,9 @@ const ThemeCustomizer = () => {
                         <div className="position-relative px-3 pb-3 pt-4 mt-3 mb-5 border border-gray-2 theme-options-set">
                             <label className="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label" style={{ top: '-12px' }}>Navigation</label>
                             <div className="row g-2 theme-options-items app-navigation" id="appNavigationList">
-                                <div className="col-6 text-center single-option" onClick={() => handleNavigationTheme("light")}>
+                                <div className="col-12 text-center single-option" onClick={() => handleNavigationTheme()}>
                                     <input type="radio" className="btn-check" name="app-navigation" id="app-navigation-light" defaultValue={1} data-app-navigation="app-navigation-light" defaultChecked />
-                                    <label className="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" htmlFor="app-navigation-light">Light</label>
-                                </div>
-                                <div className="col-6 text-center single-option" onClick={() => handleNavigationTheme("dark")}>
-                                    <input type="radio" className="btn-check" name="app-navigation" id="app-navigation-dark" defaultValue={2} data-app-navigation="app-navigation-dark" />
-                                    <label className="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" htmlFor="app-navigation-dark">Dark</label>
+                                    <label className="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" htmlFor="app-navigation-light">Light Mode</label>
                                 </div>
                             </div>
                         </div>
@@ -152,13 +121,9 @@ const ThemeCustomizer = () => {
                         <div className="position-relative px-3 pb-3 pt-4 mt-3 mb-5 border border-gray-2 theme-options-set mt-5">
                             <label className="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label" style={{ top: '-12px' }}>Header</label>
                             <div className="row g-2 theme-options-items app-header" id="appHeaderList">
-                                <div className="col-6 text-center single-option" onClick={() => handleHeaderTheme("light")}>
+                                <div className="col-12 text-center single-option" onClick={() => handleHeaderTheme()}>
                                     <input type="radio" className="btn-check" name="app-header" id="app-header-light" defaultValue={1} data-app-header="app-header-light" defaultChecked />
-                                    <label className="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" htmlFor="app-header-light">Light</label>
-                                </div>
-                                <div className="col-6 text-center single-option" onClick={() => handleHeaderTheme("dark")}>
-                                    <input type="radio" className="btn-check" name="app-header" id="app-header-dark" defaultValue={2} data-app-header="app-header-dark" />
-                                    <label className="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" htmlFor="app-header-dark">Dark</label>
+                                    <label className="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" htmlFor="app-header-light">Light Mode</label>
                                 </div>
                             </div>
                         </div>
@@ -167,13 +132,9 @@ const ThemeCustomizer = () => {
                         <div className="position-relative px-3 pb-3 pt-4 mt-3 mb-5 border border-gray-2 theme-options-set">
                             <label className="py-1 px-2 fs-8 fw-bold text-uppercase text-muted text-spacing-2 bg-white border border-gray-2 position-absolute rounded-2 options-label" style={{ top: '-12px' }}>Skins</label>
                             <div className="row g-2 theme-options-items app-skin" id="appSkinList">
-                                <div className="col-6 text-center position-relative single-option light-button" onClick={() => handleSkinTheme("light")}>
+                                <div className="col-12 text-center position-relative single-option light-button" onClick={() => handleSkinTheme()}>
                                     <input type="radio" className="btn-check" id="app-skin-light" name="app-skin" defaultValue={1} data-app-skin="app-skin-light" defaultChecked />
-                                    <label className="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" htmlFor="app-skin-light">Light</label>
-                                </div>
-                                <div className="col-6 text-center position-relative single-option dark-button" onClick={() => handleSkinTheme("dark")}>
-                                    <input type="radio" className="btn-check" id="app-skin-dark" name="app-skin" defaultValue={2} data-app-skin="app-skin-dark" />
-                                    <label className="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" htmlFor="app-skin-dark">Dark</label>
+                                    <label className="py-2 fs-9 fw-bold text-dark text-uppercase text-spacing-1 border border-gray-2 w-100 h-100 c-pointer position-relative options-label" htmlFor="app-skin-light">Light Mode</label>
                                 </div>
                             </div>
                         </div>

@@ -35,8 +35,10 @@
 		.card-title {
 			margin-bottom: 0;
 			color: $brand-dark;
-			font-size: $font-16;
-			font-weight: $font-700;
+			font-family: $font-newsreader;
+			font-size: 1.2rem;
+			font-weight: $font-600;
+			letter-spacing: -0.01em;
 
 			+p,
 			+small {

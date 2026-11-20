@@ -16,7 +16,7 @@ export const inquiryChannelChartOption = () => {
                 horizontal: !1
             }
         },
-        colors: ["#283c50", "#3454d1", "#fb8500", "#25b865", "#ffb703"],
+        colors: ["#32302F", "#0C45C2", "#641319", "#86A86C", "#387F93"],
         series: [
             {
                 name: "Leads", data: [4, 5, 4, 6, 3, 4, 5, 4, 6, 3, 4, 5]

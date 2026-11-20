@@ -58,7 +58,7 @@ export const projectStatisticsChartOption = () => {
         legend: {
             show: !1
         },
-        colors: ["#3454d1", "#25b865", "#e49e3d"],
+        colors: ["#0C45C2", "#86A86C", "#641319"],
         dataLabels: {
             enabled: !1
         },

@@ -3,44 +3,13 @@ import React, { useState, useEffect, useMemo } from 'react'
 import useCardTitleActions from '@/hooks/useCardTitleActions'
 import CardLoader from '@/components/shared/CardLoader'
 import { visitorChartOption } from '@/utils/chartsLogic/visitorChartOptionVcr'
+import { FiMaximize2, FiMinimize2 } from 'react-icons/fi'
+import { Activity } from 'lucide-react'
 import dynamic from 'next/dynamic'
 const ReactApexChart = dynamic(() => import('react-apexcharts'), { ssr: false })
 
 const VisitorsChartVcr = ({ dailyReportsData }) => {
-    const [theme, setTheme] = useState(() => {
-        if (typeof document !== "undefined") {
-            return document.documentElement.getAttribute("data-theme") || "light";
-        }
-        return "light";
-    });
-
-    useEffect(() => {
-        const updateTheme = () => {
-            const current = document.documentElement.getAttribute("data-theme") || "light";
-            setTheme(current);
-        };
-        updateTheme();
-
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (
-                    mutation.type === "attributes" &&
-                    mutation.attributeName === "data-theme"
-                ) {
-                    updateTheme();
-                }
-            });
-        });
-
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["data-theme"],
-        });
-
-        return () => observer.disconnect();
-    }, []);
-
-    const chartOptions = visitorChartOption(dailyReportsData, theme);
+    const chartOptions = visitorChartOption(dailyReportsData);
 
     const { totalImpressions, avgVcr } = useMemo(() => {
         const dataArray = Array.isArray(dailyReportsData)
@@ -71,7 +40,7 @@ const VisitorsChartVcr = ({ dailyReportsData }) => {
         return num.toLocaleString();
     };
 
-    const { refreshKey, isRemoved, isExpanded } = useCardTitleActions();
+    const { refreshKey, isRemoved, isExpanded, handleExpand } = useCardTitleActions();
     if (isRemoved) {
         return null;
     }
@@ -79,21 +48,40 @@ const VisitorsChartVcr = ({ dailyReportsData }) => {
     return (
         <div style={{ margin: 0, padding: 0 }}>
             <div className={`card leads-overview chart-analytics-card ${isExpanded ? "card-expand" : ""} ${refreshKey ? "card-loading" : ""}`} style={{ marginBottom: 0 }}>
-                {/* Header: Title & Top Legend */}
+                {/* Header: Title, Top Legend & Expand Button */}
                 <div className="chart-card-header">
-                    <h3 className="chart-card-title">Impression &amp; VCR</h3>
-                    <div className="chart-top-legend">
-                        <span className="chart-top-legend-item">
-                            <span className="chart-legend-dot impressions" />
-                            <span>Impressions</span>
-                        </span>
-                        <span className="chart-top-legend-item">
-                            <svg className="chart-legend-line-icon" width="18" height="12" viewBox="0 0 18 12" fill="none">
-                                <line x1="0" y1="6" x2="18" y2="6" stroke="#10b981" strokeWidth="2" />
-                                <circle cx="9" cy="6" r="3" fill="#ffffff" stroke="#10b981" strokeWidth="2" />
-                            </svg>
-                            <span>VCR (%)</span>
-                        </span>
+                    <div className="table-header-left">
+                        <div className="table-card-icon">
+                            <Activity size={15} />
+                        </div>
+                        <div>
+                            <h3 className="chart-card-title">Impression &amp; VCR</h3>
+                            <p className="chart-card-subtitle">Video completion rate and daily impression delivery</p>
+                        </div>
+                    </div>
+                    <div className="d-flex align-items-center gap-3">
+                        <div className="chart-top-legend">
+                            <span className="chart-top-legend-item">
+                                <span className="chart-legend-dot impressions" />
+                                <span>Impressions</span>
+                            </span>
+                            <span className="chart-top-legend-item">
+                                <svg className="chart-legend-line-icon" width="18" height="12" viewBox="0 0 18 12" fill="none">
+                                    <line x1="0" y1="6" x2="18" y2="6" stroke="#10b981" strokeWidth="2" />
+                                    <circle cx="9" cy="6" r="3" fill="#ffffff" stroke="#10b981" strokeWidth="2" />
+                                </svg>
+                                <span>VCR (%)</span>
+                            </span>
+                        </div>
+                        <button
+                            type="button"
+                            className="chart-expand-btn"
+                            onClick={handleExpand}
+                            title={isExpanded ? "Minimize Graph" : "Expand Graph Fullscreen"}
+                        >
+                            {isExpanded ? <FiMinimize2 size={13} /> : <FiMaximize2 size={13} />}
+                            <span>{isExpanded ? "Minimize" : "Expand"}</span>
+                        </button>
                     </div>
                 </div>
 
@@ -106,11 +94,11 @@ const VisitorsChartVcr = ({ dailyReportsData }) => {
                 {/* Chart Area */}
                 <div className="chart-canvas-wrapper">
                     <ReactApexChart
-                        key={theme}
+                        key={`visitors-chart-vcr-${isExpanded ? "expanded" : "normal"}`}
                         type='area'
                         options={chartOptions}
                         series={chartOptions.series}
-                        height={340}
+                        height={isExpanded ? 580 : 440}
                     />
                 </div>
 

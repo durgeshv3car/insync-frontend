@@ -12,51 +12,20 @@ const ProfileModal = () => {
   const { data: session } = useSession();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
   const wrapperRef = useRef(null);
 
-  useEffect(() => {
-    const getTheme = () => {
-      if (typeof document === "undefined") return false;
-      return document.documentElement.getAttribute("data-theme") === "dark";
-    };
-
-    setIsDark(getTheme());
-
-    const observer = new MutationObserver((mutations) => {
-      for (const mutation of mutations) {
-        if (
-          mutation.type === "attributes" &&
-          mutation.attributeName === "data-theme"
-        ) {
-          setIsDark(getTheme());
-          break;
-        }
-      }
-    });
-
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Theme Colors (Same as DateSection)
+  // Theme Colors (Les Intranquilles Literary Design System)
   const colors = {
-    background: isDark ? "#111827" : "#F8FAFC",
-    secondaryBackground: isDark ? "#1E293B" : "#ffffff",
-    border: isDark ? "#334155" : "#D1D5DB",
-    text: isDark ? "#F8FAFC" : "#111827",
-    secondaryText: isDark ? "#94A3B8" : "#475569",
-    accent: "#2563EB",
-    accentSoft: isDark ? "#1E3A8A" : "#EFF6FF",
-    danger: "#B91C1C",
-    dangerSoft: isDark ? "#450A0A" : "#FEE2E2",
-    shadow: isDark
-      ? "0 20px 40px rgba(0,0,0,.55)"
-      : "0 20px 40px rgba(15,23,42,.12)",
+    background: "#FFFFFF",
+    secondaryBackground: "#F5F5EE",
+    border: "#EEE1D4",
+    text: "#1D1D1D",
+    secondaryText: "#5C5550",
+    accent: "#0C45C2",
+    accentSoft: "#EEE1D4",
+    danger: "#85242B",
+    dangerSoft: "#FDF0F0",
+    shadow: "0 12px 32px rgba(50,48,47,.08)",
   };
 
   let userDetails = {
@@ -104,40 +73,17 @@ const ProfileModal = () => {
     ? userDetails.name.charAt(0).toUpperCase()
     : "U";
 
-  const pillStyles = {
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    cursor: "pointer",
-    border: `1px solid ${colors.border}`,
-    borderRadius: "14px",
-    background: isDark ? "#0F172A" : "#FFFFFF",
-    padding: "10px 16px",
-    transition: "all .25s ease",
-    color: colors.text,
-    userSelect: "none",
-    minWidth: "210px",
-    height: "52px",
-    boxShadow: isDark
-      ? "0 12px 30px rgba(0,0,0,.35)"
-      : "0 10px 25px rgba(15,23,42,.08)",
-  };
-
   const dropdownStyles = {
     display: isOpen ? "block" : "none",
     position: "absolute",
     right: 0,
     top: "calc(100% + 8px)",
-    width: "290px",
-    borderRadius: "16px",
+    width: "270px",
+    borderRadius: "14px",
     overflow: "hidden",
     border: `1px solid ${colors.border}`,
-    background: isDark ? "rgba(15,23,42,.96)" : "rgba(255,255,255,.98)",
-    backdropFilter: "blur(18px)",
-    WebkitBackdropFilter: "blur(18px)",
-    boxShadow: isDark
-      ? "0 30px 60px rgba(0,0,0,.45)"
-      : "0 25px 50px rgba(15,23,42,.12)",
+    background: "#FFFFFF",
+    boxShadow: "0 16px 36px rgba(50,48,47,.12)",
     animation: "dropdown .22s ease",
     zIndex: 9999,
   };
@@ -145,32 +91,27 @@ const ProfileModal = () => {
   const cardStyles = {
     background: colors.secondaryBackground,
     border: `1px solid ${colors.border}`,
-    borderRadius: "12px",
+    borderRadius: "10px",
     padding: "14px",
     transition: ".25s",
   };
 
   const buttonStyles = {
     width: "100%",
-    height: "44px",
-    border: "none",
-    borderRadius: "12px",
-    background: isDark ? "linear-gradient(135deg,#EF4444,#DC2626)" : "#B91C1C",
-    color: "#FFFFFF",
-    WebkitTextFillColor: "#FFFFFF",
-    fill: "#FFFFFF",
-    fontWeight: 700,
-    fontSize: "14px",
-    letterSpacing: "0.02em",
+    height: "38px",
+    border: "1px solid #fecdd3",
+    borderRadius: "8px",
+    background: "#fdf2f2",
+    color: "#dc2626",
+    WebkitTextFillColor: "#dc2626",
+    fontWeight: 600,
+    fontSize: "13px",
     cursor: "pointer",
-    transition: ".25s",
+    transition: "all .2s ease",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: "10px",
-    boxShadow: isDark
-      ? "0 10px 24px rgba(239,68,68,.25)"
-      : "0 14px 28px rgba(185,28,28,.28)",
+    gap: "8px",
   };
 
   return (
@@ -180,61 +121,47 @@ const ProfileModal = () => {
       className="profile-modal-root"
     >
       <div
-        className="profile-modal-trigger"
+        className="header-pill-btn profile-modal-trigger header-profile-pill"
         aria-label="User Profile Menu"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((prev) => !prev)}
-        style={pillStyles}
+        style={{ minWidth: "120px" }}
       >
         <div
           style={{
-            width: "34px",
-            height: "34px",
+            width: "22px",
+            height: "22px",
             borderRadius: "50%",
-            background: "linear-gradient(135deg,#2563EB,#1D4ED8)",
+            background: "linear-gradient(135deg, #2563eb, #1d4ed8)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color: "#fff",
-            WebkitTextFillColor: "#FFFFFF",
+            color: "#ffffff",
+            WebkitTextFillColor: "#ffffff",
             fontWeight: 700,
-            fontSize: "14px",
+            fontSize: "11px",
             flexShrink: 0,
-            boxShadow: "0 8px 18px rgba(37,99,235,.25)",
+            boxShadow: "0 1px 3px rgba(37, 99, 235, 0.3)",
           }}
         >
           {userInitial}
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            overflow: "hidden",
-          }}
+        <span
+          className="header-pill-label"
+          title={userDetails.name || "User"}
         >
-          <span
-            style={{
-              color: colors.text,
-              fontSize: "13px",
-              fontWeight: 700,
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              maxWidth: "120px",
-            }}
-          >
-            {userDetails.name || "User"}
-          </span>
-        </div>
+          {userDetails.name || "User"}
+        </span>
 
         <FiChevronDown
-          size={15}
+          size={13}
           style={{
-            color: colors.secondaryText,
-            marginLeft: "4px",
+            color: "#7a7169",
+            flexShrink: 0,
+            marginLeft: "auto",
             transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-            transition: "transform .25s ease",
+            transition: "transform .2s ease",
           }}
         />
       </div>
@@ -256,14 +183,13 @@ const ProfileModal = () => {
                     width: "100%",
                     height: "100%",
                     borderRadius: "50%",
-                    background: isDark
-                      ? "linear-gradient(135deg,#3B82F6,#2563EB,#1D4ED8)"
-                      : "linear-gradient(135deg,#1D4ED8,#2563EB,#0EA5E9)",
+                    background: "#0C45C2",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontWeight: 800,
+                    fontWeight: 700,
                     fontSize: 17,
+                    color: "#ffffff",
                   }}
                 >
                   <span>{userInitial}</span>
@@ -276,7 +202,7 @@ const ProfileModal = () => {
                     bottom: 2,
                     width: 12,
                     height: 12,
-                    background: "#22C55E",
+                    background: "#86A86C",
                     borderRadius: "50%",
                     border: `2px solid ${colors.background}`,
                   }}
@@ -324,10 +250,11 @@ const ProfileModal = () => {
               className="profile-modal-signout"
               style={{
                 ...buttonStyles,
-                color: "#fff",
+                color: "#dc2626",
+                WebkitTextFillColor: "#dc2626",
               }}
             >
-              <FiLogOut size={17} className="logout-icon" />
+              <FiLogOut size={15} className="logout-icon" />
 
               <span className="profile-modal-signout-text">Sign Out</span>
             </button>
@@ -339,30 +266,48 @@ const ProfileModal = () => {
             animation: dropdown 0.22s ease;
           }
 
-          .profile-modal-trigger:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 16px 36px rgba(37, 99, 235, 0.15);
-            border-color: #2563eb;
-          }
-
           .profile-modal-signout {
-            background: ${isDark
-              ? "linear-gradient(135deg,#EF4444,#DC2626)"
-              : "#b91c1c"} !important;
-            color: #ffffff !important;
-            border: none !important;
+            background: #fdf2f2 !important;
+            color: #dc2626 !important;
+            -webkit-text-fill-color: #dc2626 !important;
+            border: 1px solid #fecdd3 !important;
+            letter-spacing: 0.02em;
+            font-weight: 600;
           }
 
           .profile-modal-signout,
+          .profile-modal-signout *,
           .profile-modal-signout span,
-          .profile-modal-signout svg {
-            color: #ffffff !important;
-            stroke: #ffffff !important;
+          .profile-modal-signout-text {
+            color: #dc2626 !important;
+            -webkit-text-fill-color: #dc2626 !important;
+          }
+
+          .profile-modal-signout svg,
+          .profile-modal-signout .logout-icon {
+            color: #dc2626 !important;
+            stroke: #dc2626 !important;
           }
 
           .profile-modal-signout:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 18px 35px rgba(239, 68, 68, 0.35);
+            transform: translateY(-1px);
+            background: #fee2e2 !important;
+            border-color: #fca5a5 !important;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.12);
+          }
+
+          .profile-modal-signout:hover,
+          .profile-modal-signout:hover *,
+          .profile-modal-signout:hover span,
+          .profile-modal-signout:hover .profile-modal-signout-text {
+            color: #b91c1c !important;
+            -webkit-text-fill-color: #b91c1c !important;
+          }
+
+          .profile-modal-signout:hover svg,
+          .profile-modal-signout:hover .logout-icon {
+            color: #b91c1c !important;
+            stroke: #b91c1c !important;
           }
 
           .profile-modal-signout:active {
@@ -422,37 +367,11 @@ const ProfileModal = () => {
             box-shadow: 0 18px 45px rgba(37, 99, 235, 0.12);
           }
 
-          .profile-modal-signout,
-          .profile-modal-signout * {
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
-          }
-
-          .profile-modal-signout svg {
-            color: #ffffff !important;
-            stroke: #ffffff !important;
-          }
-
           /* Dropdown avatar letter */
           .profile-avatar,
           .profile-avatar * {
             color: #ffffff !important;
             -webkit-text-fill-color: #ffffff !important;
-          }
-
-          /* Sign Out button */
-          .profile-modal-signout {
-            color: #ffffff !important;
-          }
-
-          /* Sign Out text */
-          .profile-modal-signout-text {
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
-          }
-
-          .logout-icon {
-            color: #fff !important;
           }
         `}</style>
       </div>

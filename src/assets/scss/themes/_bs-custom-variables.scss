@@ -9,54 +9,54 @@
 *
 */
 
-// Gray Color
+// Les Intranquilles - Warm Literary Color Palette
 $white: #ffffff;
-$gray-100: #eff0f6;
-$gray-200: #e9ecef;
-$gray-300: #e5e7eb;
-$gray-400: #ced4da;
-$gray-500: #91a1b6;
-$gray-600: #64748b;
-$gray-700: #495057;
-$gray-800: #343a40;
-$gray-900: #212529;
-$black: #000000;
+$gray-100: #f5f5ee; // Beige clair / book paper
+$gray-200: #eee1d4; // Beige clair 2 / warm linen
+$gray-300: #e2d5c5; // Soft warm border
+$gray-400: #c5b8a8; // Warm gray
+$gray-500: #8c8278; // Medium warm gray
+$gray-600: #5c5550; // Text secondary
+$gray-700: #443e3c; // Charcoal dark
+$gray-800: #32302f; // Anthracite fonce
+$gray-900: #1d1d1d; // Morgen black
+$black: #1d1d1d;
 
-// fusv-enable
-$blue: #3454d1;
-$indigo: #6610f2;
-$purple: #6f42c1;
-$pink: #e83e8c;
-$red: #ea4d4d;
-$orange: #fd7e14;
-$yellow: #ffa21d;
-$green: #17c666;
-$teal: #41b2c4;
-$cyan: #3dc7be;
+// Les Intranquilles Brand Colors
+$blue: #0c45c2;     // Bleu primaire
+$indigo: #641319;   // Bordeaux fonce
+$purple: #440409;   // Marron
+$pink: #e70149;     // Rose framboise
+$red: #85242b;      // Bordeaux clair
+$orange: #d4a373;   // Warm tan
+$yellow: #d4a373;   // Warm paper accent
+$green: #86a86c;    // Vert sage
+$teal: #387f93;     // Bleu sarcelle
+$cyan: #428ea6;     // Bleu clair
 $white: #ffffff;
-$secondary: #727981;
-$success: #25b865;
-$warning: #e49e3d;
-$info: #02a0e4;
-$danger: #d13b4c;
-$dark: #283c50; // new added
-$darken: #001327; // new added
+$secondary: #641319; // Bordeaux fonce
+$success: #86a86c;   // Vert sage
+$warning: #d4a373;   // Warm amber / tan
+$info: #387f93;      // Bleu sarcelle
+$danger: #85242b;    // Bordeaux clair
+$dark: #32302f;      // Anthracite fonce
+$darken: #1d1d1d;    // Morgen black
 
 // Body
-$body-bg: #f0f2f8;
-$body-color: #4b5563;
-$text-muted: #64748b;
+$body-bg: #f5f5ee;
+$body-color: #1d1d1d;
+$text-muted: #7f545b; // Brun rose
 
 // Colors Map
 $primary: $blue;
-$secondary: $gray-600;
-$success: $green;
-$info: $cyan;
-$warning: $yellow;
-$danger: $red;
+$secondary: $secondary;
+$success: $success;
+$info: $info;
+$warning: $warning;
+$danger: $danger;
 $light: $gray-100;
 $dark: $dark;
-$darken: $darken; // new added
+$darken: $darken;
 
 // Theme Colors Map
 $theme-colors: (
@@ -86,8 +86,8 @@ $border-widths: (
 	9: 9px,
 	10: 10px,
 );
-$border-color: #e5e7eb;
-$border-color-2: #dcdee4;
+$border-color: #eee1d4;
+$border-color-2: #e2d5c5;
 $border-radius: 4px;
 $border-radius-lg: 6px;
 $border-radius-sm: 2px;

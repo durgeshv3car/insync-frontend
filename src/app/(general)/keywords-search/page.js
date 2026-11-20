@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import YouTubeTableChannelCampaign from "./components/ChannelCampaign";
 import YouTubeTableKeywordCampaign from "./components/KeywordCampaign";
-import PageHeader from "@/components/shared/pageHeader/PageHeader";
+import { Search, Users } from "lucide-react";
 import "./styles.css";
 
 function Page() {
@@ -10,8 +10,41 @@ function Page() {
 
   return (
     <div className="app-page-wrapper">
-      {/* Header */}
-      <PageHeader />
+      {/* ── Section Header / Divider (Les Intranquilles System) ── */}
+      <div className="discovery-section-divider">
+        <div className="discovery-section-heading">
+          <div>
+            <h2>Keywords &amp; Channel Discovery</h2>
+            <span className="discovery-section-caption">
+              AI-powered semantic search, creator intelligence, and audience targeting parameters
+            </span>
+          </div>
+        </div>
+
+        {/* Top Header Mode Toggle */}
+        <div className="discovery-header-pill-toggle">
+          <button
+            type="button"
+            onClick={() => setSearchType("keyword")}
+            className={`discovery-header-toggle-opt ${
+              searchType === "keyword" ? "active" : ""
+            }`}
+          >
+            <Search size={13} />
+            <span>Keyword Search</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setSearchType("channel")}
+            className={`discovery-header-toggle-opt ${
+              searchType === "channel" ? "active" : ""
+            }`}
+          >
+            <Users size={13} />
+            <span>Channel Search</span>
+          </button>
+        </div>
+      </div>
 
       {/* Content */}
       <div

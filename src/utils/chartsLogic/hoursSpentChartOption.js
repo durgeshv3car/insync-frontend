@@ -34,7 +34,7 @@ export const hoursSpentChartOption = () => {
         dataLabels: {
             enabled: !1
         },
-        colors: ["#E9EDF7", "#E9EDF7", "#E9EDF7", "#3454D1", "#E9EDF7", "#E9EDF7", "#E9EDF7"],
+        colors: ["#EEE1D4", "#EEE1D4", "#EEE1D4", "#0C45C2", "#EEE1D4", "#EEE1D4", "#EEE1D4"],
         series: [
             {
                 name: "Spent",

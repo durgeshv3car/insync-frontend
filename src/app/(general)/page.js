@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import PageHeader from "@/components/shared/pageHeader/PageHeader";
-import PageHeaderDate from "@/components/shared/pageHeader/PageHeaderDate";
+
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
@@ -22,8 +21,7 @@ const Home = () => {
 
   return (
     <>
-      <PageHeader>
-      </PageHeader>
+
 
       <div className="container-fluid mt-4">
         {/* Title */}

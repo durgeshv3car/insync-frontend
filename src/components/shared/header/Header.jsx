@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useContext, useEffect, useState } from "react";
-import { FiAlignLeft, FiAlignRight, FiSun, FiMoon } from "react-icons/fi";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import DateSection from "./DateSection";
 import SearchModal from "./SearchModal";
@@ -23,25 +23,7 @@ const Header = () => {
   // const [navigationExpand, setNavigationExpand] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
 
-  // Theme state: "dark" or "light" (defaults to "dark")
-  const [theme, setTheme] = useState("light");
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("appTheme") || "light";
-    setTheme(savedTheme);
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem("appTheme", nextTheme);
-    document.documentElement.setAttribute("data-theme", nextTheme);
-  };
-
-  const isPathPresent = [
-    "/report"
-  ].includes(pathname);
+  const isPathPresent = pathname === "/report" || pathname?.startsWith("/report");
 
   // Decode user
   let userDetails = { userId: "", role: "" };
@@ -107,10 +89,11 @@ const Header = () => {
     });
   }, [selectedAudience, isInitialized]);
 
-  // Handle desktop navigation toggle class
+  // Sync desktop navigation minimenu class and persist preference
   useEffect(() => {
     const handleNavigationSync = () => {
-      const isDesktop = window.innerWidth > 1024;
+      if (typeof window === "undefined" || typeof document === "undefined") return;
+      const isDesktop = window.innerWidth >= 768;
       if (isDesktop) {
         if (navigationOpen) {
           document.documentElement.classList.remove("minimenu");
@@ -118,7 +101,7 @@ const Header = () => {
           document.documentElement.classList.add("minimenu");
         }
       } else {
-        // Mobile: remove minimenu class, controlled by mob-navigation-active instead
+        // Mobile phones (< 768px): remove minimenu, drawer is controlled by mob-navigation-active
         document.documentElement.classList.remove("minimenu");
       }
     };
@@ -128,9 +111,9 @@ const Header = () => {
     return () => window.removeEventListener("resize", handleNavigationSync);
   }, [navigationOpen]);
 
-  // Handle mobile menu auto-close on navigation
+  // Handle mobile menu auto-close on navigation for small screens (< 768px)
   useEffect(() => {
-    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 1024;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
     if (isMobile && navigationOpen) {
       setNavigationOpen(false);
     }
@@ -140,37 +123,29 @@ const Header = () => {
     <header className="nxl-header">
       <div className="header-wrapper">
         {/* LEFT */}
-        <div className="header-left d-flex align-items-center gap-2">
-          {/* Single Navigation Toggle for All Screens */}
+        <div className="header-left d-flex align-items-center">
+          {/* Sidebar Navigation Toggle */}
           <button
+            type="button"
             className="header-toggle-btn"
-            onClick={() => setNavigationOpen(!navigationOpen)}
-            aria-label="Toggle Navigation"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setNavigationOpen((prev) => !prev);
+            }}
+            aria-label={navigationOpen ? "Collapse sidebar" : "Expand sidebar"}
+            title={navigationOpen ? "Collapse sidebar" : "Expand sidebar"}
           >
             {navigationOpen ? (
-              <FiAlignLeft size={20} />
+              <ArrowLeft size={18} strokeWidth={2} />
             ) : (
-              <FiAlignRight size={20} />
+              <ArrowRight size={18} strokeWidth={2} />
             )}
           </button>
-
-          <Image
-            src="/images/logo360.png"
-            alt="Logo"
-            width={160}
-            height={56}
-            priority
-            className="header-logo-img"
-            style={{
-              padding: "8px",
-              borderRadius: "8px",
-              objectFit: "contain",
-            }}
-          />
         </div>
 
         {/* RIGHT */}
-        <div className="header-right ms-auto d-flex align-items-center gap-3">
+        <div className="header-right ms-auto d-flex align-items-center gap-2">
           {isPathPresent && <DateSection />}
           {isPathPresent && selectedAudience && (
             <SearchModal
@@ -179,16 +154,6 @@ const Header = () => {
               selectedAudience={selectedAudience}
             />
           )}
-
-          {/* Theme Toggle Button */}
-          <button
-            className="header-toggle-btn"
-            onClick={toggleTheme}
-            aria-label="Toggle Light/Dark Theme"
-            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-          >
-            {theme === "dark" ? <FiSun size={18} /> : <FiMoon size={18} />}
-          </button>
 
           <ProfileModal />
         </div>

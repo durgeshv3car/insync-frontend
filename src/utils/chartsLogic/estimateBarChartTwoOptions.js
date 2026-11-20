@@ -46,10 +46,10 @@ export const estimateBarChartTwoOptions = () => {
                 columnWidth: "15%"
             }
         },
-        colors: ["#3454D1", "#FFA21D"],
+        colors: ["#0C45C2", "#641319"],
         dataLabels: { enabled: !1 },
-        legend: { labels: { colors: "#A0ACBB" }, fontFamily: "Inter" },
-        xaxis: { categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], axisBorder: { show: !1 }, axisTicks: { show: !1 }, labels: { style: { colors: "#A0ACBB", fontFamily: "Inter" } } },
+        legend: { labels: { colors: "#7F545B" }, fontFamily: "Plus Jakarta Sans, sans-serif" },
+        xaxis: { categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], axisBorder: { show: !1 }, axisTicks: { show: !1 }, labels: { style: { colors: "#7F545B", fontFamily: "Plus Jakarta Sans, sans-serif" } } },
         yaxis: {
             labels: {
                 formatter: function (e) {

@@ -7,7 +7,7 @@ export const trafficChartOptions = () => {
         chart: { type: "area", height: 215, toolbar: { show: !1 }, sparkline: { enabled: !0 } },
         stroke: { curve: "smooth", width: [1.5, 1.5], dashArray: [0, 4], lineCap: "round" },
         fill: { type: "gradient", gradient: { shadeIntensity: 1, opacityFrom: 0.2, opacityTo: 0.5, stops: [0, 90, 100] } },
-        colors: ["#e49e3d", "#fd7e14"],
+        colors: ["#0C45C2", "#641319"],
         grid: { show: !1 },
         legend: { show: !1 },
         dataLabels: { enabled: !1 },

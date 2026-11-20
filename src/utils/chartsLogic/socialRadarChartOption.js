@@ -12,7 +12,7 @@ export const socialRadarChartOption = () => {
                 show: false
             }
         },
-        colors: ["#3454D1", "#41B2C4", "#EA4D4D"],
+        colors: ["#0C45C2", "#387F93", "#85242B"],
         xaxis: {
             categories: ["Sun", "Mon", "Tue", "Wen", "Thu", "Fri"]
         },

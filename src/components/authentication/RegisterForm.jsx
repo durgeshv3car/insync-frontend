@@ -48,7 +48,11 @@ const RegisterForm = ({ path }) => {
       <ToastContainer />
       <h2
         className="fs-22 fw-bolder mb-2"
-        style={{ color: "var(--text-primary)", letterSpacing: "-0.3px" }}
+        style={{
+          fontFamily: '"Newsreader", "Cormorant Garamond", Georgia, serif',
+          color: "var(--text-primary)",
+          letterSpacing: "-0.01em",
+        }}
       >
         Register for account
       </h2>
@@ -96,7 +100,7 @@ const RegisterForm = ({ path }) => {
               transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
             }}
             onFocus={(e) => {
-              e.currentTarget.style.borderColor = "#2563EB";
+              e.currentTarget.style.borderColor = "#0C45C2";
               e.currentTarget.style.boxShadow = "0 0 0 3.5px rgba(37, 99, 235, 0.2)";
             }}
             onBlur={(e) => {
@@ -146,7 +150,7 @@ const RegisterForm = ({ path }) => {
               transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
             }}
             onFocus={(e) => {
-              e.currentTarget.style.borderColor = "#2563EB";
+              e.currentTarget.style.borderColor = "#0C45C2";
               e.currentTarget.style.boxShadow = "0 0 0 3.5px rgba(37, 99, 235, 0.2)";
             }}
             onBlur={(e) => {
@@ -197,7 +201,7 @@ const RegisterForm = ({ path }) => {
                 transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
               }}
               onFocus={(e) => {
-                e.currentTarget.style.borderColor = "#2563EB";
+                e.currentTarget.style.borderColor = "#0C45C2";
                 e.currentTarget.style.boxShadow = "0 0 0 3.5px rgba(37, 99, 235, 0.2)";
               }}
               onBlur={(e) => {
@@ -255,7 +259,7 @@ const RegisterForm = ({ path }) => {
               transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
             }}
             onFocus={(e) => {
-              e.currentTarget.style.borderColor = "#2563EB";
+              e.currentTarget.style.borderColor = "#0C45C2";
               e.currentTarget.style.boxShadow = "0 0 0 3.5px rgba(37, 99, 235, 0.2)";
             }}
             onBlur={(e) => {
@@ -289,7 +293,7 @@ const RegisterForm = ({ path }) => {
                 width: "18px",
                 height: "18px",
                 borderRadius: "4px",
-                accentColor: "#2563EB",
+                accentColor: "#0C45C2",
                 cursor: "pointer",
               }}
             />
@@ -299,11 +303,11 @@ const RegisterForm = ({ path }) => {
               style={{ color: "var(--text-secondary)", fontWeight: "500" }}
             >
               I agree to all the{" "}
-              <a href="#" style={{ color: "#3B82F6", fontWeight: "600", textDecoration: "none" }}>
+              <a href="#" style={{ color: "#0C45C2", fontWeight: "600", textDecoration: "none" }}>
                 Terms &amp; Conditions
               </a>{" "}
               and{" "}
-              <a href="#" style={{ color: "#3B82F6", fontWeight: "600", textDecoration: "none" }}>
+              <a href="#" style={{ color: "#0C45C2", fontWeight: "600", textDecoration: "none" }}>
                 Fees
               </a>
               .
@@ -321,24 +325,27 @@ const RegisterForm = ({ path }) => {
             style={{
               width: "100%",
               padding: "12px 24px",
-              borderRadius: "12px",
-              border: "none",
-              background: "linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)",
+              borderRadius: "6px",
+              border: "1px solid #0C45C2",
+              background: "#0C45C2",
               color: "#ffffff",
-              fontWeight: "700",
-              fontSize: "0.92rem",
+              fontWeight: "600",
+              fontSize: "0.85rem",
+              textTransform: "uppercase",
+              letterSpacing: "0.06em",
               cursor: "pointer",
-              boxShadow: "0 4px 14px rgba(37, 99, 235, 0.35)",
+              boxShadow: "0 4px 14px rgba(12, 69, 194, 0.35)",
               transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
-              letterSpacing: "0.3px",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "translateY(-1px)";
-              e.currentTarget.style.boxShadow = "0 8px 20px rgba(37, 99, 235, 0.45)";
+              e.currentTarget.style.background = "#093699";
+              e.currentTarget.style.boxShadow = "0 6px 18px rgba(12, 69, 194, 0.45)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.boxShadow = "0 4px 14px rgba(37, 99, 235, 0.35)";
+              e.currentTarget.style.background = "#0C45C2";
+              e.currentTarget.style.boxShadow = "0 4px 14px rgba(12, 69, 194, 0.35)";
             }}
           >
             Create Account
@@ -350,7 +357,7 @@ const RegisterForm = ({ path }) => {
         <span>Already have an account?</span>
         <Link
           href={path}
-          style={{ color: "#3B82F6", fontWeight: "700", marginLeft: "6px", textDecoration: "none" }}
+          style={{ color: "#0C45C2", fontWeight: "700", marginLeft: "6px", textDecoration: "none" }}
         >
           Login
         </Link>

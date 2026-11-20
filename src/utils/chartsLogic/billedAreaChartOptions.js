@@ -15,7 +15,7 @@ export const billedAreaChartOptions = () => {
         stroke: { curve: "smooth", width: [1, 1, 1, 1], dashArray: [3, 3, 3, 3], lineCap: "round" },
         grid: { padding: { left: 0, right: 0 }, strokeDashArray: 3, borderColor: "#ebebf3", row: { colors: ["#ebebf3", "transparent"], opacity: 0.02 } },
         legend: { show: !1 },
-        colors: ["#3454d1", "#25b865"],
+        colors: ["#0C45C2", "#86A86C"],
         dataLabels: { enabled: !1 },
         fill: { type: "gradient", gradient: { shadeIntensity: 1, opacityFrom: 0.4, opacityTo: 0.3, stops: [0, 90, 100] } },
         series: [

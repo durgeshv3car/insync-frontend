@@ -17,12 +17,12 @@
 		overflow: hidden;
 		position: relative;
 		display: flex;
-		padding: 15px 30px;
+		padding: 0 16px;
 		align-items: center;
 		height: $header-height;
-		background: $white;
-		border-right: 1px solid $border-color;
-		border-bottom: 1px solid $border-color;
+		background: #1d1d1d;
+		border-right: none;
+		border-bottom: 1px solid #2e2a27;
 
 		.logo-sm {
 			display: none;
@@ -82,8 +82,8 @@
 		.nxl-link {
 			display: block;
 			line-height: 1.2;
-			padding: 16px 15px;
-			font-size: $font-13;
+			padding: 10px 16px;
+			font-size: 13.5px;
 			color: $brand-dark;
 			font-weight: $font-600;
 			transition: all 0.3s ease;
@@ -117,8 +117,8 @@
 
 		.nxl-submenu {
 			.nxl-link {
-				font-size: 0.8rem;
-				padding: 10px 20px;
+				font-size: 12.5px;
+				padding: 8px 14px;
 				margin-left: 35px !important;
 				margin-right: 5px !important;
 			}
@@ -266,8 +266,14 @@ html.minimenu {
 		width: $navigation-collapsed-width;
 		transition: all 0.3s ease;
 
+		.m-header {
+			width: $navigation-collapsed-width;
+			padding: 0;
+			justify-content: center;
+		}
+
 		.logo-sm {
-			width: 42px;
+			width: 36px;
 			display: block;
 			transition: all 0.3s ease;
 		}
@@ -281,13 +287,13 @@ html.minimenu {
 		}
 
 		.navbar-content {
-			width: 100px;
+			width: $navigation-collapsed-width;
 			transition: all 0.3s ease;
 
 			.nxl-link {
-				margin: 0 20px;
-				padding: 12px 20px;
-				border-radius: 6px 6px;
+				margin: 0 10px;
+				padding: 10px;
+				border-radius: 6px;
 			}
 
 			.nxl-hasmenu.nxl-trigger {
@@ -314,70 +320,6 @@ html.minimenu {
 
 				label {
 					display: none;
-				}
-			}
-		}
-	}
-
-	/*minimenu-hover-expend*/
-	.nxl-navigation {
-		&:hover {
-			.navbar-content {
-				position: absolute !important;
-				width: $navigation-width;
-				background-color: $white;
-				border-right: 1px solid $border-color;
-				transition: all 0.3s ease;
-
-				.nxl-caption,
-				.nxl-mtext,
-				.nxl-arrow,
-				.card {
-					display: inline-block;
-					transition: all 0.3s ease;
-				}
-
-				.nxl-link {
-					margin: 0 15px;
-					margin-bottom: 3px;
-					padding: 16px 20px;
-				}
-
-				.nxl-submenu {
-					.nxl-link {
-						margin-bottom: 3px;
-						padding-left: 20px;
-						margin-left: 50px !important;
-						margin-right: 15px !important;
-					}
-
-					.nxl-submenu {
-						.nxl-link {
-							margin-left: 65px !important;
-						}
-
-						.nxl-submenu {
-							.nxl-link {
-								margin-left: 80px !important;
-							}
-						}
-					}
-				}
-
-				.nxl-hasmenu.nxl-trigger {
-					>.nxl-submenu {
-						display: block;
-					}
-				}
-
-				.nxl-caption {
-					&:before {
-						content: none;
-					}
-
-					label {
-						display: block;
-					}
 				}
 			}
 		}

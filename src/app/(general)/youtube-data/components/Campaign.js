@@ -18,6 +18,7 @@ import {
   ArrowDown,
   Tag,
   Sparkles,
+  ArrowLeft,
 } from "lucide-react";
 import {
   LineChart,
@@ -46,8 +47,7 @@ import { useSearchParams } from "next/navigation";
 import axios from "axios";
 import { createCampaignData } from "@/services/campaignData";
 import { useRouter } from "next/navigation";
-import PageHeader from "@/components/shared/pageHeader/PageHeader";
-import PageHeaderDate from "@/components/shared/pageHeader/PageHeaderDate";
+
 
 const formatCompactNumber = (val) => {
   const num = Number(val);
@@ -147,16 +147,16 @@ const YouTubeTable = () => {
 
       return isOldest ? (
         <ArrowDown
-          size={13}
+          size={12}
           strokeWidth={2.4}
-          style={{ color: "#2563EB", marginLeft: "4px", flexShrink: 0 }}
+          style={{ color: "#2563eb", marginLeft: "4px", flexShrink: 0 }}
         />
       ) : (
         <ArrowUp
-          size={13}
+          size={12}
           strokeWidth={2.4}
           style={{
-            color: isActive ? "#2563EB" : "#94A3B8",
+            color: isActive ? "#2563eb" : "#7a7169",
             marginLeft: "4px",
             opacity: isActive ? 1 : 0.4,
             flexShrink: 0,
@@ -167,14 +167,14 @@ const YouTubeTable = () => {
       isActive = filters.sortBy === field;
       return (
         <ArrowUp
-          size={13}
+          size={12}
           strokeWidth={2.4}
           style={{
-            color: isActive ? "#2563EB" : "#94A3B8",
+            color: isActive ? "#2563eb" : "#7a7169",
             marginLeft: "4px",
             opacity: isActive ? 1 : 0.4,
             flexShrink: 0,
-            transition: "all 0.2s ease",
+            transition: "all 0.15s ease",
           }}
         />
       );
@@ -662,7 +662,39 @@ const YouTubeTable = () => {
   };
 
   return (
-    <div>
+    <div className="yt-page-container">
+      {/* ── Section Header / Divider (Les Intranquilles System) ── */}
+      <div className="yt-section-divider">
+        <div className="yt-section-heading">
+          <div>
+            <h2>YouTube Data</h2>
+            <span className="yt-section-caption">
+              Explore curated creator videos, track engagement metrics, and build audience segment collections
+            </span>
+          </div>
+        </div>
+
+        <div className="yt-header-actions">
+          {audienceId && (
+            <button
+              type="button"
+              onClick={() => router.push("/audience")}
+              className="yt-back-btn"
+              title="Return to audiences"
+            >
+              <ArrowLeft size={13} />
+              <span>Back to Audience</span>
+            </button>
+          )}
+          <div className="yt-count-chip">
+            <span className="yt-count-dot"></span>
+            <span>
+              {count > 0 ? `${count.toLocaleString()} Videos Indexed` : "YouTube Library"}
+            </span>
+          </div>
+        </div>
+      </div>
+
       <div>
         {/* Filters Card */}
         <div className="yt-search-card">
@@ -927,30 +959,30 @@ const YouTubeTable = () => {
                       onClick={() => setShowBasketPanel((v) => !v)}
                       title={`${selectedBasket.size} video${selectedBasket.size !== 1 ? "s" : ""} selected across all queries`}
                       style={{
-                        backgroundColor: selectedBasket.size > 0 ? "#0d6efd" : "#e9ecef",
-                        color: selectedBasket.size > 0 ? "#ffffff" : "#6c757d",
-                        border: "none",
-                        borderRadius: "8px",
-                        padding: "6px 14px",
-                        fontSize: "0.8rem",
+                        backgroundColor: selectedBasket.size > 0 ? "#2563eb" : "#fafaf7",
+                        color: selectedBasket.size > 0 ? "#ffffff" : "#6a6259",
+                        border: "1px solid #eee1d4",
+                        borderRadius: "6px",
+                        padding: "5px 12px",
+                        fontSize: "0.74rem",
                         fontWeight: "600",
                         display: "flex",
                         alignItems: "center",
                         gap: "6px",
-                        transition: "all 0.2s",
-                        boxShadow: selectedBasket.size > 0 ? "0 2px 4px rgba(13,110,253,0.25)" : "none",
+                        transition: "all 0.15s ease",
+                        boxShadow: selectedBasket.size > 0 ? "0 1px 4px rgba(37, 99, 235, 0.25)" : "none",
                       }}
                     >
                       🗂
                       <span
                         style={{
-                          backgroundColor: selectedBasket.size > 0 ? "#ffffff" : "#adb5bd",
-                          color: selectedBasket.size > 0 ? "#0d6efd" : "#ffffff",
-                          borderRadius: "12px",
-                          padding: "1px 7px",
-                          fontSize: "0.75rem",
+                          backgroundColor: selectedBasket.size > 0 ? "#ffffff" : "#f2e8de",
+                          color: selectedBasket.size > 0 ? "#2563eb" : "#1d1d1d",
+                          borderRadius: "10px",
+                          padding: "1px 6px",
+                          fontSize: "0.68rem",
                           fontWeight: "700",
-                          minWidth: "22px",
+                          minWidth: "18px",
                           textAlign: "center",
                         }}
                       >
@@ -961,69 +993,37 @@ const YouTubeTable = () => {
 
                     {/* Basket slide-out panel */}
                     {showBasketPanel && (
-                      <div
-                        style={{
-                          position: "fixed",
-                          top: 0,
-                          right: 0,
-                          width: "360px",
-                          height: "100vh",
-                          backgroundColor: "#ffffff",
-                          boxShadow: "-4px 0 20px rgba(0,0,0,0.15)",
-                          zIndex: 9999,
-                          display: "flex",
-                          flexDirection: "column",
-                          animation: "slideIn 0.25s ease-out",
-                        }}
-                      >
+                      <div className="yt-basket-panel">
                         {/* Panel Header */}
-                        <div
-                          style={{
-                            padding: "16px 20px",
-                            borderBottom: "1px solid #e9ecef",
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                            backgroundColor: "#f8f9fa",
-                          }}
-                        >
+                        <div className="yt-basket-header">
                           <div>
-                            <div style={{ fontWeight: "700", fontSize: "0.95rem", color: "#1a1a1a" }}>
+                            <div className="yt-basket-title">
                               🗂 Video Basket
                             </div>
-                            <div style={{ fontSize: "0.75rem", color: "#6c757d", marginTop: "2px" }}>
+                            <div className="yt-basket-subtitle">
                               {selectedBasket.size} video{selectedBasket.size !== 1 ? "s" : ""} selected across all queries
                             </div>
                           </div>
                           <button
                             onClick={() => setShowBasketPanel(false)}
-                            style={{
-                              background: "none",
-                              border: "none",
-                              fontSize: "1.2rem",
-                              cursor: "pointer",
-                              color: "#6c757d",
-                              lineHeight: 1,
-                              padding: "4px 8px",
-                              borderRadius: "4px",
-                            }}
+                            className="yt-basket-close-btn"
                           >
                             ✕
                           </button>
                         </div>
 
                         {/* Panel Body */}
-                        <div style={{ flex: 1, overflowY: "auto", padding: "12px 16px" }}>
+                        <div className="yt-basket-body">
                           {selectedBasket.size === 0 ? (
                             <div
                               style={{
                                 textAlign: "center",
-                                color: "#adb5bd",
-                                marginTop: "60px",
-                                fontSize: "0.85rem",
+                                color: "#7a7169",
+                                marginTop: "50px",
+                                fontSize: "0.78rem",
                               }}
                             >
-                              <div style={{ fontSize: "2.5rem", marginBottom: "12px" }}>🗂</div>
+                              <div style={{ fontSize: "2rem", marginBottom: "10px" }}>🗂</div>
                               No videos in basket yet.<br />
                               Select videos from any query to add them here.
                             </div>
@@ -1031,74 +1031,47 @@ const YouTubeTable = () => {
                             Array.from(selectedBasket.values()).map((v) => (
                               <div
                                 key={v._id}
-                                style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  gap: "10px",
-                                  padding: "10px 0",
-                                  borderBottom: "1px solid #f1f3f5",
-                                }}
+                                className="yt-basket-item"
                               >
                                 {v.thumbnail ? (
                                   <img
                                     src={v.thumbnail}
                                     alt=""
-                                    style={{
-                                      width: "64px",
-                                      height: "44px",
-                                      objectFit: "cover",
-                                      borderRadius: "4px",
-                                      flexShrink: 0,
-                                    }}
+                                    className="yt-basket-thumb"
                                   />
                                 ) : (
                                   <div
                                     style={{
-                                      width: "64px",
-                                      height: "44px",
-                                      backgroundColor: "#e9ecef",
+                                      width: "58px",
+                                      height: "36px",
+                                      backgroundColor: "#fafaf7",
                                       borderRadius: "4px",
                                       flexShrink: 0,
                                       display: "flex",
                                       alignItems: "center",
                                       justifyContent: "center",
-                                      fontSize: "1.2rem",
+                                      fontSize: "1rem",
+                                      border: "1px solid #eee1d4",
                                     }}
                                   >
                                     🎬
                                   </div>
                                 )}
-                                <div style={{ flex: 1, minWidth: 0 }}>
+                                <div className="yt-basket-item-info">
                                   <div
-                                    style={{
-                                      fontSize: "0.78rem",
-                                      fontWeight: "600",
-                                      color: "#212529",
-                                      overflow: "hidden",
-                                      textOverflow: "ellipsis",
-                                      whiteSpace: "nowrap",
-                                    }}
+                                    className="yt-basket-item-title"
                                     title={v.title}
                                   >
                                     {v.title}
                                   </div>
-                                  <div style={{ fontSize: "0.72rem", color: "#6c757d", marginTop: "2px" }}>
+                                  <div className="yt-basket-item-sub">
                                     {v.channelName || ""}  {v.csvResults ? `• ${v.csvResults}` : ""}
                                   </div>
                                 </div>
                                 <button
                                   onClick={() => handleRemoveFromBasket(v._id)}
                                   title="Remove from basket"
-                                  style={{
-                                    background: "none",
-                                    border: "none",
-                                    cursor: "pointer",
-                                    color: "#dc3545",
-                                    fontSize: "1rem",
-                                    padding: "4px",
-                                    borderRadius: "4px",
-                                    flexShrink: 0,
-                                  }}
+                                  className="yt-basket-item-remove"
                                 >
                                   ✕
                                 </button>
@@ -1108,37 +1081,29 @@ const YouTubeTable = () => {
                         </div>
 
                         {/* Panel Footer */}
-                        <div
-                          style={{
-                            padding: "14px 16px",
-                            borderTop: "1px solid #e9ecef",
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: "8px",
-                          }}
-                        >
+                        <div className="yt-basket-footer">
                           <button
                             onClick={AddToCampaign}
                             disabled={selectedBasket.size === 0}
                             style={{
-                              backgroundColor: selectedBasket.size > 0 ? "#198754" : "#adb5bd",
+                              backgroundColor: selectedBasket.size > 0 ? "#2563eb" : "#eee1d4",
                               color: "#ffffff",
                               border: "none",
-                              borderRadius: "8px",
-                              padding: "10px 16px",
-                              fontSize: "0.85rem",
+                              borderRadius: "6px",
+                              padding: "8px 14px",
+                              fontSize: "0.78rem",
                               fontWeight: "700",
                               cursor: selectedBasket.size > 0 ? "pointer" : "not-allowed",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              gap: "8px",
-                              transition: "background-color 0.2s",
+                              gap: "6px",
+                              transition: "background-color 0.15s ease",
                             }}
-                            onMouseEnter={(e) => { if (selectedBasket.size > 0) e.currentTarget.style.backgroundColor = "#157347"; }}
-                            onMouseLeave={(e) => { if (selectedBasket.size > 0) e.currentTarget.style.backgroundColor = "#198754"; }}
+                            onMouseEnter={(e) => { if (selectedBasket.size > 0) e.currentTarget.style.backgroundColor = "#1d4ed8"; }}
+                            onMouseLeave={(e) => { if (selectedBasket.size > 0) e.currentTarget.style.backgroundColor = "#2563eb"; }}
                           >
-                            <Star size={15} />
+                            <Star size={14} />
                             Add {selectedBasket.size} Video{selectedBasket.size !== 1 ? "s" : ""} To Campaign
                           </button>
                           <button
@@ -1146,14 +1111,14 @@ const YouTubeTable = () => {
                             disabled={selectedBasket.size === 0}
                             style={{
                               backgroundColor: "transparent",
-                              color: selectedBasket.size > 0 ? "#dc3545" : "#adb5bd",
-                              border: `1px solid ${selectedBasket.size > 0 ? "#dc3545" : "#dee2e6"}`,
-                              borderRadius: "8px",
-                              padding: "8px 16px",
-                              fontSize: "0.82rem",
+                              color: selectedBasket.size > 0 ? "#85242b" : "#7a7169",
+                              border: `1px solid ${selectedBasket.size > 0 ? "#ebdcd6" : "#eee1d4"}`,
+                              borderRadius: "6px",
+                              padding: "6px 14px",
+                              fontSize: "0.74rem",
                               fontWeight: "600",
                               cursor: selectedBasket.size > 0 ? "pointer" : "not-allowed",
-                              transition: "all 0.2s",
+                              transition: "all 0.15s ease",
                             }}
                           >
                             Clear Basket
@@ -1169,7 +1134,7 @@ const YouTubeTable = () => {
                         style={{
                           position: "fixed",
                           inset: 0,
-                          backgroundColor: "rgba(0,0,0,0.3)",
+                          backgroundColor: "rgba(50, 48, 47, 0.35)",
                           zIndex: 9998,
                         }}
                       />
@@ -1184,20 +1149,20 @@ const YouTubeTable = () => {
                     style={{
                       background:
                         selectedBasket.size > 0
-                          ? "linear-gradient(135deg, #10B981 0%, #059669 100%)"
-                          : "#adb5bd",
+                          ? "#2563eb"
+                          : "#eee1d4",
                       color: "#ffffff",
                       border: "none",
-                      borderRadius: "10px",
-                      padding: "8px 18px",
-                      fontSize: "0.8rem",
+                      borderRadius: "6px",
+                      padding: "6px 14px",
+                      fontSize: "0.74rem",
                       fontWeight: "700",
                       display: "flex",
                       alignItems: "center",
-                      transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+                      transition: "all 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
                       boxShadow:
                         selectedBasket.size > 0
-                          ? "0 4px 12px rgba(16, 185, 129, 0.35)"
+                          ? "0 1px 4px rgba(37, 99, 235, 0.25)"
                           : "none",
                       cursor:
                         selectedBasket.size > 0 ? "pointer" : "not-allowed",
@@ -1222,7 +1187,7 @@ const YouTubeTable = () => {
                           backgroundColor: "rgba(255,255,255,0.25)",
                           borderRadius: "10px",
                           padding: "1px 6px",
-                          fontSize: "0.72rem",
+                          fontSize: "0.68rem",
                           fontWeight: "700",
                         }}
                       >
@@ -1410,33 +1375,33 @@ const YouTubeTable = () => {
                       colSpan="10"
                       style={{
                         textAlign: "center",
-                        padding: "50px 20px",
+                        padding: "44px 20px",
                         borderBottom: "none",
                       }}
                     >
-                      <div style={{ maxWidth: "600px", margin: "0 auto" }}>
+                      <div style={{ maxWidth: "560px", margin: "0 auto" }}>
                         <AlertCircle
-                          size={44}
-                          style={{ color: "#ef4444", marginBottom: "14px" }}
+                          size={36}
+                          style={{ color: "#85242b", marginBottom: "10px" }}
                         />
                         <h5
                           style={{
-                            color: "var(--text-primary, #1e293b)",
+                            color: "#1d1d1d",
                             fontWeight: "700",
-                            marginBottom: "6px",
-                            fontSize: "1.15rem",
+                            marginBottom: "4px",
+                            fontSize: "0.95rem",
                           }}
                         >
                           No videos found {filters.query ? `for "${filters.query}"` : ""}
                         </h5>
 
                         {similarQueries && similarQueries.length > 0 ? (
-                          <div style={{ marginTop: "18px" }}>
+                          <div style={{ marginTop: "14px" }}>
                             <p
                               style={{
-                                color: "#64748b",
-                                marginBottom: "12px",
-                                fontSize: "0.95rem",
+                                color: "#7a7169",
+                                marginBottom: "8px",
+                                fontSize: "0.78rem",
                                 fontWeight: "600",
                               }}
                             >
@@ -1446,7 +1411,7 @@ const YouTubeTable = () => {
                               style={{
                                 display: "flex",
                                 flexWrap: "wrap",
-                                gap: "8px",
+                                gap: "6px",
                                 justifyContent: "center",
                                 alignItems: "center",
                               }}
@@ -1482,35 +1447,35 @@ const YouTubeTable = () => {
                                       handleSuggestedQueryClick(label)
                                     }
                                     style={{
-                                      background: "#f8fafc",
-                                      border: "1.5px solid #cbd5e1",
-                                      borderRadius: "20px",
-                                      padding: "6px 14px",
-                                      fontSize: "0.85rem",
+                                      background: "#fafaf7",
+                                      border: "1px solid #eee1d4",
+                                      borderRadius: "6px",
+                                      padding: "4px 10px",
+                                      fontSize: "0.74rem",
                                       fontWeight: "600",
-                                      color: "#1e293b",
+                                      color: "#1d1d1d",
                                       cursor: "pointer",
                                       display: "inline-flex",
                                       alignItems: "center",
-                                      gap: "6px",
-                                      transition: "all 0.2s ease",
+                                      gap: "5px",
+                                      transition: "all 0.15s ease",
                                     }}
                                     onMouseEnter={(e) => {
                                       e.currentTarget.style.borderColor =
-                                        "#3b82f6";
+                                        "#2563eb";
                                       e.currentTarget.style.color = "#2563eb";
                                       e.currentTarget.style.backgroundColor =
-                                        "#eff6ff";
+                                        "rgba(37, 99, 235, 0.06)";
                                     }}
                                     onMouseLeave={(e) => {
                                       e.currentTarget.style.borderColor =
-                                        "#cbd5e1";
-                                      e.currentTarget.style.color = "#1e293b";
+                                        "#eee1d4";
+                                      e.currentTarget.style.color = "#1d1d1d";
                                       e.currentTarget.style.backgroundColor =
-                                        "#f8fafc";
+                                        "#fafaf7";
                                     }}
                                   >
-                                    <Search size={13} color="#3b82f6" />
+                                    <Search size={12} color="#2563eb" />
                                     <span>{label}</span>
                                   </button>
                                 );
@@ -1520,10 +1485,10 @@ const YouTubeTable = () => {
                         ) : (
                           <p
                             style={{
-                              color: "#94a3b8",
+                              color: "#7a7169",
                               marginBottom: "0",
-                              fontSize: "0.9rem",
-                              marginTop: "8px",
+                              fontSize: "0.78rem",
+                              marginTop: "6px",
                             }}
                           >
                             {filters.query
@@ -1623,7 +1588,7 @@ const YouTubeTable = () => {
                       <td className="yt-td">
                         <div className="yt-metric-cell">
                           <Eye
-                            size={16}
+                            size={14}
                             className="yt-metric-icon"
                           />
                           <span
@@ -1639,7 +1604,7 @@ const YouTubeTable = () => {
                       <td className="yt-td">
                         <div className="yt-metric-cell">
                           <ThumbsUp
-                            size={16}
+                            size={14}
                             className="yt-metric-icon"
                           />
                           <span
@@ -1655,7 +1620,7 @@ const YouTubeTable = () => {
                       <td className="yt-td">
                         <div className="yt-metric-cell">
                           <MessageCircle
-                            size={16}
+                            size={14}
                             className="yt-metric-icon"
                           />
                           <span
@@ -1671,7 +1636,7 @@ const YouTubeTable = () => {
                       <td className="yt-td">
                         <div className="yt-metric-cell">
                           <Users
-                            size={16}
+                            size={14}
                             className="yt-metric-icon"
                           />
                           <span
@@ -1735,27 +1700,27 @@ const YouTubeTable = () => {
               <div
                 className="app-table-footer"
                 style={{
-                  padding: "20px 24px",
+                  padding: "12px 20px",
                   display: "flex",
                   flexDirection: "row",
                   justifyContent: "center",
                   alignItems: "center",
                   flexWrap: "wrap",
-                  gap: "24px",
-                  borderTop: "1px solid var(--card-border)",
-                  backgroundColor: "var(--card-bg)",
+                  gap: "18px",
+                  borderTop: "1px solid #eee1d4",
+                  backgroundColor: "#faf8f5",
                 }}
               >
                 {/* Rows per page & Count */}
                 <div
-                  style={{ display: "flex", alignItems: "center", gap: "10px" }}
+                  style={{ display: "flex", alignItems: "center", gap: "8px" }}
                 >
                   <label
                     htmlFor="limit"
                     style={{
                       marginBottom: "0",
-                      fontSize: "0.85rem",
-                      color: "var(--text-secondary)",
+                      fontSize: "0.74rem",
+                      color: "#7a7169",
                       fontWeight: "600",
                     }}
                   >
@@ -1774,13 +1739,15 @@ const YouTubeTable = () => {
                       }));
                     }}
                     style={{
-                      padding: "5px 10px",
-                      borderRadius: "8px",
-                      border: "1px solid var(--input-border)",
-                      backgroundColor: "var(--card-bg)",
-                      color: "var(--text-primary)",
-                      fontSize: "0.85rem",
+                      padding: "2px 8px",
+                      height: "28px",
+                      borderRadius: "4px",
+                      border: "1px solid #eee1d4",
+                      backgroundColor: "#ffffff",
+                      color: "#1d1d1d",
+                      fontSize: "0.74rem",
                       fontWeight: "600",
+                      fontFamily: "'DM Mono', monospace",
                       outline: "none",
                       cursor: "pointer",
                     }}
@@ -1788,8 +1755,8 @@ const YouTubeTable = () => {
                     <option
                       value={50}
                       style={{
-                        backgroundColor: "var(--card-bg)",
-                        color: "var(--text-primary)",
+                        backgroundColor: "#ffffff",
+                        color: "#1d1d1d",
                       }}
                     >
                       50
@@ -1797,8 +1764,8 @@ const YouTubeTable = () => {
                     <option
                       value={100}
                       style={{
-                        backgroundColor: "var(--card-bg)",
-                        color: "var(--text-primary)",
+                        backgroundColor: "#ffffff",
+                        color: "#1d1d1d",
                       }}
                     >
                       100
@@ -1806,8 +1773,8 @@ const YouTubeTable = () => {
                     <option
                       value={200}
                       style={{
-                        backgroundColor: "var(--card-bg)",
-                        color: "var(--text-primary)",
+                        backgroundColor: "#ffffff",
+                        color: "#1d1d1d",
                       }}
                     >
                       200
@@ -1815,21 +1782,21 @@ const YouTubeTable = () => {
                   </select>
                   <span
                     style={{
-                      fontSize: "0.85rem",
-                      color: "var(--text-secondary)",
+                      fontSize: "0.74rem",
+                      color: "#7a7169",
                       marginLeft: "4px",
                     }}
                   >
                     Showing{" "}
-                    <strong style={{ color: "var(--text-primary)" }}>
+                    <strong style={{ color: "#1d1d1d" }}>
                       {startIndex + 1}
                     </strong>
                     -
-                    <strong style={{ color: "var(--text-primary)" }}>
+                    <strong style={{ color: "#1d1d1d" }}>
                       {endIndex}
                     </strong>{" "}
                     of{" "}
-                    <strong style={{ color: "var(--text-primary)" }}>
+                    <strong style={{ color: "#1d1d1d" }}>
                       {videos.length}
                     </strong>
                   </span>
@@ -1867,7 +1834,7 @@ const YouTubeTable = () => {
                         disabled={currentPage === 1}
                         title="Previous page"
                       >
-                        <ChevronLeft size={16} />
+                        <ChevronLeft size={14} />
                       </button>
                     </li>
 
@@ -1945,7 +1912,7 @@ const YouTubeTable = () => {
                         disabled={currentPage === totalPages}
                         title="Next page"
                       >
-                        <ChevronRight size={16} />
+                        <ChevronRight size={14} />
                       </button>
                     </li>
 
@@ -1969,9 +1936,10 @@ const YouTubeTable = () => {
                 <div className="d-flex align-items-center gap-2">
                   <label
                     htmlFor="jumpToPage"
-                    className="mb-0 small"
+                    className="mb-0"
                     style={{
-                      color: "var(--text-secondary)",
+                      fontSize: "0.74rem",
+                      color: "#7a7169",
                       fontWeight: "600",
                     }}
                   >
@@ -1981,14 +1949,16 @@ const YouTubeTable = () => {
                     id="jumpToPage"
                     type="number"
                     style={{
-                      width: "70px",
-                      padding: "5px 10px",
-                      borderRadius: "8px",
-                      border: "1px solid var(--input-border)",
-                      backgroundColor: "var(--input-bg)",
-                      color: "var(--text-primary)",
-                      fontSize: "0.85rem",
+                      width: "60px",
+                      height: "28px",
+                      padding: "2px 8px",
+                      borderRadius: "4px",
+                      border: "1px solid #eee1d4",
+                      backgroundColor: "#ffffff",
+                      color: "#1d1d1d",
+                      fontSize: "0.74rem",
                       fontWeight: "600",
+                      fontFamily: "'DM Mono', monospace",
                       textAlign: "center",
                       outline: "none",
                     }}

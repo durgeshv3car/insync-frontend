@@ -18,11 +18,11 @@ export const deviceUseChartOptions = () => {
             show: !1,
             position:
                 "bottom",
-            fontFamily: "Inter",
+            fontFamily: "Plus Jakarta Sans",
             fontWeight: 500,
             labels: {
-                colors: "#64748b",
-                fontFamily: "Inter"
+                colors: "#5c5550",
+                fontFamily: "Plus Jakarta Sans"
             },
             markers: {
                 width: 10,

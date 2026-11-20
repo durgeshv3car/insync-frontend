@@ -60,7 +60,7 @@ export const visitorsOverviewChartOption = () => {
         legend: {
             show: !1
         },
-        colors: ["#3454d1", "#25b865", "#d13b4c"],
+        colors: ["#0C45C2", "#86A86C", "#85242B"],
         dataLabels: {
             enabled: !1
         },

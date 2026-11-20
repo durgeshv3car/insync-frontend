@@ -1,7 +1,7 @@
 import { formatDate } from "../dateFormatter";
 
-export const visitorChartOption = (dailyReportsData = [], theme = "light") => {
-  const isLight = theme === "light";
+export const visitorChartOption = (dailyReportsData = []) => {
+  const isLight = true;
   const dataArray = Array.isArray(dailyReportsData)
     ? dailyReportsData
     : dailyReportsData?.data || [];
@@ -25,8 +25,8 @@ export const visitorChartOption = (dailyReportsData = [], theme = "light") => {
     ctrSeries.push(ctr);
   });
 
-  const impressionsColor = isLight ? "#7c3aed" : "#8b5cf6";
-  const ctrColor = isLight ? "#00d2b4" : "#00e5bf";
+  const impressionsColor = "#0C45C2";
+  const ctrColor = "#86A86C";
 
   return {
     series: [
@@ -34,7 +34,7 @@ export const visitorChartOption = (dailyReportsData = [], theme = "light") => {
       { name: "CTR (%)", type: "area", data: ctrSeries },
     ],
     chart: {
-      height: 340,
+      height: "100%",
       type: "area",
       toolbar: { show: false },
       background: "transparent",
@@ -51,7 +51,7 @@ export const visitorChartOption = (dailyReportsData = [], theme = "light") => {
     fill: {
       type: "gradient",
       gradient: {
-        shade: isLight ? "light" : "dark",
+        shade: "light",
         type: "vertical",
         shadeIntensity: 0.5,
         gradientToColors: undefined,
@@ -82,7 +82,7 @@ export const visitorChartOption = (dailyReportsData = [], theme = "light") => {
           fontFamily: "Inter, sans-serif",
           fontSize: "10px",
           fontWeight: 500,
-          colors: isLight ? "#64748b" : "#94a3b8",
+          colors: "#5c5550",
         },
       },
       tooltip: { enabled: false },
@@ -124,13 +124,13 @@ export const visitorChartOption = (dailyReportsData = [], theme = "light") => {
     grid: {
       padding: { left: 10, right: 10, top: 10, bottom: 0 },
       strokeDashArray: 4,
-      borderColor: isLight ? "rgba(226, 232, 240, 0.8)" : "rgba(255,255,255,0.07)",
+      borderColor: "#eee1d4",
       xaxis: { lines: { show: false } },
       yaxis: { lines: { show: true } },
     },
-    theme: { mode: isLight ? "light" : "dark" },
+    theme: { mode: "light" },
     tooltip: {
-      theme: isLight ? "light" : "dark",
+      theme: "light",
       shared: true,
       intersect: false,
       y: {

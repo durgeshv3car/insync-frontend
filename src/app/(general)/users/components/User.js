@@ -1,16 +1,31 @@
 "use client";
+
 import React, { useEffect, useState } from "react";
-import { Pencil, Trash2, User } from "lucide-react";
+import {
+  Pencil,
+  Trash2,
+  User,
+  Users,
+  Search,
+  FolderGit2,
+  Plus,
+  Shield,
+  ShieldAlert,
+  ShieldCheck,
+  CheckCircle2,
+  X,
+} from "lucide-react";
 import EditUserModal from "./EditUserModal";
 import { useRouter } from "next/navigation";
 import { deleteUser, deleteUserAudience, getAllUsers } from "@/services/users";
-import { Modal, Button } from "react-bootstrap";
-import PageHeader from "@/components/shared/pageHeader/PageHeader";
+import { Modal } from "react-bootstrap";
 import Select from "react-select";
 import { addAudienceToUser, getAudience } from "@/services/createaudience";
+import "../styles.css";
 
 function UserPage() {
   const [users, setUsers] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const router = useRouter();
 
   const [editingUser, setEditingUser] = useState(null);
@@ -70,7 +85,7 @@ function UserPage() {
         const refreshedUsers = await getAllUsers();
         if (refreshedUsers.message && refreshedUsers.userData) {
           setUsers(refreshedUsers.userData);
-          const updatedUser = refreshedUsers.userData.find(u => u.email === selectedUserEmail);
+          const updatedUser = refreshedUsers.userData.find((u) => u.email === selectedUserEmail);
           if (updatedUser) {
             setCampaignsData(updatedUser.AudienceId || []);
           }
@@ -81,12 +96,12 @@ function UserPage() {
     }
   };
 
-  const allocatedIds = new Set(campaignsData.map(c => c._id));
+  const allocatedIds = new Set(campaignsData.map((c) => c._id));
   const availableCampaignOptions = allCampaigns
-    .filter(c => !allocatedIds.has(c._id))
-    .map(c => ({
+    .filter((c) => !allocatedIds.has(c._id))
+    .map((c) => ({
       value: c._id,
-      label: c.reportName || c.title || c._id
+      label: c.reportName || c.title || c._id,
     }));
 
   const handleSave = (_id, updatedData) => {
@@ -111,380 +126,415 @@ function UserPage() {
     }
   };
 
+  // Filter users by search term (email, role, or id)
+  const filteredUsers = users.filter((u) => {
+    if (!searchTerm.trim()) return true;
+    const term = searchTerm.toLowerCase();
+    const id = (u._id || "").toLowerCase();
+    const email = (u.email || "").toLowerCase();
+    const role = (u.role || "").toLowerCase().replace("_", " ");
+    return id.includes(term) || email.includes(term) || role.includes(term);
+  });
+
   return (
-    <div>
-      {/* ── Page Wrapper ── */}
-      <div className="app-page-wrapper">
-        <PageHeader />
-
-        {/* <div className="d-flex align-items-center justify-content-between mb-4">
+    <div className="app-page-wrapper">
+      {/* ── Section Header / Divider (Les Intranquilles System) ── */}
+      <div className="users-section-divider">
+        <div className="users-section-heading">
           <div>
-            <h4 className="app-page-title">Users</h4>
-            <p className="app-page-subtitle">Manage all users, roles and campaign allocations</p>
+            <h2>User Directory &amp; Permissions</h2>
+            <span className="users-section-caption">
+              System credentials, role-based access management, and campaign allocations
+            </span>
           </div>
-          <div className="user-count-badge">
-            <User size={15} />
-            {users.length} Users
-          </div>
-        </div> */}
+        </div>
 
-        {/* ── Main Card ── */}
-        <div className="app-card">
-          <div className="table-responsive">
-            <table style={{ width: "100%", borderCollapse: "collapse" }}>
-              {/* ── Table Head ── */}
-              <thead>
-                <tr className="app-table-head">
-                  {["ID", "EMAIL", "ROLE", "ACTIONS"].map((col, i) => (
-                    <th key={col} className="app-table-th" style={{
-                      textAlign: i === 2 ? "center" : i === 3 ? "right" : "left",
-                    }}>
-                      {col}
-                    </th>
-                  ))}
+        <div className="users-count-chip">
+          <span className="users-count-dot"></span>
+          <span>{users.length} Users Enrolled</span>
+        </div>
+      </div>
+
+      {/* ── Master Folio Card ── */}
+      <div className="users-folio-card">
+        {/* Table Toolbar */}
+        <div className="users-table-toolbar">
+          <div className="users-toolbar-title-wrap">
+            <div className="users-toolbar-icon">
+              <Users size={16} />
+            </div>
+            <h3 className="users-toolbar-label">Enrolled Accounts</h3>
+          </div>
+
+          <div className="users-search-box">
+            <Search size={14} color="#7a7169" />
+            <input
+              type="text"
+              placeholder="Search users..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            {searchTerm && (
+              <button
+                type="button"
+                onClick={() => setSearchTerm("")}
+                style={{
+                  border: "none",
+                  background: "transparent",
+                  color: "#a3998f",
+                  padding: 0,
+                  cursor: "pointer",
+                  display: "flex",
+                }}
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Responsive Table */}
+        <div className="users-table-responsive">
+          <table className="users-table">
+            <thead className="users-thead">
+              <tr>
+                <th className="users-th" style={{ width: "32%" }}>Account Identity / ID</th>
+                <th className="users-th" style={{ width: "34%" }}>Email Address</th>
+                <th className="users-th" style={{ width: "16%", textAlign: "center" }}>Role Tier</th>
+                <th className="users-th" style={{ width: "18%", textAlign: "right" }}>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody className="users-tbody">
+              {filteredUsers.length === 0 ? (
+                <tr>
+                  <td colSpan="4" className="users-empty-state">
+                    <div className="users-empty-icon">
+                      <User size={24} />
+                    </div>
+                    <h4 className="users-empty-title">
+                      {searchTerm ? "No Matching Users Found" : "No Users Enrolled"}
+                    </h4>
+                    <p className="users-empty-caption">
+                      {searchTerm
+                        ? `No accounts match "${searchTerm}". Try another search term.`
+                        : "There are currently no registered accounts in the system directory."}
+                    </p>
+                  </td>
                 </tr>
-              </thead>
+              ) : (
+                filteredUsers.map((user) => {
+                  const isSuper = user.role === "super_admin";
+                  const isAdmin = user.role === "admin";
+                  const roleClass = isSuper ? "super-admin" : isAdmin ? "admin" : "user";
+                  const roleLabel = isSuper
+                    ? "Super Admin"
+                    : isAdmin
+                    ? "Admin"
+                    : "User";
 
-              {/* ── Table Body ── */}
-              <tbody>
-                {users.length === 0 ? (
-                  <tr>
-                    <td colSpan="4" style={{ padding: "60px 20px", textAlign: "center", color: "var(--text-secondary)", fontSize: "14px" }}>
-                      <User size={40} style={{ marginBottom: "12px", opacity: 0.3, display: "block", margin: "0 auto 12px" }} />
-                      No users found
-                    </td>
-                  </tr>
-                ) : (
-                  users.map((user) => (
-                    <tr key={user._id} className="app-table-row">
-                      {/* ID cell */}
-                      <td style={{ padding: "16px 20px" }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                          <div style={{
-                            width: "36px",
-                            height: "36px",
-                            borderRadius: "10px",
-                            background: "linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            flexShrink: 0,
-                            boxShadow: "0 2px 8px rgba(37,99,235,0.25)",
-                            color: "#ffffff",
-                          }}>
-                            <User size={15} color="#fff" />
+                  const initial = (user.email || "U").charAt(0).toUpperCase();
+
+                  return (
+                    <tr key={user._id}>
+                      {/* Identity & ID */}
+                      <td className="users-td">
+                        <div className="user-identity-cell">
+                          <div className="user-avatar-mark">
+                            {initial}
                           </div>
-                          <div style={{ display: "flex", flexDirection: "column" }}>
-                            <span style={{
-                              fontSize: "12px",
-                              color: "var(--text-secondary)",
-                              fontFamily: "'JetBrains Mono', 'SF Mono', 'Fira Code', monospace",
-                              letterSpacing: "-0.2px",
-                            }}>
+                          <div>
+                            <span className="user-id-code" title={user._id}>
                               {user._id}
                             </span>
                           </div>
                         </div>
                       </td>
 
-                      {/* Email cell */}
-                      <td style={{ padding: "16px 20px" }}>
-                        <span style={{ fontSize: "13.5px", color: "var(--text-primary)", fontWeight: 600, letterSpacing: "-0.1px" }}>
-                          {user.email}
+                      {/* Email */}
+                      <td className="users-td">
+                        <span className="user-email-text">{user.email}</span>
+                      </td>
+
+                      {/* Role Badge */}
+                      <td className="users-td" style={{ textAlign: "center" }}>
+                        <span className={`role-badge ${roleClass}`}>
+                          <span className="role-badge-dot"></span>
+                          {roleLabel}
                         </span>
                       </td>
 
-                      {/* Role badge */}
-                      <td style={{ padding: "16px 20px", textAlign: "center" }}>
-                        {(() => {
-                          const isSuper = user.role === "super_admin";
-                          const isAdmin = user.role === "admin";
-                          const bg = isSuper
-                            ? "var(--badge-super-bg)"
-                            : isAdmin
-                              ? "var(--badge-admin-bg)"
-                              : "var(--badge-user-bg)";
-                          const color = isSuper
-                            ? "var(--badge-super-color)"
-                            : isAdmin
-                              ? "var(--badge-admin-color)"
-                              : "var(--badge-user-color)";
-                          const border = isSuper
-                            ? "var(--badge-super-border)"
-                            : isAdmin
-                              ? "var(--badge-admin-border)"
-                              : "var(--badge-user-border)";
-                          const dotBg = isSuper ? "#3B82F6" : isAdmin ? "#10B981" : "#94A3B8";
-
-                          return (
-                            <span style={{
-                              display: "inline-flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              gap: "6px",
-                              width: "115px",
-                              padding: "5px 0",
-                              borderRadius: "20px",
-                              fontSize: "11.5px",
-                              fontWeight: 600,
-                              background: bg,
-                              color: color,
-                              border: `1px solid ${border}`,
-                              textTransform: "capitalize",
-                              letterSpacing: "0.2px",
-                              whiteSpace: "nowrap",
-                            }}>
-                              <span style={{
-                                width: "6px",
-                                height: "6px",
-                                borderRadius: "50%",
-                                backgroundColor: dotBg,
-                                display: "inline-block",
-                                flexShrink: 0,
-                              }} />
-                              {user.role ? user.role.replace("_", " ") : "user"}
-                            </span>
-                          );
-                        })()}
-                      </td>
-
-                      {/* Action buttons */}
-                      <td style={{ padding: "16px 20px" }}>
-                        <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "8px" }}>
-                          {/* Campaigns */}
+                      {/* Action Buttons */}
+                      <td className="users-td">
+                        <div className="users-actions-group">
+                          {/* Campaigns Allocation */}
                           <button
+                            type="button"
+                            className="user-action-btn campaigns"
                             onClick={() => handleOpenCampaigns(user)}
-                            style={{
-                              display: "inline-flex", alignItems: "center", gap: "6px",
-                              padding: "7px 13px", borderRadius: "9px", border: "1px solid #DBEAFE",
-                              background: "#EFF6FF", color: "#1D4ED8", fontSize: "12px", fontWeight: 600,
-                              cursor: "pointer", transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
-                              boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
-                            }}
-                            onMouseEnter={e => {
-                              e.currentTarget.style.background = "#2563EB";
-                              e.currentTarget.style.color = "#ffffff";
-                              e.currentTarget.style.borderColor = "#2563EB";
-                              e.currentTarget.style.transform = "translateY(-1px)";
-                              e.currentTarget.style.boxShadow = "0 4px 12px rgba(37, 99, 235, 0.25)";
-                            }}
-                            onMouseLeave={e => {
-                              e.currentTarget.style.background = "#EFF6FF";
-                              e.currentTarget.style.color = "#1D4ED8";
-                              e.currentTarget.style.borderColor = "#DBEAFE";
-                              e.currentTarget.style.transform = "translateY(0)";
-                              e.currentTarget.style.boxShadow = "0 1px 2px rgba(0,0,0,0.03)";
-                            }}
+                            title="Manage allocated campaigns"
                           >
-                            <User size={14} /> Campaigns
+                            <FolderGit2 size={13} />
+                            <span>Campaigns</span>
                           </button>
 
-                          {/* Edit */}
+                          {/* Edit User */}
                           <button
+                            type="button"
+                            className="user-action-btn edit"
                             onClick={() => handleEdit(user._id, user)}
-                            style={{
-                              display: "inline-flex", alignItems: "center", gap: "6px",
-                              padding: "7px 13px", borderRadius: "9px", border: "1px solid #FEF3C7",
-                              background: "#FFFBEB", color: "#D97706", fontSize: "12px", fontWeight: 600,
-                              cursor: "pointer", transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
-                              boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
-                            }}
-                            onMouseEnter={e => {
-                              e.currentTarget.style.background = "#D97706";
-                              e.currentTarget.style.color = "#ffffff";
-                              e.currentTarget.style.borderColor = "#D97706";
-                              e.currentTarget.style.transform = "translateY(-1px)";
-                              e.currentTarget.style.boxShadow = "0 4px 12px rgba(217, 119, 6, 0.25)";
-                            }}
-                            onMouseLeave={e => {
-                              e.currentTarget.style.background = "#FFFBEB";
-                              e.currentTarget.style.color = "#D97706";
-                              e.currentTarget.style.borderColor = "#FEF3C7";
-                              e.currentTarget.style.transform = "translateY(0)";
-                              e.currentTarget.style.boxShadow = "0 1px 2px rgba(0,0,0,0.03)";
-                            }}
+                            title="Edit account credentials"
                           >
-                            <Pencil size={14} /> Edit
+                            <Pencil size={13} />
+                            <span>Edit</span>
                           </button>
 
-                          {/* Delete */}
+                          {/* Delete User */}
                           <button
+                            type="button"
+                            className="user-action-btn delete"
                             onClick={() => handleDelete(user._id)}
-                            style={{
-                              display: "inline-flex", alignItems: "center", gap: "6px",
-                              padding: "7px 13px", borderRadius: "9px", border: "1px solid #FEE2E2",
-                              background: "#FEF2F2", color: "#DC2626", fontSize: "12px", fontWeight: 600,
-                              cursor: "pointer", transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
-                              boxShadow: "0 1px 2px rgba(0,0,0,0.03)",
-                            }}
-                            onMouseEnter={e => {
-                              e.currentTarget.style.background = "#DC2626";
-                              e.currentTarget.style.color = "#ffffff";
-                              e.currentTarget.style.borderColor = "#DC2626";
-                              e.currentTarget.style.transform = "translateY(-1px)";
-                              e.currentTarget.style.boxShadow = "0 4px 12px rgba(220, 38, 38, 0.25)";
-                            }}
-                            onMouseLeave={e => {
-                              e.currentTarget.style.background = "#FEF2F2";
-                              e.currentTarget.style.color = "#DC2626";
-                              e.currentTarget.style.borderColor = "#FEE2E2";
-                              e.currentTarget.style.transform = "translateY(0)";
-                              e.currentTarget.style.boxShadow = "0 1px 2px rgba(0,0,0,0.03)";
-                            }}
+                            title="Delete user account"
                           >
-                            <Trash2 size={14} /> Delete
+                            <Trash2 size={13} />
+                            <span>Delete</span>
                           </button>
                         </div>
                       </td>
                     </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          {/* ── Table Footer ── */}
-          {users.length > 0 && (
-            <div className="app-table-footer user-table-footer">
-              <span>
-                Showing <strong>{users.length}</strong> users
-              </span>
-              <span>InSync User Management</span>
-            </div>
-          )}
+                  );
+                })
+              )}
+            </tbody>
+          </table>
         </div>
+
+        {/* Table Footer */}
+        {users.length > 0 && (
+          <div className="users-table-footer">
+            <span>
+              Showing <strong>{filteredUsers.length}</strong> of <strong>{users.length}</strong> accounts
+            </span>
+            <span>InSync User Directory • Publishing System</span>
+          </div>
+        )}
       </div>
 
-      {/* ══════════════════════════════════
-          CAMPAIGNS MODAL
-      ══════════════════════════════════ */}
-      <Modal show={showCampaignsModal} onHide={() => setShowCampaignsModal(false)} size="lg" centered>
-        <Modal.Header closeButton style={{
-          background: "var(--modal-bg)",
-          borderBottom: "1px solid var(--modal-border)",
-          padding: "18px 24px",
-          borderTopLeftRadius: "16px",
-          borderTopRightRadius: "16px",
-        }}>
-          <Modal.Title style={{ color: "var(--text-primary)", fontWeight: 700, fontSize: "17px", display: "flex", alignItems: "center", gap: "10px" }}>
-            <div style={{
-              width: "34px", height: "34px", borderRadius: "10px",
-              background: "linear-gradient(135deg,#2563EB,#3B82F6)",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              boxShadow: "0 2px 8px rgba(37,99,235,0.3)"
-            }}>
-              <User size={16} color="#fff" />
+      {/* ══════════════════════════════════════════════════════════════════
+          CAMPAIGNS ALLOCATION MODAL (LES INTRANQUILLES STYLING)
+      ══════════════════════════════════════════════════════════════════ */}
+      <Modal
+        show={showCampaignsModal}
+        onHide={() => setShowCampaignsModal(false)}
+        size="lg"
+        centered
+        contentClassName="users-modal-content"
+      >
+        <Modal.Header closeButton className="users-modal-header">
+          <Modal.Title className="users-modal-title">
+            <div className="users-modal-title-badge">
+              <FolderGit2 size={16} />
             </div>
             Campaign Allocations
           </Modal.Title>
         </Modal.Header>
 
-        <Modal.Body style={{ background: "var(--page-bg)", padding: "24px" }}>
+        <Modal.Body className="users-modal-body">
+          {/* Target User Info */}
+          <div
+            style={{
+              padding: "10px 16px",
+              backgroundColor: "#fafaf7",
+              border: "1px solid #eee1d4",
+              borderRadius: "6px",
+              fontSize: "0.825rem",
+              color: "#1d1d1d",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: "20px",
+              flexWrap: "wrap",
+              gap: "8px",
+            }}
+          >
+            <div>
+              <span
+                style={{
+                  fontFamily: '"DM Mono", monospace',
+                  fontSize: "0.72rem",
+                  color: "#7a7169",
+                  textTransform: "uppercase",
+                  fontWeight: 700,
+                  marginRight: "8px",
+                }}
+              >
+                Target Account:
+              </span>
+              <strong style={{ color: "#2563eb", fontFamily: '"DM Mono", monospace' }}>
+                {selectedUserEmail}
+              </strong>
+            </div>
+
+            <span
+              style={{
+                fontFamily: '"DM Mono", monospace',
+                fontSize: "0.72rem",
+                color: "#7a7169",
+              }}
+            >
+              {campaignsData.length} Campaigns Assigned
+            </span>
+          </div>
+
           {/* Allocate Panel */}
-          <div style={{
-            background: "var(--card-bg)",
-            borderRadius: "12px",
-            border: "1px solid var(--card-border)",
-            padding: "20px",
-            marginBottom: "20px",
-            boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-          }}>
-            <p style={{ margin: "0 0 12px", fontWeight: 700, color: "var(--text-primary)", fontSize: "14px" }}>
-              Allocate New Campaign
-            </p>
-            <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <div style={{ flex: 1 }}>
+          <div className="users-modal-panel">
+            <div className="users-panel-title">Allocate New Campaign</div>
+            <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
+              <div style={{ flex: "1 1 280px" }}>
                 <Select
                   options={availableCampaignOptions}
                   value={selectedCampaignToAllocate}
                   onChange={setSelectedCampaignToAllocate}
-                  placeholder="Select a campaign to allocate..."
+                  placeholder="Select a campaign to assign..."
                   isSearchable
                   isClearable
                   styles={{
-                    control: (base) => ({ ...base, borderRadius: "9px", borderColor: "var(--card-border)", background: "var(--card-bg)", fontSize: "13px", minHeight: "40px" }),
-                    singleValue: (base) => ({ ...base, color: "var(--text-primary)" }),
-                    menu: (base) => ({ ...base, background: "var(--card-bg)", borderColor: "var(--card-border)" }),
-                    option: (base, state) => ({ ...base, fontSize: "13px", background: state.isSelected ? "#2563EB" : state.isFocused ? "rgba(37, 99, 235, 0.1)" : "transparent", color: state.isSelected ? "#fff" : "var(--text-primary)" }),
+                    control: (base, state) => ({
+                      ...base,
+                      borderRadius: "6px",
+                      borderColor: state.isFocused ? "#2563eb" : "#eee1d4",
+                      backgroundColor: "#fafaf7",
+                      boxShadow: state.isFocused ? "0 0 0 3px rgba(37, 99, 235, 0.12)" : "none",
+                      fontSize: "0.76rem",
+                      minHeight: "36px",
+                      transition: "all 0.15s ease",
+                    }),
+                    singleValue: (base) => ({
+                      ...base,
+                      color: "#1d1d1d",
+                      fontWeight: 500,
+                    }),
+                    menu: (base) => ({
+                      ...base,
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #eee1d4",
+                      borderRadius: "6px",
+                      boxShadow: "0 10px 25px rgba(50, 48, 47, 0.08)",
+                      overflow: "hidden",
+                      zIndex: 9999,
+                    }),
+                    option: (base, state) => ({
+                      ...base,
+                      fontSize: "0.76rem",
+                      backgroundColor: state.isSelected
+                        ? "#2563eb"
+                        : state.isFocused
+                        ? "rgba(37, 99, 235, 0.08)"
+                        : "transparent",
+                      color: state.isSelected ? "#ffffff" : "#1d1d1d",
+                      cursor: "pointer",
+                      padding: "8px 12px",
+                    }),
                   }}
                 />
               </div>
-              <Button
-                variant="primary"
+
+              <button
+                type="button"
+                className="users-btn-primary"
                 onClick={handleAllocateCampaign}
                 disabled={!selectedCampaignToAllocate}
-                style={{
-                  background: "linear-gradient(135deg,#2563EB,#3B82F6)",
-                  border: "none",
-                  borderRadius: "9px",
-                  fontWeight: 600,
-                  fontSize: "13px",
-                  padding: "9px 20px",
-                  boxShadow: "0 4px 12px rgba(37,99,235,0.35)",
-                  whiteSpace: "nowrap",
-                }}
               >
-                Allocate
-              </Button>
+                <Plus size={14} />
+                <span>Assign Campaign</span>
+              </button>
             </div>
           </div>
 
           {/* Campaigns Sub-table */}
-          <div style={{
-            background: "var(--card-bg)",
-            borderRadius: "12px",
-            border: "1px solid var(--card-border)",
-            overflow: "hidden",
-            boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
-          }}>
-            <div style={{ padding: "14px 20px", borderBottom: "1px solid var(--card-border)", background: "var(--table-header-bg)" }}>
-              <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--text-secondary)", letterSpacing: "0.6px", textTransform: "uppercase" }}>
-                Allocated Campaigns ({campaignsData.length})
+          <div
+            style={{
+              backgroundColor: "#ffffff",
+              border: "1px solid #eee1d4",
+              borderRadius: "6px",
+              overflow: "hidden",
+            }}
+          >
+            <div
+              style={{
+                padding: "12px 18px",
+                borderBottom: "1px solid #eee1d4",
+                backgroundColor: "#fafaf7",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: '"DM Mono", monospace',
+                  fontSize: "0.72rem",
+                  fontWeight: 700,
+                  color: "#7a7169",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                }}
+              >
+                Currently Assigned ({campaignsData.length})
               </span>
             </div>
-            <div className="table-responsive">
-              <table style={{ width: "100%", borderCollapse: "collapse" }}>
-                <thead>
-                  <tr style={{ background: "var(--table-header-bg)", borderBottom: "1px solid var(--card-border)" }}>
-                    {["Report Name", "Advertiser ID", "Campaign ID", "Insertion Order ID", "Action"].map(col => (
-                      <th key={col} style={{ padding: "11px 16px", fontSize: "11px", fontWeight: 700, color: "var(--text-secondary)", letterSpacing: "0.6px", textTransform: "uppercase", whiteSpace: "nowrap" }}>
-                        {col}
-                      </th>
-                    ))}
+
+            <div className="users-table-responsive">
+              <table className="users-table">
+                <thead className="users-thead">
+                  <tr>
+                    <th className="users-th">Report Name</th>
+                    <th className="users-th">Advertiser ID</th>
+                    <th className="users-th">Campaign ID</th>
+                    <th className="users-th">IO ID</th>
+                    <th className="users-th" style={{ textAlign: "right" }}>Action</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="users-tbody">
                   {campaignsData.length === 0 ? (
                     <tr>
-                      <td colSpan="5" style={{ padding: "40px 16px", textAlign: "center", color: "var(--text-secondary)", fontSize: "13px" }}>
-                        No campaigns allocated yet
+                      <td
+                        colSpan="5"
+                        style={{
+                          padding: "36px 16px",
+                          textAlign: "center",
+                          color: "#7a7169",
+                          fontSize: "0.85rem",
+                          fontFamily: "Plus Jakarta Sans, sans-serif",
+                        }}
+                      >
+                        No campaigns currently assigned to this account
                       </td>
                     </tr>
                   ) : (
                     campaignsData.map((c) => (
-                      <tr
-                        key={c._id}
-                        className="app-table-row"
-                      >
-                        <td style={{ padding: "12px 16px", fontSize: "13px", color: "var(--text-primary)", fontWeight: 500 }}>{c.reportName}</td>
-                        <td style={{ padding: "12px 16px", fontSize: "12.5px", color: "var(--text-secondary)" }}>{c.advertiserId}</td>
-                        <td style={{ padding: "12px 16px", fontSize: "12.5px", color: "var(--text-secondary)" }}>{c.campaignId}</td>
-                        <td style={{ padding: "12px 16px", fontSize: "12.5px", color: "var(--text-secondary)" }}>{c.insertionOrderId}</td>
-                        <td style={{ padding: "12px 16px" }}>
-                          {" "}
+                      <tr key={c._id}>
+                        <td className="users-td" style={{ fontWeight: 600 }}>
+                          {c.reportName}
+                        </td>
+                        <td className="users-td">
+                          <span className="user-id-code">{c.advertiserId}</span>
+                        </td>
+                        <td className="users-td">
+                          <span className="user-id-code">{c.campaignId}</span>
+                        </td>
+                        <td className="users-td">
+                          <span className="user-id-code">{c.insertionOrderId}</span>
+                        </td>
+                        <td className="users-td" style={{ textAlign: "right" }}>
                           <button
+                            type="button"
+                            className="user-action-btn delete"
                             onClick={() => handleDeleteAudience(c._id)}
-                            style={{
-                              display: "inline-flex", alignItems: "center", gap: "5px",
-                              padding: "5px 10px", borderRadius: "7px",
-                              border: "1px solid #FECACA", background: "#FEF2F2",
-                              color: "#DC2626", fontSize: "12px", fontWeight: 600,
-                              cursor: "pointer", transition: "all 0.18s ease",
-                            }}
-                            onMouseEnter={e => { e.currentTarget.style.background = "#DC2626"; e.currentTarget.style.color = "#fff"; }}
-                            onMouseLeave={e => { e.currentTarget.style.background = "#FEF2F2"; e.currentTarget.style.color = "#DC2626"; }}
+                            title="Remove campaign allocation"
                           >
-                            <Trash2 size={13} /> Delete
+                            <Trash2 size={12} />
+                            <span>Remove</span>
                           </button>
                         </td>
                       </tr>
@@ -496,21 +546,18 @@ function UserPage() {
           </div>
         </Modal.Body>
 
-        <Modal.Footer style={{ background: "var(--modal-bg)", borderTop: "1px solid var(--modal-border)", padding: "14px 24px" }}>
-          <Button
+        <Modal.Footer className="users-modal-footer">
+          <button
+            type="button"
+            className="users-btn-secondary"
             onClick={() => setShowCampaignsModal(false)}
-            style={{
-              background: "var(--page-bg)", border: "1px solid var(--card-border)",
-              color: "var(--text-primary)", borderRadius: "9px",
-              fontWeight: 600, fontSize: "13px", padding: "8px 20px",
-            }}
           >
             Close
-          </Button>
+          </button>
         </Modal.Footer>
       </Modal>
 
-      {/* Edit Modal */}
+      {/* Edit User Modal */}
       <EditUserModal
         show={showModal}
         onClose={() => setShowModal(false)}

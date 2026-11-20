@@ -15,7 +15,7 @@ export const webAnalyticsChartOptions = () => {
         },
         dataLabels: { enabled: !1, offsetX: -6, style: { fontSize: "12px", colors: ["#fff"] } },
         stroke: { show: !1, width: 1, colors: ["#fff"] },
-        colors: ["#E1E3EA", "#3454d1"],
+        colors: ["#EEE1D4", "#0C45C2"],
         xaxis: { categories: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], axisBorder: { show: !1 }, axisTicks: { show: !1 }, labels: { style: { colors: "#64748b", fontFamily: "Inter" } } },
         yaxis: {
             labels: {

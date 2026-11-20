@@ -19,6 +19,7 @@ import {
 } from "@/services/demographics";
 import { formatDate } from "@/utils/dateFormatter";
 import { FiSmartphone, FiMonitor, FiTablet, FiTv, FiDownload } from "react-icons/fi";
+import { Monitor, Smartphone, Users, Table } from "lucide-react";
 
 const getDeviceIcon = (type) => {
   const t = type?.toLowerCase() || "";
@@ -105,7 +106,8 @@ export default function OverviewPage() {
     const insertionOrderId = localStorage.getItem("insertionId");
     const storedAudienceId = localStorage.getItem("audienceId");
 
-    if (storedRange) setDateRange(storedRange);
+    if (storedRange && storedRange !== "Select Date") setDateRange(storedRange);
+    else setDateRange("LAST_30_DAYS");
     if (storedStart) setStartDate(storedStart);
     if (storedEnd) setEndDate(storedEnd);
     if (storedAudienceId) setAudienceId(storedAudienceId);
@@ -116,7 +118,7 @@ export default function OverviewPage() {
       const key = event.key ?? event?.detail?.key;
       const newValue = event.newValue ?? event?.detail?.newValue;
 
-      if (key === "selectedRange") setDateRange(newValue);
+      if (key === "selectedRange") setDateRange(newValue && newValue !== "Select Date" ? newValue : "LAST_30_DAYS");
       if (key === "startDate") setStartDate(newValue || "");
       if (key === "endDate") setEndDate(newValue || "");
       if (key === "audienceId") setAudienceId(newValue || "");
@@ -442,28 +444,28 @@ export default function OverviewPage() {
             {
               label: "Impressions",
               data: dailyData.impressions,
-              borderColor: "#6366f1",
-              backgroundColor: "rgba(99, 102, 241, 0.08)",
+              borderColor: "#0C45C2",
+              backgroundColor: "rgba(12, 69, 194, 0.08)",
               borderWidth: 3.5,
               fill: true,
               tension: 0.45,
               pointRadius: 5,
               pointHoverRadius: 8,
-              pointBackgroundColor: "#6366f1",
+              pointBackgroundColor: "#0C45C2",
               pointBorderColor: "#fff",
               pointBorderWidth: 2,
             },
             {
               label: "VCR",
               data: dailyData.vcr,
-              borderColor: "#ec4899",
+              borderColor: "#641319",
               backgroundColor: "transparent",
               borderWidth: 2.5,
               fill: false,
               tension: 0.45,
               pointRadius: 4,
               pointHoverRadius: 7,
-              pointBackgroundColor: "#ec4899",
+              pointBackgroundColor: "#641319",
               pointBorderColor: "#fff",
               pointBorderWidth: 2,
               yAxisID: "y1",
@@ -482,17 +484,17 @@ export default function OverviewPage() {
               labels: {
                 padding: 5,
                 font: { size: 13, weight: "600" },
-                color: "#cbd5e1",
+                color: "var(--text-primary, #1d1d1d)",
               },
             },
             tooltip: {
-              backgroundColor: "rgba(15,23,42,0.95)",
+              backgroundColor: "rgba(50, 48, 47, 0.95)",
               padding: 16,
-              titleColor: "#f1f5f9",
-              bodyColor: "#94a3b8",
+              titleColor: "#f5f5ee",
+              bodyColor: "#eee1d4",
               titleFont: { size: 14, weight: "bold" },
               bodyFont: { size: 12 },
-              borderColor: "rgba(255,255,255,0.12)",
+              borderColor: "#eee1d4",
               borderWidth: 1,
               cornerRadius: 6,
               displayColors: true,
@@ -557,11 +559,11 @@ export default function OverviewPage() {
             {
               data: [35, 28, 18, 12, 7],
               backgroundColor: [
-                "#6366f1",
-                "#ec4899",
-                "#06b6d4",
-                "#10b981",
-                "#f59e0b",
+                "#0C45C2",
+                "#641319",
+                "#86A86C",
+                "#387F93",
+                "#85242B",
               ],
               borderColor: "transparent",
               borderWidth: 2,
@@ -577,7 +579,7 @@ export default function OverviewPage() {
               labels: {
                 font: { size: 12 },
                 padding: 15,
-                color: "#cbd5e1",
+                color: "var(--text-primary, #1d1d1d)",
               },
             },
           },
@@ -602,7 +604,7 @@ export default function OverviewPage() {
             {
               label: "Count",
               data: [2400, 1800, 900, 450, 200],
-              backgroundColor: "#6366f1",
+              backgroundColor: "#0C45C2",
               borderRadius: 4,
             },
           ],
@@ -615,8 +617,8 @@ export default function OverviewPage() {
           scales: {
             x: {
               beginAtZero: true,
-              grid: { color: "rgba(255,255,255,0.06)" },
-              ticks: { color: "#94a3b8" },
+              grid: { color: "rgba(238,225,212,0.4)" },
+              ticks: { color: "var(--text-secondary, #7f545b)" },
             },
           },
         },
@@ -634,17 +636,17 @@ export default function OverviewPage() {
             {
               label: "Google",
               data: [500, 600, 700, 800, 900, 800, 700],
-              backgroundColor: "#6366f1",
+              backgroundColor: "#0C45C2",
             },
             {
               label: "Meta",
               data: [400, 500, 600, 700, 800, 700, 600],
-              backgroundColor: "#ec4899",
+              backgroundColor: "#641319",
             },
             {
               label: "TikTok",
               data: [300, 400, 500, 600, 700, 600, 500],
-              backgroundColor: "#06b6d4",
+              backgroundColor: "#86A86C",
             },
           ],
         },
@@ -652,13 +654,13 @@ export default function OverviewPage() {
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            x: { stacked: true, ticks: { color: "#94a3b8" }, grid: { color: "rgba(255,255,255,0.06)" } },
-            y: { stacked: true, ticks: { color: "#94a3b8" }, grid: { color: "rgba(255,255,255,0.06)" } },
+            x: { stacked: true, ticks: { color: "var(--text-secondary, #7f545b)" }, grid: { color: "rgba(238,225,212,0.4)" } },
+            y: { stacked: true, ticks: { color: "var(--text-secondary, #7f545b)" }, grid: { color: "rgba(238,225,212,0.4)" } },
           },
           plugins: {
             legend: {
               position: "bottom",
-              labels: { padding: 15, color: "#cbd5e1" },
+              labels: { padding: 15, color: "var(--text-primary, #1d1d1d)" },
             },
           },
         },
@@ -680,12 +682,12 @@ export default function OverviewPage() {
               label: "Impressions by Device",
               data: aggregatedData.map((item) => item.impressions),
               backgroundColor: [
-                "#6366f1",
-                "#ec4899",
-                "#06b6d4",
-                "#10b981",
-                "#f59e0b",
-                "#8b5cf6",
+                "#0C45C2",
+                "#641319",
+                "#86A86C",
+                "#387F93",
+                "#85242B",
+                "#7F545B",
               ],
               borderRadius: 6,
             },
@@ -775,9 +777,19 @@ export default function OverviewPage() {
           {/* Left: Device & Ad type Impression */}
           <div className="device-analytics-card">
             <div className="device-analytics-header">
-              <h2 className="device-analytics-title">Device & Ad type Impression</h2>
-              <span className="device-analytics-total">
-                Total: <strong>{formatNumber(totalDeviceImpressions)}</strong>
+              <div className="table-header-left">
+                <div className="table-card-icon">
+                  <Monitor size={15} />
+                </div>
+                <div>
+                  <h3 className="table-card-title">Device &amp; Ad Type Breakdown</h3>
+                  <p className="table-card-subtitle">
+                    Impression delivery across smart phone, desktop, and tablet
+                  </p>
+                </div>
+              </div>
+              <span className="audience-badge-chip">
+                Total: {formatNumber(totalDeviceImpressions)}
               </span>
             </div>
 
@@ -863,7 +875,17 @@ export default function OverviewPage() {
             </div>
           )}
           <div className="table-header">
-            <h3>Device Performance Summary</h3>
+            <div className="table-header-left">
+              <div className="table-card-icon">
+                <Table size={15} />
+              </div>
+              <div>
+                <h3 className="table-card-title">Device Performance Summary</h3>
+                <p className="table-card-subtitle">
+                  Comprehensive delivery and engagement metrics across hardware types
+                </p>
+              </div>
+            </div>
 
             <div className="table-actions">
               <button
@@ -1079,7 +1101,17 @@ function GenderLevelPerformance({ dailyReportsData }) {
   return (
     <div className="gender-card">
       <div className="table-header">
-        <h3>Gender Level Performance</h3>
+        <div className="table-header-left">
+          <div className="table-card-icon">
+            <Users size={15} />
+          </div>
+          <div>
+            <h3 className="table-card-title">Gender Level Performance</h3>
+            <p className="table-card-subtitle">
+              Audience delivery and engagement segmented by gender
+            </p>
+          </div>
+        </div>
         <div className="toggle-pill-group">
           {["Impressions", "VCR", "CTR"].map((m) => (
             <button

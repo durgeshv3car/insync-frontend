@@ -18,10 +18,7 @@ export const topCountryBarChartOptions = (dailyReportsData = []) => {
 
   const categories = Object.keys(deviceMap);
   const seriesData = Object.values(deviceMap);
-  const isLight =
-    typeof document !== "undefined"
-      ? document.documentElement.getAttribute("data-theme") !== "dark"
-      : true;
+  const isLight = true;
 
   return {
     chart: {
@@ -31,14 +28,14 @@ export const topCountryBarChartOptions = (dailyReportsData = []) => {
       toolbar: { show: false },
       background: "transparent",
     },
-    theme: { mode: isLight ? "light" : "dark" },
+    theme: { mode: "light" },
     legend: { show: false },
     series: [{ name: "Impressions", data: seriesData }],
-    colors: ["#3454d1", "#ffa21d", "#ea4d4d", "#25b865"],
+    colors: ["#0C45C2", "#641319", "#86A86C", "#387F93", "#85242B", "#7F545B"],
     grid: {
       strokeDashArray: 4,
       position: "back",
-      borderColor: isLight ? "#e2e8f0" : "rgba(255,255,255,0.10)",
+      borderColor: "#eee1d4",
       xaxis: { lines: { show: true } },
       yaxis: { lines: { show: false } },
     },
@@ -55,7 +52,7 @@ export const topCountryBarChartOptions = (dailyReportsData = []) => {
       offsetY: -30,
       style: {
         fontSize: '12px',
-        colors: ["#94a3b8"],
+        colors: ["#5c5550"],
       },
       formatter: function (val) {
         if (val >= 1000000) return (val / 1000000).toFixed(1) + 'M';
@@ -71,19 +68,20 @@ export const topCountryBarChartOptions = (dailyReportsData = []) => {
         style: {
           fontSize: "12px",
           fontFamily: "inherit",
+          colors: "#5c5550",
         },
       },
     },
     yaxis: {
       labels: {
         show: true,
-        style: { colors: [isLight ? "#64748b" : "#94a3b8"] },
+        style: { colors: ["#5c5550"] },
       },
       axisTicks: { show: false },
       axisBorder: { show: false },
     },
     tooltip: {
-      theme: isLight ? "light" : "dark",
+      theme: "light",
       y: {
         formatter: (val) => val,
       },

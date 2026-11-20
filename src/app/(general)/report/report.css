@@ -1,0 +1,445 @@
+/* =========================================================
+   LES INTRANQUILLES - EXECUTIVE REPORT DOSSIER SYSTEM
+   Clean Editorial Publishing House Design for /report (English)
+   https://www.lesintranquilles.com/ Aesthetic
+========================================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.report-dossier-wrapper {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 64px 0;
+  min-height: 100vh;
+  background-color: transparent;
+}
+
+/* Master Editorial Masthead */
+.report-masthead {
+  background-color: #ffffff;
+  border: 1px solid #eee1d4;
+  border-radius: 8px;
+  padding: 32px 36px 26px 36px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(50, 48, 47, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.report-masthead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0c45c2 0%, #641319 50%, #86a86c 100%);
+}
+
+.report-masthead-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.report-masthead-kicker {
+  font-family: "DM Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a7169;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.report-masthead-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #0c45c2;
+}
+
+.report-masthead-title {
+  font-family: "Newsreader", "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1d1d1d;
+  letter-spacing: -0.018em;
+  line-height: 1.15;
+  margin: 0 0 4px 0;
+}
+
+.report-masthead-desc {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.76rem;
+  color: #7a7169;
+  font-style: italic;
+  margin: 0;
+  max-width: 720px;
+  line-height: 1.45;
+}
+
+.report-masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.report-editorial-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 5px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.70rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #0c45c2;
+  color: #ffffff;
+  border: 1px solid #0c45c2;
+  box-shadow: 0 2px 8px rgba(12, 69, 194, 0.25);
+}
+
+.report-editorial-btn:hover {
+  background-color: #093699;
+  border-color: #093699;
+  box-shadow: 0 4px 14px rgba(12, 69, 194, 0.35);
+  transform: translateY(-1px);
+}
+
+.report-editorial-btn svg {
+  color: #ffffff;
+}
+
+/* Metadata Bar */
+.report-metadata-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #eee1d4;
+  flex-wrap: wrap;
+}
+
+.report-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: #f5f5ee;
+  border: 1px solid #eee1d4;
+  font-size: 0.68rem;
+  color: #5c5550;
+  font-weight: 500;
+}
+
+.report-meta-chip.campaign {
+  font-family: "DM Mono", monospace;
+  font-weight: 600;
+  color: #641319;
+  background-color: #faf5f3;
+  border-color: #ebdcd6;
+}
+
+.report-meta-chip.status {
+  color: #2e5a32;
+  background-color: #f1f7ed;
+  border-color: #dcebd4;
+}
+
+.report-meta-chip.status .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #86a86c;
+}
+
+/* Quick-Jump Section Navigation (Index Bar) */
+.report-quick-jump-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+  padding: 10px 18px;
+  background-color: #ffffff;
+  border: 1px solid #eee1d4;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(50, 48, 47, 0.03);
+  flex-wrap: wrap;
+}
+
+.quick-jump-label {
+  font-family: "DM Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #7a7169;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+
+.report-quick-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 4px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.70rem;
+  font-weight: 600;
+  color: #5c5550;
+  text-decoration: none;
+  background-color: #fafaf7;
+  border: 1px solid #eee1d4;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.report-quick-jump-link:hover {
+  background-color: #0c45c2;
+  border-color: #0c45c2;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.report-quick-jump-link:hover .quick-jump-num {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.quick-jump-num {
+  font-family: "DM Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #0c45c2;
+  background-color: #f5f5ee;
+  border: 1px solid #eee1d4;
+  padding: 1px 5px;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+}
+
+/* Continuous Single Page Flow */
+.report-continuous-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.report-flow-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: 24px;
+}
+
+/* Section Header Dividers */
+.report-section-divider {
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee1d4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.report-section-divider .report-export-btn {
+  margin-bottom: 0;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 16px;
+  height: 36px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: #2563eb;
+  border: 1px solid #2563eb;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.report-section-divider .report-export-btn:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  color: #ffffff !important;
+}
+
+.report-section-divider .report-export-btn svg {
+  color: #ffffff;
+}
+
+.report-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.report-section-num {
+  display: none !important;
+}
+
+.report-section-heading h2 {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: #1d1d1d !important;
+  margin: 0 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.3 !important;
+}
+
+.report-section-caption {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.74rem !important;
+  font-weight: 400 !important;
+  color: #7a7169 !important;
+  display: block !important;
+  margin-top: 3px !important;
+  letter-spacing: -0.005em !important;
+}
+
+@media (max-width: 900px) {
+  .report-dossier-wrapper {
+    padding: 16px 14px 40px 14px;
+  }
+
+  .report-masthead {
+    padding: 20px 16px;
+  }
+
+  .report-masthead-title {
+    font-size: 1.15rem;
+  }
+
+  .report-section-heading h2 {
+    font-size: 0.95rem !important;
+  }
+}
+
+/* =========================================================
+   MASTER FOLIO CARD & HEADER STYLES (MATCH AUDIENCE REFERENCE)
+========================================================= */
+
+.report-dossier-wrapper .realtime-card,
+.report-dossier-wrapper .chart-analytics-card,
+.report-dossier-wrapper .data-table-card,
+.report-dossier-wrapper .device-analytics-card,
+.report-dossier-wrapper .gender-card,
+.report-dossier-wrapper .device-table-card,
+.report-dossier-wrapper .demographics-card {
+  background-color: #ffffff !important;
+  border: 1px solid #eee1d4 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 4px rgba(50, 48, 47, 0.04) !important;
+  position: relative;
+  overflow: hidden !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.report-dossier-wrapper .realtime-header,
+.report-dossier-wrapper .chart-card-header,
+.report-dossier-wrapper .table-header,
+.report-dossier-wrapper .device-analytics-header {
+  padding: 10px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  border-bottom: 1px solid #eee1d4 !important;
+  background-color: #fafaf7 !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  margin: 0 !important;
+}
+
+.report-dossier-wrapper .table-header-left,
+.report-dossier-wrapper .realtime-title-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.report-dossier-wrapper .table-card-icon,
+.report-dossier-wrapper .realtime-card-icon,
+.report-dossier-wrapper .audience-card-icon {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 5px !important;
+  background-color: #ffffff !important;
+  border: 1px solid #eee1d4 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #2563eb !important;
+  flex-shrink: 0 !important;
+}
+
+.report-dossier-wrapper .table-card-title,
+.report-dossier-wrapper .chart-card-title,
+.report-dossier-wrapper .realtime-card-title,
+.report-dossier-wrapper .device-analytics-title,
+.report-dossier-wrapper .table-header h3 {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: #1d1d1d !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.report-dossier-wrapper .table-card-subtitle,
+.report-dossier-wrapper .chart-card-subtitle,
+.report-dossier-wrapper .chart-subtitle,
+.report-dossier-wrapper .realtime-card-subtitle,
+.report-dossier-wrapper .realtime-subtitle {
+  display: block !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 400 !important;
+  color: #7a7169 !important;
+  margin: 2px 0 0 0 !important;
+  line-height: 1.4 !important;
+  letter-spacing: normal !important;
+}
+
+.report-dossier-wrapper .audience-badge-chip,
+.report-dossier-wrapper .realtime-badge-chip,
+.report-dossier-wrapper .header-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 8px !important;
+  border-radius: 4px !important;
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+  border: 1px solid #dbeafe !important;
+  font-family: "DM Mono", monospace !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}

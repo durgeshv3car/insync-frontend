@@ -56,7 +56,7 @@ const AILoader = ({ realProgress }) => {
         {/* Animated AI Brain Icon */}
         <div className="ai-loader-icon-wrap">
           <div className="ai-loader-pulse">
-            <Search color="#ffffff" size={32} />
+            <Search color="#2563eb" size={18} />
           </div>
         </div>
 
@@ -444,13 +444,13 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
         {hasSearched && videos.length === 0 && !loading && (
           <div className="discovery-suggestions-box">
             <div className="d-flex align-items-center gap-2 mb-2">
-              <AlertCircle size={20} color="#ef4444" />
+              <AlertCircle size={18} color="#85242B" />
               <h5
                 style={{
                   margin: 0,
-                  fontSize: "1rem",
+                  fontSize: "0.88rem",
                   fontWeight: "700",
-                  color: "#ef4444",
+                  color: "#85242B",
                 }}
               >
                 No videos found for channel &quot;{filters.channelName}&quot;
@@ -458,8 +458,8 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
             </div>
             <p
               style={{
-                color: "var(--text-secondary, #94a3b8)",
-                fontSize: "0.85rem",
+                color: "var(--text-secondary, #7F545B)",
+                fontSize: "0.74rem",
                 margin: "6px 0 12px 0",
               }}
             >

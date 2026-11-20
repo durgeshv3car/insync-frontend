@@ -23,6 +23,8 @@ import {
   MousePointer,
   Target,
   IndianRupee,
+  BarChart3,
+  Table,
 } from "lucide-react";
 import { FiDownload, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import VisitorsChart from "@/components/widgetsCharts/VisitorsChart";
@@ -78,7 +80,8 @@ export default function OverviewPage() {
     const storedEnd = localStorage.getItem("endDate");
     const storedAudienceId = localStorage.getItem("audienceId");
 
-    if (storedRange) setDateRange(storedRange);
+    if (storedRange && storedRange !== "Select Date") setDateRange(storedRange);
+    else setDateRange("LAST_30_DAYS");
     if (storedStart) setStartDate(storedStart);
     if (storedEnd) setEndDate(storedEnd);
     if (storedAudienceId) setAudienceId(storedAudienceId);
@@ -89,7 +92,7 @@ export default function OverviewPage() {
       const key = event.key ?? event?.detail?.key;
       const newValue = event.newValue ?? event?.detail?.newValue;
 
-      if (key === "selectedRange") setDateRange(newValue);
+      if (key === "selectedRange") setDateRange(newValue && newValue !== "Select Date" ? newValue : "LAST_30_DAYS");
       if (key === "startDate") setStartDate(newValue || "");
       if (key === "endDate") setEndDate(newValue || "");
       if (key === "audienceId") setAudienceId(newValue || "");
@@ -408,28 +411,28 @@ export default function OverviewPage() {
             {
               label: "Impressions",
               data: dailyData.impressions,
-              borderColor: "#6366f1",
-              backgroundColor: "rgba(99, 102, 241, 0.08)",
+              borderColor: "#0C45C2",
+              backgroundColor: "rgba(12, 69, 194, 0.08)",
               borderWidth: 3.5,
               fill: true,
               tension: 0.45,
               pointRadius: 5,
               pointHoverRadius: 8,
-              pointBackgroundColor: "#6366f1",
+              pointBackgroundColor: "#0C45C2",
               pointBorderColor: "#fff",
               pointBorderWidth: 2,
             },
             {
               label: "VCR",
               data: dailyData.vcr,
-              borderColor: "#009DFE",
+              borderColor: "#641319",
               backgroundColor: "transparent",
               borderWidth: 2.5,
               fill: false,
               tension: 0.45,
               pointRadius: 4,
               pointHoverRadius: 7,
-              pointBackgroundColor: "#000",
+              pointBackgroundColor: "#641319",
               pointBorderColor: "#fff",
               pointBorderWidth: 2,
               yAxisID: "y1",
@@ -448,17 +451,17 @@ export default function OverviewPage() {
               labels: {
                 padding: 5,
                 font: { size: 13, weight: "600" },
-                color: "#cbd5e1",
+                color: "var(--text-primary, #1d1d1d)",
               },
             },
             tooltip: {
-              backgroundColor: "rgba(15,23,42,0.95)",
+              backgroundColor: "rgba(50, 48, 47, 0.95)",
               padding: 16,
-              titleColor: "#f1f5f9",
-              bodyColor: "#94a3b8",
+              titleColor: "#f5f5ee",
+              bodyColor: "#eee1d4",
               titleFont: { size: 14, weight: "bold" },
               bodyFont: { size: 12 },
-              borderColor: "rgba(255,255,255,0.12)",
+              borderColor: "#eee1d4",
               borderWidth: 1,
               cornerRadius: 6,
               displayColors: true,
@@ -564,28 +567,28 @@ export default function OverviewPage() {
             {
               label: "Impressions",
               data: monthlyData.impressions,
-              borderColor: "#6366f1",
-              backgroundColor: "rgba(99, 102, 241, 0.08)",
+              borderColor: "#0C45C2",
+              backgroundColor: "rgba(12, 69, 194, 0.08)",
               borderWidth: 3.5,
               fill: true,
               tension: 0.45,
               pointRadius: 5,
               pointHoverRadius: 8,
-              pointBackgroundColor: "#6366f1",
+              pointBackgroundColor: "#0C45C2",
               pointBorderColor: "#fff",
               pointBorderWidth: 2,
             },
             {
               label: "VCR",
               data: monthlyData.vcr,
-              borderColor: "#009DFE",
+              borderColor: "#641319",
               backgroundColor: "transparent",
               borderWidth: 2.5,
               fill: false,
               tension: 0.45,
               pointRadius: 4,
               pointHoverRadius: 7,
-              pointBackgroundColor: "#009DFE",
+              pointBackgroundColor: "#641319",
               pointBorderColor: "#fff",
               pointBorderWidth: 2,
               yAxisID: "y1",
@@ -604,17 +607,17 @@ export default function OverviewPage() {
               labels: {
                 padding: 20,
                 font: { size: 13, weight: "600" },
-                color: "#cbd5e1",
+                color: "var(--text-primary, #1d1d1d)",
               },
             },
             tooltip: {
-              backgroundColor: "rgba(15,23,42,0.95)",
+              backgroundColor: "rgba(50, 48, 47, 0.95)",
               padding: 16,
-              titleColor: "#f1f5f9",
-              bodyColor: "#94a3b8",
+              titleColor: "#f5f5ee",
+              bodyColor: "#eee1d4",
               titleFont: { size: 14, weight: "bold" },
               bodyFont: { size: 12 },
-              borderColor: "rgba(255,255,255,0.12)",
+              borderColor: "#eee1d4",
               borderWidth: 1,
               cornerRadius: 6,
               displayColors: true,
@@ -692,11 +695,11 @@ export default function OverviewPage() {
             {
               data: [35, 28, 18, 12, 7],
               backgroundColor: [
-                "#6366f1",
-                "#ec4899",
-                "#06b6d4",
-                "#10b981",
-                "#f59e0b",
+                "#0C45C2",
+                "#641319",
+                "#86A86C",
+                "#387F93",
+                "#85242B",
               ],
               borderColor: "transparent",
               borderWidth: 2,
@@ -712,7 +715,7 @@ export default function OverviewPage() {
               labels: {
                 font: { size: 12 },
                 padding: 15,
-                color: "#cbd5e1",
+                color: "var(--text-primary, #1d1d1d)",
               },
             },
             datalabels: {
@@ -742,7 +745,7 @@ export default function OverviewPage() {
             {
               label: "Count",
               data: [2400, 1800, 900, 450, 200],
-              backgroundColor: "#6366f1",
+              backgroundColor: "#0C45C2",
               borderRadius: 4,
             },
           ],
@@ -756,7 +759,7 @@ export default function OverviewPage() {
             datalabels: {
               align: "end",
               anchor: "end",
-              color: "#6366f1",
+              color: "#0C45C2",
               font: { weight: "bold" },
             },
           },
@@ -782,17 +785,17 @@ export default function OverviewPage() {
             {
               label: "Google",
               data: [500, 600, 700, 800, 900, 800, 700],
-              backgroundColor: "#6366f1",
+              backgroundColor: "#0C45C2",
             },
             {
               label: "Meta",
               data: [400, 500, 600, 700, 800, 700, 600],
-              backgroundColor: "#ec4899",
+              backgroundColor: "#641319",
             },
             {
               label: "TikTok",
               data: [300, 400, 500, 600, 700, 600, 500],
-              backgroundColor: "#06b6d4",
+              backgroundColor: "#86A86C",
             },
           ],
         },
@@ -800,13 +803,13 @@ export default function OverviewPage() {
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            x: { stacked: true, ticks: { color: "#94a3b8" }, grid: { color: "rgba(255,255,255,0.06)" } },
-            y: { stacked: true, ticks: { color: "#94a3b8" }, grid: { color: "rgba(255,255,255,0.06)" } },
+            x: { stacked: true, ticks: { color: "#7F545B" }, grid: { color: "rgba(238,225,212,0.4)" } },
+            y: { stacked: true, ticks: { color: "#7F545B" }, grid: { color: "rgba(238,225,212,0.4)" } },
           },
           plugins: {
             legend: {
               position: "bottom",
-              labels: { padding: 15, color: "#cbd5e1" },
+              labels: { padding: 15, color: "var(--text-primary, #1d1d1d)" },
             },
             datalabels: {
               color: "#fff",
@@ -843,18 +846,18 @@ export default function OverviewPage() {
               label: "Performance",
               data: [20, 15, 10, 25, 40, 60, 80, 90, 85, 75, 65, 55],
               backgroundColor: [
-                "#ef4444",
-                "#f97316",
-                "#f59e0b",
-                "#eab308",
-                "#84cc16",
-                "#22c55e",
-                "#10b981",
-                "#14b8a6",
-                "#06b6d4",
-                "#0ea5e9",
-                "#6366f1",
-                "#8b5cf6",
+                "#85242B",
+                "#641319",
+                "#7F545B",
+                "#99626b",
+                "#a97d64",
+                "#c29b7a",
+                "#86A86C",
+                "#5c9172",
+                "#387F93",
+                "#286280",
+                "#1a56dc",
+                "#0C45C2",
               ],
             },
           ],
@@ -893,7 +896,7 @@ export default function OverviewPage() {
           datasets: [
             {
               data: [45, 30, 15, 10],
-              backgroundColor: ["#6366f1", "#ec4899", "#06b6d4", "#10b981"],
+              backgroundColor: ["#0C45C2", "#641319", "#86A86C", "#387F93"],
               borderColor: "transparent",
               borderWidth: 2,
             },
@@ -905,7 +908,7 @@ export default function OverviewPage() {
           plugins: {
             legend: {
               position: "bottom",
-              labels: { font: { size: 12 }, padding: 15, color: "#cbd5e1" },
+              labels: { font: { size: 12 }, padding: 15, color: "var(--text-primary, #1d1d1d)" },
             },
             datalabels: {
               color: "#fff",
@@ -937,13 +940,13 @@ export default function OverviewPage() {
             {
               label: "Revenue",
               data: [4500, 3800, 3200, 2900, 2600, 2400, 2100, 1900],
-              backgroundColor: "#6366f1",
+              backgroundColor: "#0C45C2",
               borderRadius: 4,
             },
             {
               label: "Conversions",
               data: [3200, 2900, 2400, 2100, 1900, 1700, 1500, 1300],
-              backgroundColor: "#06b6d4",
+              backgroundColor: "#387F93",
               borderRadius: 4,
             },
           ],
@@ -952,12 +955,12 @@ export default function OverviewPage() {
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            y: { grid: { color: "rgba(0,0,0,0.05)" } },
+            y: { grid: { color: "rgba(238,225,212,0.4)" } },
           },
           plugins: {
             legend: {
               position: "bottom",
-              labels: { padding: 15 },
+              labels: { padding: 15, color: "var(--text-primary, #1d1d1d)" },
             },
             datalabels: {
               align: "end",
@@ -982,13 +985,13 @@ export default function OverviewPage() {
             {
               label: "Male",
               data: [850, 1200, 950, 800, 650, 400],
-              backgroundColor: "#6366f1",
+              backgroundColor: "#0C45C2",
               borderRadius: 4,
             },
             {
               label: "Female",
               data: [920, 1350, 1050, 900, 720, 450],
-              backgroundColor: "#ec4899",
+              backgroundColor: "#641319",
               borderRadius: 4,
             },
           ],
@@ -997,12 +1000,12 @@ export default function OverviewPage() {
           responsive: true,
           maintainAspectRatio: false,
           scales: {
-            y: { grid: { color: "rgba(0,0,0,0.05)" } },
+            y: { grid: { color: "rgba(238,225,212,0.4)" } },
           },
           plugins: {
             legend: {
               position: "bottom",
-              labels: { padding: 15 },
+              labels: { padding: 15, color: "var(--text-primary, #1d1d1d)" },
             },
             datalabels: {
               color: "#fff",
@@ -1034,19 +1037,20 @@ export default function OverviewPage() {
         <section className="realtime-section">
           <div className="realtime-card">
             <div className="realtime-header">
-              <div className="realtime-title">
-                <div className="d-flex align-items-center gap-2 flex-wrap">
-                  <h3>Campaign Summary</h3>
-                  {audienceName && (
-                    <span className="campaign-name-badge">
-                      {audienceName}
-                    </span>
-                  )}
+              <div className="realtime-title-wrap">
+                <div className="realtime-card-icon">
+                  <BarChart3 size={15} />
                 </div>
-                <span className="realtime-subtitle">
-                  Key performance indicators and delivery metrics
-                </span>
+                <div>
+                  <h4 className="realtime-card-title">Campaign Summary</h4>
+                  <p className="realtime-card-subtitle">
+                    Key performance indicators and delivery metrics
+                  </p>
+                </div>
               </div>
+              <span className="realtime-badge-chip">
+                {audienceName || "Campaign Overview"}
+              </span>
             </div>
 
             {isLoadingData && (
@@ -1126,7 +1130,17 @@ export default function OverviewPage() {
             </div>
           )}
           <div className="table-header">
-            <h3>Campaign Performance Summary</h3>
+            <div className="table-header-left">
+              <div className="table-card-icon">
+                <Table size={15} />
+              </div>
+              <div>
+                <h3 className="table-card-title">Campaign Performance Summary</h3>
+                <p className="table-card-subtitle">
+                  Daily and monthly impression delivery, VCR, and media cost breakdown
+                </p>
+              </div>
+            </div>
 
             <div className="table-actions">
               <div className="toggle-pill-group">

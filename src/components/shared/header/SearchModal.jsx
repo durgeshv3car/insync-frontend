@@ -13,22 +13,15 @@ const SearchModal = ({
   setSelectedAudience,
   selectedAudience,
 }) => {
-  // Detect current theme (Light / Dark)
-  const isDark =
-    typeof document !== "undefined" &&
-    document.documentElement.getAttribute("data-theme") === "dark";
-
   const colors = {
-    background: isDark ? "#0f172a" : "#ffffff",
-    secondaryBackground: isDark ? "#1e293b" : "#f8fafc",
-    border: isDark ? "#334155" : "#e2e8f0",
-    text: isDark ? "#f8fafc" : "#1e293b",
-    secondaryText: isDark ? "#94a3b8" : "#64748b",
-    accent: "#2563eb",
-    accentSoft: isDark ? "rgba(37,99,235,0.08)" : "#eef2ff",
-    shadow: isDark
-      ? "0 24px 40px rgba(0,0,0,0.55)"
-      : "0 24px 40px rgba(15,23,42,0.12)",
+    background: "#ffffff",
+    secondaryBackground: "#f5f5ee",
+    border: "#eee1d4",
+    text: "#1d1d1d",
+    secondaryText: "#5c5550",
+    accent: "#0c45c2",
+    accentSoft: "#eee1d4",
+    shadow: "0 16px 36px rgba(50,48,47,0.08)",
   };
   const [tempAudience, setTempAudience] = useState(selectedAudience || null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -63,44 +56,31 @@ const SearchModal = ({
       <button
         className="header-pill-btn"
         onClick={() => setIsOpen((prev) => !prev)}
-        style={{
-          minWidth: "160px",
-          background: "transparent",
-          border: `1px solid ${colors.border}`,
-          color: colors.text,
-        }}
+        aria-label="Select Campaign"
+        aria-expanded={isOpen}
+        style={{ minWidth: "140px" }}
       >
         <FiTarget
           size={14}
           style={{
-            marginRight: "8px",
-            color: colors.accent,
+            color: "#2563eb",
             flexShrink: 0,
           }}
         />
 
-        <div style={{ flex: 1, textAlign: "left", minWidth: 0 }}>
-          <span
-            style={{
-              color: colors.text,
-              display: "block",
-              overflow: "hidden",
-              whiteSpace: "nowrap",
-              textOverflow: "ellipsis",
-              width: "100%",
-              fontSize: "12.5px",
-            }}
-          >
-            {selectedAudience?.reportName || "Select Campaign"}
-          </span>
-        </div>
+        <span
+          className="header-pill-label"
+          title={selectedAudience?.reportName || "Select Campaign"}
+        >
+          {selectedAudience?.reportName || "Select Campaign"}
+        </span>
 
         <FiChevronDown
-          size={14}
+          size={13}
           style={{
-            marginLeft: "10px",
-            color: colors.secondaryText,
+            color: "#7a7169",
             flexShrink: 0,
+            marginLeft: "auto",
             transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
             transition: "transform 0.2s ease",
           }}
@@ -153,9 +133,7 @@ const SearchModal = ({
                 transition: "all 0.2s ease",
               }}
               onMouseEnter={(e) =>
-                (e.currentTarget.style.background = isDark
-                  ? "rgba(255,255,255,0.03)"
-                  : "#fee2e2")
+                (e.currentTarget.style.background = "rgba(133, 36, 43, 0.08)")
               }
               onMouseLeave={(e) =>
                 (e.currentTarget.style.background = "transparent")
@@ -275,20 +253,19 @@ const SearchModal = ({
               className="confirm-selection-btn"
               style={{
                 width: "100%",
-                padding: "12px",
-                background: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",
-                color: "#fff",
-                WebkitTextFillColor: "#FFFFFF",
-                textShadow: "0 1px 2px rgba(0, 0, 0, 0.12)",
-                borderRadius: "10px",
-                border: "none",
-                fontWeight: 700,
-                fontSize: "14px",
+                height: "40px",
+                padding: "0 16px",
+                background: "#2563eb",
+                color: "#ffffff",
+                WebkitTextFillColor: "#ffffff",
+                borderRadius: "8px",
+                border: "1px solid #2563eb",
+                fontWeight: 600,
+                fontSize: "13px",
                 cursor: !tempAudience ? "not-allowed" : "pointer",
                 transition: "all 0.2s ease",
-                opacity: 1,
-                boxShadow: "0 8px 20px rgba(37, 99, 235, 0.30)",
-                filter: "none",
+                opacity: !tempAudience ? 0.6 : 1,
+                boxShadow: "0 2px 8px rgba(37, 99, 235, 0.25)",
               }}
               disabled={!tempAudience}
               onClick={() => {
@@ -309,18 +286,14 @@ export default SearchModal;
 
 // Card Component
 const AudienceCard = ({ title, subTitle, onSelect, isSelected }) => {
-  const isDark =
-    typeof document !== "undefined" &&
-    document.documentElement.getAttribute("data-theme") === "dark";
-
   const colors = {
-    background: isDark ? "#0f172a" : "#ffffff",
-    secondaryBackground: isDark ? "#1e293b" : "#f8fafc",
-    border: isDark ? "#334155" : "#e2e8f0",
-    text: isDark ? "#f8fafc" : "#1e293b",
-    secondaryText: isDark ? "#94a3b8" : "#64748b",
-    accent: "#2563eb",
-    accentSoft: isDark ? "rgba(37,99,235,0.08)" : "#eef2ff",
+    background: "#ffffff",
+    secondaryBackground: "#f5f5ee",
+    border: "#eee1d4",
+    text: "#1d1d1d",
+    secondaryText: "#5c5550",
+    accent: "#0c45c2",
+    accentSoft: "#eee1d4",
   };
 
   return (

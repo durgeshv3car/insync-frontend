@@ -20,6 +20,7 @@ import {
   FiList,
   FiBarChart2,
 } from "react-icons/fi";
+import { PieChart, MapPin, Users } from "lucide-react";
 import {
   getDailyReportsByFilterCity,
   getDailyReportsByRangeCity,
@@ -49,13 +50,13 @@ const formatGender = (gender) => {
 
 const getAgeRangeColor = (range) => {
   const r = (range || "").toUpperCase();
-  if (r.includes("18-24") || r.includes("18 - 24") || r.includes("18_24")) return "#3b82f6";
-  if (r.includes("25-34") || r.includes("25 - 34") || r.includes("25_34")) return "#ec4899";
-  if (r.includes("35-44") || r.includes("35 - 44") || r.includes("35_44")) return "#06b6d4";
-  if (r.includes("45-54") || r.includes("45 - 54") || r.includes("45_54")) return "#10b981";
-  if (r.includes("55-64") || r.includes("55 - 64") || r.includes("55_64") || r.includes("55")) return "#f59e0b";
-  if (r.includes("65+") || r.includes("65 +") || r.includes("65_PLUS") || r.includes("65")) return "#8b5cf6";
-  return "#64748b";
+  if (r.includes("18-24") || r.includes("18 - 24") || r.includes("18_24")) return "#0C45C2";
+  if (r.includes("25-34") || r.includes("25 - 34") || r.includes("25_34")) return "#641319";
+  if (r.includes("35-44") || r.includes("35 - 44") || r.includes("35_44")) return "#86A86C";
+  if (r.includes("45-54") || r.includes("45 - 54") || r.includes("45_54")) return "#387F93";
+  if (r.includes("55-64") || r.includes("55 - 64") || r.includes("55_64") || r.includes("55")) return "#85242B";
+  if (r.includes("65+") || r.includes("65 +") || r.includes("65_PLUS") || r.includes("65")) return "#7F545B";
+  return "#32302F";
 };
 
 const groupDemographicsData = (data) => {
@@ -191,40 +192,6 @@ const groupCityData = (data) => {
 
 export default function OverviewPage() {
   const [expandedAgeRows, setExpandedAgeRows] = useState({});
-  const [theme, setTheme] = useState(() => {
-    if (typeof document !== "undefined") {
-      return document.documentElement.getAttribute("data-theme") || "light";
-    }
-    return "light";
-  });
-
-  useEffect(() => {
-    const updateTheme = () => {
-      const current =
-        document.documentElement.getAttribute("data-theme") || "light";
-      setTheme(current);
-    };
-    updateTheme();
-
-    const observer = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        if (
-          mutation.type === "attributes" &&
-          mutation.attributeName === "data-theme"
-        ) {
-          updateTheme();
-        }
-      });
-    });
-
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
   const toggleAgeRow = (range) => {
     setExpandedAgeRows((prev) => ({
       ...prev,
@@ -270,7 +237,8 @@ export default function OverviewPage() {
     const insertionOrderId = localStorage.getItem("insertionId");
     const storedAudienceId = localStorage.getItem("audienceId");
 
-    if (storedRange) setDateRange(storedRange);
+    if (storedRange && storedRange !== "Select Date") setDateRange(storedRange);
+    else setDateRange("LAST_30_DAYS");
     if (storedStart) setStartDate(storedStart);
     if (storedEnd) setEndDate(storedEnd);
     if (storedAudienceId) setAudienceId(storedAudienceId);
@@ -281,7 +249,7 @@ export default function OverviewPage() {
       const key = event.key ?? event?.detail?.key;
       const newValue = event.newValue ?? event?.detail?.newValue;
 
-      if (key === "selectedRange") setDateRange(newValue);
+      if (key === "selectedRange") setDateRange(newValue && newValue !== "Select Date" ? newValue : "LAST_30_DAYS");
       if (key === "startDate") setStartDate(newValue || "");
       if (key === "endDate") setEndDate(newValue || "");
       if (key === "audienceId") setAudienceId(newValue || "");
@@ -541,7 +509,7 @@ export default function OverviewPage() {
     Object.values(chartsRef.current).forEach((chart) => chart?.destroy());
     chartsRef.current = {};
 
-    const isLight = theme === "light";
+    const isLight = true;
 
     if (aggregatedData && aggregatedData.length > 0) {
       // Age Breakdown (Doughnut)
@@ -602,29 +570,29 @@ export default function OverviewPage() {
       const labels = topCitiesData.map((d) => d.city);
       const dataValues = topCitiesData.map((d) => d.impressions);
 
-      // Create horizontal gradients (Emerald & Teal)
+      // Create horizontal gradients (Les Intranquilles Royal Blue & Wine)
       const top1Grad = ctx.createLinearGradient(0, 0, 450, 0);
-      top1Grad.addColorStop(0, "#047857");
-      top1Grad.addColorStop(1, "#10B981");
+      top1Grad.addColorStop(0, "#0C45C2");
+      top1Grad.addColorStop(1, "#1a56dc");
 
       const top23Grad = ctx.createLinearGradient(0, 0, 450, 0);
-      top23Grad.addColorStop(0, "#059669");
-      top23Grad.addColorStop(1, "#14B8A6");
+      top23Grad.addColorStop(0, "#641319");
+      top23Grad.addColorStop(1, "#85242B");
 
       const remainingGrad = ctx.createLinearGradient(0, 0, 450, 0);
-      remainingGrad.addColorStop(0, "#0D9488");
-      remainingGrad.addColorStop(1, "#2DD4BF");
+      remainingGrad.addColorStop(0, "#387F93");
+      remainingGrad.addColorStop(1, "#86A86C");
 
       const barColors = dataValues.map((_, idx) => {
-        if (idx === 0) return top1Grad; // Top 1: Strong Emerald (#047857 -> #10B981)
-        if (idx === 1 || idx === 2) return top23Grad; // Top 2 & 3: Rich Emerald (#059669 -> #14B8A6)
-        return remainingGrad; // Remaining: Teal (#0D9488 -> #2DD4BF)
+        if (idx === 0) return top1Grad; // Top 1: Royal Blue (#0C45C2 -> #1a56dc)
+        if (idx === 1 || idx === 2) return top23Grad; // Top 2 & 3: Literary Wine (#641319 -> #85242B)
+        return remainingGrad; // Remaining: Teal to Sage (#387F93 -> #86A86C)
       });
 
       const hoverColors = dataValues.map((_, idx) => {
-        if (idx === 0) return "#047857";
-        if (idx === 1 || idx === 2) return "#059669";
-        return "#0D9488";
+        if (idx === 0) return "#0C45C2";
+        if (idx === 1 || idx === 2) return "#641319";
+        return "#387F93";
       });
 
       chartsRef.current.city = new Chart(ctx, {
@@ -703,7 +671,7 @@ export default function OverviewPage() {
       Object.values(chartsRef.current).forEach((chart) => chart?.destroy());
       chartsRef.current = {};
     };
-  }, [aggregatedData, topCitiesData, theme]);
+  }, [aggregatedData, topCitiesData]);
 
   const downloadPDF = () => {
     const dateText =
@@ -729,10 +697,18 @@ export default function OverviewPage() {
                 </div>
               )}
               <div className="table-header">
-                <h3>
-                  <span>Age Breakdown</span>
-                  <span className="header-badge">By Age Group</span>
-                </h3>
+                <div className="table-header-left">
+                  <div className="table-card-icon">
+                    <PieChart size={15} />
+                  </div>
+                  <div>
+                    <h3 className="table-card-title">Age Breakdown</h3>
+                    <p className="table-card-subtitle">
+                      Audience demographic distribution by age brackets
+                    </p>
+                  </div>
+                </div>
+                <span className="audience-badge-chip">By Age Group</span>
               </div>
               <div className="demographics-card-body">
                 <div className="age-breakdown-layout">
@@ -880,10 +856,18 @@ export default function OverviewPage() {
               )}
               <div className="table-header">
                 <div className="table-header-left">
-                  <h3>
-                    <span>Top 50 Cities Performance</span>
-                    <span className="header-badge">Top 50</span>
-                  </h3>
+                  <div className="table-card-icon">
+                    <MapPin size={15} />
+                  </div>
+                  <div>
+                    <div className="d-flex align-items-center gap-2">
+                      <h3 className="table-card-title">Top 50 Cities Performance</h3>
+                      <span className="audience-badge-chip">Top 50</span>
+                    </div>
+                    <p className="table-card-subtitle">
+                      Geographical distribution and top metropolitan density
+                    </p>
+                  </div>
                 </div>
                 <div className="table-actions">
                   <div className="view-mode-pill-group">
@@ -1021,7 +1005,20 @@ export default function OverviewPage() {
               </div>
             )}
             <div className="table-header">
-              <h3>Demographics Performance Summary</h3>
+              <div className="table-header-left">
+                <div className="table-card-icon">
+                  <Users size={15} />
+                </div>
+                <div>
+                  <h3 className="table-card-title">Demographics Performance Summary</h3>
+                  <p className="table-card-subtitle">
+                    Cross-segment breakdown by age group and gender
+                  </p>
+                </div>
+              </div>
+              <span className="audience-badge-chip">
+                {aggregatedData?.length || 0} Age Groups
+              </span>
             </div>
 
             <div className="table-responsive-wrapper">
@@ -1180,7 +1177,7 @@ export default function OverviewPage() {
 /* ===== Helpers (same file) ===== */
 
 function Stat({ value, label, trend }) {
-  const trendColor = trend?.startsWith("+") ? "#10b981" : "#ef4444";
+  const trendColor = trend?.startsWith("+") ? "#86A86C" : "#85242B";
   const trendIcon = trend?.startsWith("+") ? "fa-arrow-up" : "fa-arrow-down";
 
   return (
@@ -1197,7 +1194,7 @@ function Stat({ value, label, trend }) {
 }
 
 function StatCard({ title, value, icon, change }) {
-  const changeColor = change?.startsWith("+") ? "#10b981" : "#ef4444";
+  const changeColor = change?.startsWith("+") ? "#86A86C" : "#85242B";
   const changeIcon = change?.startsWith("+") ? "fa-arrow-up" : "fa-arrow-down";
 
   return (

@@ -10,10 +10,10 @@ export const topCountryBarChartOptions = (
   const parseCTR = (ctr) => Number(ctr?.replace("%", "")) || 0;
 
   const colorMap = {
-    Male: "#0EA5E9",
-    Female: "#F43F5E",
-    Other: "#F59E0B",
-    Unknown: "#F59E0B",
+    Male: "#0C45C2",
+    Female: "#641319",
+    Other: "#86A86C",
+    Unknown: "#7F545B",
   };
 
 
@@ -71,10 +71,7 @@ export const topCountryBarChartOptions = (
     return g.impressions;
   });
 
-  const isLight =
-    typeof document !== "undefined"
-      ? document.documentElement.getAttribute("data-theme") !== "dark"
-      : true;
+  const isLight = true;
 
   return {
     chart: {
@@ -83,7 +80,7 @@ export const topCountryBarChartOptions = (
       toolbar: { show: false },
       background: "transparent",
     },
-    theme: { mode: isLight ? "light" : "dark" },
+    theme: { mode: "light" },
     series: [
       {
         name: activeMetric,
@@ -118,7 +115,7 @@ export const topCountryBarChartOptions = (
       },
     },
     grid: {
-      borderColor: isLight ? "#e2e8f0" : "rgba(255,255,255,0.10)",
+      borderColor: "#eee1d4",
       strokeDashArray: 4,
     },
     xaxis: {
@@ -126,12 +123,13 @@ export const topCountryBarChartOptions = (
       labels: {
         style: {
           fontSize: "12px",
+          colors: "#5c5550",
         },
       },
     },
     yaxis: {
       labels: {
-        style: { colors: [isLight ? "#64748b" : "#94a3b8"] },
+        style: { colors: ["#5c5550"] },
         formatter: (val) => {
           if (activeMetric === "Impressions") {
             return Math.round(val);
@@ -142,7 +140,7 @@ export const topCountryBarChartOptions = (
     },
 
     tooltip: {
-      theme: isLight ? "light" : "dark",
+      theme: "light",
       y: {
         formatter: (val) =>
           activeMetric === "Impressions"

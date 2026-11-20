@@ -36,7 +36,7 @@ export const billableTimeChartOption = () => {
         dataLabels: {
             enabled: !1
         },
-        colors: ["#e5e7eb", "#3454D1"],
+        colors: ["#EEE1D4", "#0C45C2"],
         series: [
             {
                 name: "Total Time",

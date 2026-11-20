@@ -1,80 +1,116 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import OverviewReport from "./overview/page";
 import DeviceReport from "./device/page";
 import DemographicsReport from "./demographics/page";
 import { downloadDashboardPDF } from "@/utils/pdfExport";
 import { FiDownload } from "react-icons/fi";
-import PageHeader from "@/components/shared/pageHeader/PageHeader";
 import "./overview/styles.css";
 import "./device/styles.css";
 import "./demographics/styles.css";
+import "./report.css";
 
 export default function UnifiedReportDashboard() {
   const mainContentRef = useRef(null);
+  const [dateRangeText, setDateRangeText] = useState("All Time");
 
-  const downloadPDF = () => {
-    let dateText = "All Time";
+  useEffect(() => {
     if (typeof window !== "undefined") {
       const selectedRange = localStorage.getItem("selectedRange");
       if (selectedRange === "CUSTOM") {
         const start = localStorage.getItem("startDate");
         const end = localStorage.getItem("endDate");
-        if (start && end) dateText = `${start} to ${end}`;
+        if (start && end) setDateRangeText(`${start} — ${end}`);
       } else if (selectedRange) {
-        dateText = selectedRange;
+        setDateRangeText(selectedRange);
       }
-    }
 
-    downloadDashboardPDF(mainContentRef, "data_Report", dateText, true);
+      const handleStorage = () => {
+        const range = localStorage.getItem("selectedRange");
+        if (range === "CUSTOM") {
+          const s = localStorage.getItem("startDate");
+          const e = localStorage.getItem("endDate");
+          if (s && e) setDateRangeText(`${s} — ${e}`);
+        } else if (range) {
+          setDateRangeText(range);
+        }
+      };
+
+      window.addEventListener("storage", handleStorage);
+      window.addEventListener("localStorageChange", handleStorage);
+      return () => {
+        window.removeEventListener("storage", handleStorage);
+        window.removeEventListener("localStorageChange", handleStorage);
+      };
+    }
+  }, []);
+
+  const downloadPDF = () => {
+    const dateText = dateRangeText;
+    downloadDashboardPDF(mainContentRef, "Campaign_Performance_Dossier", dateText, true);
   };
 
   return (
     <div className="app-page-wrapper">
-      <PageHeader>
-        <button
-          className="report-export-btn"
-          onClick={downloadPDF}
-          title="Download Data as PDF"
-        >
-          <FiDownload size={14} />
-          <span>Export PDF</span>
-        </button>
-      </PageHeader>
+      <div ref={mainContentRef} className="report-dossier-wrapper">
+        {/* Continuous Single Page Flow (All sections rendered seamlessly in sequence) */}
+        <main className="report-continuous-flow">
+          {/* Section 01: Overview & Performance */}
+          <section id="section-overview" className="report-flow-section">
+            <div className="report-section-divider">
+              <div className="report-section-heading">
+                <div>
+                  <h2>Campaign Performance Overview</h2>
+                  <span className="report-section-caption">
+                    Key performance indicators, daily impression delivery, engagement rates, and performance summary
+                  </span>
+                </div>
+              </div>
 
-      <div
-        ref={mainContentRef}
-        style={{
-          minHeight: "100vh",
-          backgroundColor: "var(--page-bg)",
-          transition: "background-color 0.25s ease",
-        }}
-      >
-        {/* Stacked Content Rendering */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "24px",
-            paddingBottom: "2rem",
-          }}
-        >
-          {/* Section 1: Overview */}
-          <section style={{ margin: 0, padding: 0 }}>
+              <button
+                className="report-export-btn"
+                data-html2canvas-ignore="true"
+                onClick={downloadPDF}
+                title="Download Complete as PDF"
+              >
+                <FiDownload size={14} />
+                <span>Export (PDF)</span>
+              </button>
+            </div>
             <OverviewReport />
           </section>
 
-          {/* Section 2: Device */}
-          <section style={{ margin: 0, padding: 0 }}>
+          {/* Section 02: Devices & Hardware */}
+          <section id="section-device" className="report-flow-section">
+            <div className="report-section-divider">
+              <div className="report-section-heading">
+                <div>
+                  <h2>Device &amp; Hardware Intelligence</h2>
+                  <span className="report-section-caption">
+                    Cross-platform delivery analysis across mobile phones, desktop workstations, tablets, and connected TVs
+                  </span>
+                </div>
+              </div>
+            </div>
             <DeviceReport />
           </section>
 
-          {/* Section 3: Demographics */}
-          <section style={{ margin: 0, padding: 0 }}>
+          {/* Section 03: Demographics & Geography */}
+          <section id="section-demographics" className="report-flow-section">
+            <div className="report-section-divider">
+              <div className="report-section-heading">
+                <div>
+                  <h2>Audience Demographics &amp; Regional Reach</h2>
+                  <span className="report-section-caption">
+                    Age cohort distribution, gender engagement breakdown, and top 50 metropolitan territory intelligence
+                  </span>
+                </div>
+              </div>
+            </div>
             <DemographicsReport />
           </section>
-        </div>
+        </main>
       </div>
     </div>
   );

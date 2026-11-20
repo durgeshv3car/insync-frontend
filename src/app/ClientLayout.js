@@ -14,8 +14,8 @@ export const metadata = {
 
 export default function ClientLayout({ children }) {
   useEffect(() => {
-    const savedTheme = localStorage.getItem("appTheme") || "light";
-    document.documentElement.setAttribute("data-theme", savedTheme);
+    localStorage.setItem("appTheme", "light");
+    document.documentElement.setAttribute("data-theme", "light");
   }, []);
 
   return (

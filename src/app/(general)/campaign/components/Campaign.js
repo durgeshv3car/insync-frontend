@@ -1,6 +1,6 @@
 "use client";
+import React, { useState, useEffect } from "react";
 import { createReportsDataCity } from "@/services/city";
-// import { createReportsDataContext } from "@/services/context";
 import {
   addAudienceToUser,
   createAudience,
@@ -12,22 +12,19 @@ import { createReportsDataAge } from "@/services/demographics";
 import { createReportsDataDevice } from "@/services/device";
 import { createReportsData } from "@/services/reports";
 import { getSearchJobStatus } from "@/services/youtube";
-import Image from "next/image";
+import { getAllUsers } from "@/services/users";
 import {
   Search,
-  Loader2,
-  CheckCircle2,
-  Layout,
-  Database,
-  BarChart3,
-  PieChart,
-  MapPin,
+  Plus,
   Pencil,
+  Trash2,
+  UserPlus,
+  Database,
+  AlertCircle,
+  X,
 } from "lucide-react";
-
-import React, { useState, useEffect } from "react";
 import Select from "react-select";
-import { getAllUsers } from "@/services/users";
+import "../styles.css";
 
 const emptyCampaign = {
   reportName: "",
@@ -44,26 +41,24 @@ const CampaignLoader = ({ progress, status }) => {
       <div className="campaign-loader-card">
         {/* Animated Icon */}
         <div className="campaign-loader-icon-wrap">
-          <div className="ai-loader-pulse">
-            <Database color="white" size={32} />
+          <div className="campaign-loader-pulse">
+            <Database color="#ffffff" size={30} />
+            <Database color="#2563eb" size={18} />
           </div>
         </div>
 
-        <h4 className="campaign-loader-title">Creating Campaign Reports</h4>
-        <p className="campaign-loader-subtitle">{status}</p>
+        <h4 className="campaign-loader-title">Generating Campaign Intelligence</h4>
+        <p className="campaign-loader-subtitle">{status || "Processing datasets..."}</p>
 
         {/* Progress Bar Container */}
         <div className="campaign-progress-track">
-          {/* Progress Bar Fill */}
           <div
             className="campaign-progress-fill"
             style={{ width: `${progress}%` }}
-          >
-            <div className="ai-loader-shimmer" />
-          </div>
+          />
         </div>
 
-        <div className="d-flex justify-content-between campaign-loader-meta">
+        <div className="campaign-loader-meta">
           <span>{Math.round(progress)}% Complete</span>
           <span>Please wait...</span>
         </div>
@@ -95,7 +90,7 @@ const Campaign = () => {
       setLoadingStatus("Fetching campaigns...");
       try {
         const res = await getAudience(search);
-        setCampaigns(res.data);
+        setCampaigns(res.data || []);
         setProgress(100);
       } catch (error) {
         console.log("Error fetching audience:", error);
@@ -174,7 +169,6 @@ const Campaign = () => {
         }
       } catch (err) {
         console.warn(`Polling error for ${type}:`, err);
-        // Only throw if it's a structural failure, otherwise continue polling
         if (err.message.includes("job failed")) throw err;
       }
 
@@ -187,7 +181,6 @@ const Campaign = () => {
     const c = campaigns[index];
     const updatedCampaign = { ...c, active: c.active !== false ? false : true };
 
-    // Update local state first for instant visual feedback (optimistic update)
     const originalCampaigns = [...campaigns];
     const newCampaigns = [...campaigns];
     newCampaigns[index] = updatedCampaign;
@@ -204,7 +197,6 @@ const Campaign = () => {
       });
     } catch (err) {
       console.error("Failed to toggle active status:", err);
-      // Revert if API call fails
       setCampaigns(originalCampaigns);
     }
   };
@@ -325,1032 +317,502 @@ const Campaign = () => {
   }
 
   return (
-    <div
-      style={{
-        backgroundColor: "var(--card-bg)",
-        borderRadius: "16px",
-        border: "1px solid var(--card-border)",
-        boxShadow: "0 1px 3px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.04)",
-        overflow: "hidden",
-        transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
-      }}
-    >
-      <div
-        className="p-4 d-flex align-items-center justify-content-between"
-        style={{ borderBottom: "1px solid var(--card-border)" }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <div
-            style={{
-              width: "34px",
-              height: "34px",
-              borderRadius: "10px",
-              background: "linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#ffffff",
-              boxShadow: "0 4px 12px rgba(37,99,235,0.35)",
-            }}
-          >
-            <Database size={18} />
+    <div className="campaign-container">
+      {/* ── Section Header / Divider (Les Intranquilles System) ── */}
+      <div className="campaign-section-divider">
+        <div className="campaign-section-heading">
+          <div>
+            <h2>Campaign Portfolio &amp; Ad Trafficking</h2>
+            <span className="campaign-section-caption">
+              Configure ad campaigns, advertiser IDs, insertion orders, CPCV pricing, and user allocations
+            </span>
           </div>
-          <h5
-            style={{
-              fontWeight: "700",
-              color: "var(--text-primary)",
-              margin: 0,
-              fontSize: "1.05rem",
-              letterSpacing: "0.2px",
-            }}
-          >
-            Campaigns
-          </h5>
         </div>
 
-        <div className="d-flex gap-2 align-items-center">
+        <div className="campaign-header-actions">
+          <div className="campaign-count-chip">
+            <span className="campaign-count-dot"></span>
+            <span>{campaigns.length} Active Campaigns</span>
+          </div>
           <button
             onClick={openAddModal}
-            title="Add Campaign"
-            style={{
-              background: "linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)",
-              color: "#ffffff",
-              border: "none",
-              borderRadius: "10px",
-              padding: "8px 18px",
-              fontSize: "0.85rem",
-              fontWeight: "700",
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              cursor: "pointer",
-              boxShadow: "0 4px 14px rgba(37, 99, 235, 0.35)",
-              transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
-            }}
+            className="campaign-primary-btn"
+            type="button"
           >
-            <i className="feather-plus"></i> Add Campaign
+            <Plus size={15} />
+            <span>Create Campaign</span>
           </button>
         </div>
       </div>
 
-      <div className="p-0">
-        <div className="table-responsive">
-          <table
-            style={{
-              width: "100%",
-              borderCollapse: "separate",
-              borderSpacing: "0",
-            }}
-          >
-            <thead>
-              <tr
-                style={{
-                  backgroundColor: "var(--table-header-bg)",
-                  borderBottom: "2px solid var(--table-border)",
-                }}
-              >
-                <th
+      {/* ── Master Folio Card ── */}
+      <div className="campaign-folio-card">
+        {/* Table Toolbar */}
+        <div className="campaign-table-toolbar">
+          <div className="campaign-toolbar-title-wrap">
+            <div className="campaign-toolbar-icon">
+              <Database size={16} />
+            </div>
+            <h3 className="campaign-toolbar-label">Registered Campaigns</h3>
+          </div>
+
+          <div className="campaign-toolbar-controls">
+            <div className="campaign-search-box">
+              <Search size={14} color="#7a7169" />
+              <input
+                type="text"
+                placeholder="Search campaigns..."
+                value={search}
+                onChange={handleSearchChange}
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
                   style={{
-                    padding: "14px 18px",
-                    fontSize: "0.75rem",
-                    fontWeight: "700",
-                    color: "var(--text-secondary)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px",
+                    border: "none",
+                    background: "transparent",
+                    color: "#a3998f",
+                    padding: 0,
+                    cursor: "pointer",
+                    display: "flex",
                   }}
                 >
-                  Report Name
-                </th>
-                <th
-                  style={{
-                    padding: "14px 18px",
-                    fontSize: "0.75rem",
-                    fontWeight: "700",
-                    color: "var(--text-secondary)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px",
-                  }}
-                >
-                  Advertiser ID
-                </th>
-                <th
-                  style={{
-                    padding: "14px 18px",
-                    fontSize: "0.75rem",
-                    fontWeight: "700",
-                    color: "var(--text-secondary)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px",
-                  }}
-                >
-                  Campaign ID
-                </th>
-                <th
-                  style={{
-                    padding: "14px 18px",
-                    fontSize: "0.75rem",
-                    fontWeight: "700",
-                    color: "var(--text-secondary)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px",
-                  }}
-                >
-                  Insertion Order ID
-                </th>
-                <th
-                  style={{
-                    padding: "14px 18px",
-                    fontSize: "0.75rem",
-                    fontWeight: "700",
-                    color: "var(--text-secondary)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px",
-                  }}
-                >
-                  CPCV
-                </th>
-                <th
-                  className="text-center"
-                  style={{
-                    padding: "14px 18px",
-                    fontSize: "0.75rem",
-                    fontWeight: "700",
-                    color: "var(--text-secondary)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px",
-                  }}
-                >
-                  Status
-                </th>
-                <th
-                  className="text-end"
-                  style={{
-                    padding: "14px 18px",
-                    fontSize: "0.75rem",
-                    fontWeight: "700",
-                    color: "var(--text-secondary)",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.5px",
-                  }}
-                >
-                  Actions
-                </th>
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+
+            <button
+              onClick={openAddModal}
+              className="campaign-primary-btn"
+              type="button"
+              style={{ padding: "6px 14px", fontSize: "0.78rem" }}
+            >
+              <Plus size={14} />
+              <span>Add</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Responsive Table */}
+        <div className="campaign-table-responsive">
+          <table className="campaign-table">
+            <thead className="campaign-thead">
+              <tr>
+                <th className="campaign-th" style={{ width: "24%" }}>Report Name</th>
+                <th className="campaign-th" style={{ width: "13%" }}>Advertiser ID</th>
+                <th className="campaign-th" style={{ width: "13%" }}>Campaign ID</th>
+                <th className="campaign-th" style={{ width: "15%" }}>Insertion Order</th>
+                <th className="campaign-th" style={{ width: "11%" }}>CPCV Rate</th>
+                <th className="campaign-th" style={{ width: "12%", textAlign: "center" }}>Status</th>
+                <th className="campaign-th" style={{ width: "12%", textAlign: "right" }}>Actions</th>
               </tr>
             </thead>
-            <tbody>
-              {loading && (
+            <tbody className="campaign-tbody">
+              {campaigns.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="text-center py-5">
-                    <div
-                      className="spinner-border spinner-border-sm text-primary me-2"
-                      role="status"
-                    ></div>
-                    <span
-                      style={{
-                        color: "var(--text-secondary)",
-                        fontWeight: 500,
-                      }}
-                    >
-                      Loading campaigns...
-                    </span>
+                  <td colSpan={7} className="campaign-empty-state">
+                    <div className="campaign-empty-icon">
+                      <Database size={24} />
+                    </div>
+                    <h4 className="campaign-empty-title">
+                      {search ? "No Matching Campaigns Found" : "No Campaigns Enrolled"}
+                    </h4>
+                    <p className="campaign-empty-caption">
+                      {search
+                        ? `No campaigns match "${search}". Try adjusting your search query.`
+                        : "There are currently no ad campaigns registered in the system portfolio."}
+                    </p>
                   </td>
                 </tr>
-              )}
+              ) : (
+                campaigns.map((c, idx) => {
+                  const initial = (c.reportName || "C").charAt(0).toUpperCase();
+                  const isActive = c.active !== false;
 
-              {!loading && campaigns.length === 0 && (
-                <tr>
-                  <td
-                    colSpan={7}
-                    className="text-center py-5"
-                    style={{
-                      color: "var(--text-secondary)",
-                      fontSize: "0.9rem",
-                    }}
-                  >
-                    No campaigns found. Click "Add Campaign" to create one.
-                  </td>
-                </tr>
-              )}
-
-              {!loading &&
-                campaigns.map((c, idx) => (
-                  <tr key={c._id || idx} className="app-table-row">
-                    <td
-                      className="align-middle"
-                      style={{
-                        padding: "14px 18px",
-                        color: "var(--text-primary)",
-                        fontWeight: "600",
-                        fontSize: "0.85rem",
-                      }}
-                    >
-                      {c.reportName}
-                    </td>
-                    <td
-                      className="align-middle"
-                      style={{
-                        padding: "14px 18px",
-                        color: "var(--text-secondary)",
-                        fontSize: "0.85rem",
-                      }}
-                    >
-                      {c.advertiserId}
-                    </td>
-                    <td
-                      className="align-middle"
-                      style={{
-                        padding: "14px 18px",
-                        color: "var(--text-secondary)",
-                        fontSize: "0.85rem",
-                      }}
-                    >
-                      {c.campaignId}
-                    </td>
-                    <td
-                      className="align-middle"
-                      style={{
-                        padding: "14px 18px",
-                        color: "var(--text-secondary)",
-                        fontSize: "0.85rem",
-                      }}
-                    >
-                      {c.insertionOrderId}
-                    </td>
-                    <td
-                      className="align-middle"
-                      style={{
-                        padding: "14px 18px",
-                        color: "var(--text-primary)",
-                        fontWeight: "600",
-                        fontSize: "0.85rem",
-                      }}
-                    >
-                      {c.cpcv}
-                    </td>
-                    <td
-                      className="text-center align-middle"
-                      style={{ padding: "14px 18px" }}
-                    >
-                      <div className="d-flex align-items-center justify-content-center gap-2">
-                        <span
-                          className="status-pill"
-                          style={{
-                            backgroundColor:
-                              c.active !== false
-                                ? "rgba(16, 185, 129, 0.15)"
-                                : "rgba(100, 116, 139, 0.15)",
-                            color:
-                              c.active !== false
-                                ? "#10B981"
-                                : "var(--text-secondary)",
-                            border: `1px solid ${
-                              c.active !== false
-                                ? "rgba(16, 185, 129, 0.3)"
-                                : "var(--card-border)"
-                            }`,
-                          }}
-                        >
-                          {c.active !== false ? "Active" : "Inactive"}
-                        </span>
-
-                        <div className="form-check form-switch mb-0 d-inline-block">
-                          <input
-                            className="form-check-input"
-                            type="checkbox"
-                            role="switch"
-                            id={`active-switch-${c._id || idx}`}
-                            checked={c.active !== false}
-                            onChange={() => handleToggleActive(idx)}
-                            style={{
-                              cursor: "pointer",
-                              alignSelf: "center",
-                              marginTop: 0,
-                            }}
-                          />
+                  return (
+                    <tr key={c._id || idx}>
+                      <td className="campaign-td">
+                        <div className="campaign-name-cell">
+                          <span className="campaign-name-mark">{initial}</span>
+                          <span className="campaign-name-text">{c.reportName}</span>
                         </div>
-                      </div>
-                    </td>
-                    <td
-                      className="text-end align-middle"
-                      style={{ padding: "14px 18px" }}
-                    >
-                      <div
-                        className="d-flex align-items-center justify-content-end"
-                        style={{ gap: 8 }}
-                      >
-                        <button
-                          onClick={() => openEmailModal(c._id)}
-                          title="Add User"
-                          aria-label="Add User"
-                          style={{
-                            width: 34,
-                            height: 34,
-                            borderRadius: "8px",
-                            border: "1px solid var(--card-border)",
-                            backgroundColor: "var(--card-bg)",
-                            color: "#3B82F6",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            cursor: "pointer",
-                            transition: "all 0.2s ease",
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.backgroundColor = "#2563EB";
-                            e.currentTarget.style.color = "#FFFFFF";
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.backgroundColor =
-                              "var(--card-bg)";
-                            e.currentTarget.style.color = "#3B82F6";
-                          }}
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="15"
-                            height="15"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
+                      </td>
+                      <td className="campaign-td">
+                        <span className="campaign-mono-code">{c.advertiserId}</span>
+                      </td>
+                      <td className="campaign-td">
+                        <span className="campaign-mono-code">{c.campaignId}</span>
+                      </td>
+                      <td className="campaign-td">
+                        <span className="campaign-mono-code">{c.insertionOrderId}</span>
+                      </td>
+                      <td className="campaign-td">
+                        <span className="campaign-cpcv-chip">
+                          {c.cpcv !== undefined && c.cpcv !== null && c.cpcv !== ""
+                            ? (typeof c.cpcv === "number" ? c.cpcv : c.cpcv)
+                            : "-"}
+                        </span>
+                      </td>
+                      <td className="campaign-td" style={{ textAlign: "center" }}>
+                        <div className="campaign-switch-wrap">
+                          <span className={`campaign-status-pill ${isActive ? "active" : "inactive"}`}>
+                            <span className="campaign-status-dot"></span>
+                            {isActive ? "Active" : "Inactive"}
+                          </span>
+                          <div className="form-check form-switch mb-0 d-inline-block">
+                            <input
+                              className="form-check-input"
+                              type="checkbox"
+                              role="switch"
+                              id={`active-switch-${c._id || idx}`}
+                              checked={isActive}
+                              onChange={() => handleToggleActive(idx)}
+                              style={{ cursor: "pointer", marginTop: 0 }}
+                            />
+                          </div>
+                        </div>
+                      </td>
+                      <td className="campaign-td" style={{ textAlign: "right" }}>
+                        <div className="campaign-actions-group">
+                          <button
+                            type="button"
+                            onClick={() => openEmailModal(c._id)}
+                            className="campaign-action-btn"
+                            title="Assign User to Campaign"
                           >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M15 7a3 3 0 11-6 0 3 3 0 016 0z"
-                            />
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M4 20a8 8 0 0116 0"
-                            />
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M19 8v6m3-3h-6"
-                            />
-                          </svg>
-                        </button>
-
-                        <button
-                          onClick={() => openEditModal(idx)}
-                          title="Edit"
-                          aria-label="Edit"
-                          style={{
-                            width: 34,
-                            height: 34,
-                            borderRadius: "8px",
-                            border: "1px solid var(--card-border)",
-                            backgroundColor: "var(--card-bg)",
-                            color: "#3B82F6",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            cursor: "pointer",
-                            transition: "all 0.2s ease",
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.backgroundColor = "#2563EB";
-                            e.currentTarget.style.color = "#FFFFFF";
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.backgroundColor =
-                              "var(--card-bg)";
-                            e.currentTarget.style.color = "#3B82F6";
-                          }}
-                        >
-                          <Pencil
-                            size={17}
-                            className="text-blue-500 hover:text-white cursor-pointer"
-                          />
-                        </button>
-
-                        <button
-                          onClick={() => handleDelete(c._id)}
-                          title="Delete"
-                          aria-label="Delete"
-                          style={{
-                            width: 34,
-                            height: 34,
-                            borderRadius: "8px",
-                            border: "1px solid rgba(239, 68, 68, 0.3)",
-                            backgroundColor: "var(--card-bg)",
-                            color: "#EF4444",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            cursor: "pointer",
-                            transition: "all 0.2s ease",
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.backgroundColor = "#EF4444";
-                            e.currentTarget.style.color = "#FFFFFF";
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.backgroundColor =
-                              "var(--card-bg)";
-                            e.currentTarget.style.color = "#EF4444";
-                          }}
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="15"
-                            height="15"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            aria-hidden="true"
+                            <UserPlus size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(idx)}
+                            className="campaign-action-btn"
+                            title="Edit Campaign Details"
                           >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"
-                            />
-                          </svg>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                            <Pencil size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDelete(c._id)}
+                            className="campaign-action-btn danger"
+                            title="Delete Campaign"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>
       </div>
 
-      {/* Add / Edit Campaign Modal */}
+      {/* ── Add / Edit Campaign Modal ── */}
       {modalOpen && (
-        <div className="modal-backdrop d-block app-modal-overlay">
+        <div className="campaign-modal-overlay" onClick={closeModal}>
           <div
-            className="modal d-block"
-            tabIndex={-1}
-            style={{ display: "block" }}
+            className="campaign-modal-card"
+            onClick={(e) => e.stopPropagation()}
           >
-            <div className="modal-dialog modal-lg modal-dialog-centered">
-              <div className="modal-content app-modal-content">
-                <form onSubmit={handleSave}>
-                  <div
-                    className="modal-header"
-                    style={{
-                      backgroundColor: "var(--card-bg)",
-                      borderBottom: "1px solid var(--card-border)",
-                      padding: "22px 28px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "12px",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: "36px",
-                          height: "36px",
-                          borderRadius: "12px",
-                          background:
-                            "linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "#ffffff",
-                          boxShadow: "0 4px 14px rgba(37,99,235,0.4)",
-                        }}
-                      >
-                        <Database size={18} />
-                      </div>
-                      <h5
-                        className="modal-title"
-                        style={{
-                          fontWeight: "700",
-                          color: "var(--text-primary)",
-                          margin: 0,
-                          fontSize: "1.1rem",
-                          letterSpacing: "0.2px",
-                        }}
-                      >
-                        {editingIndex !== null
-                          ? "Edit Campaign Details"
-                          : "Create New Campaign"}
-                      </h5>
-                    </div>
-                    <button
-                      type="button"
-                      className="btn-close"
-                      onClick={closeModal}
-                      style={{
-                        filter: "invert(1)",
-                        opacity: 1,
-                      }}
-                    ></button>
-                  </div>
-
-                  <div className="modal-body" style={{ padding: "28px" }}>
-                    <div className="row mb-4 align-items-center">
-                      <div className="col-4">
-                        <label
-                          className="fw-bold mb-0"
-                          style={{
-                            color: "var(--text-secondary)",
-                            fontSize: "0.78rem",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.6px",
-                          }}
-                        >
-                          Report Name
-                        </label>
-                      </div>
-                      <div className="col-8">
-                        <div className="app-input-group">
-                          <input
-                            name="reportName"
-                            value={campaignData?.reportName || ""}
-                            onChange={handleInputChange}
-                            className="app-input"
-                            style={{ paddingLeft: "14px" }}
-                            placeholder="e.g. Q1 Performance Campaign"
-                            required
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="row mb-4 align-items-center">
-                      <div className="col-4">
-                        <label
-                          className="fw-bold mb-0"
-                          style={{
-                            color: "var(--text-secondary)",
-                            fontSize: "0.78rem",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.6px",
-                          }}
-                        >
-                          Advertiser ID
-                        </label>
-                      </div>
-                      <div className="col-8">
-                        <div className="app-input-group">
-                          <input
-                            name="advertiserId"
-                            value={campaignData?.advertiserId || ""}
-                            onChange={handleInputChange}
-                            className="app-input"
-                            style={{ paddingLeft: "14px" }}
-                            placeholder="Enter Advertiser ID"
-                            required
-                            readOnly={editingIndex !== null}
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="row mb-4 align-items-center">
-                      <div className="col-4">
-                        <label
-                          className="fw-bold mb-0"
-                          style={{
-                            color: "var(--text-secondary)",
-                            fontSize: "0.78rem",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.6px",
-                          }}
-                        >
-                          Campaign ID
-                        </label>
-                      </div>
-                      <div className="col-8">
-                        <div className="app-input-group">
-                          <input
-                            name="campaignId"
-                            value={campaignData?.campaignId || ""}
-                            onChange={handleInputChange}
-                            className="app-input"
-                            style={{ paddingLeft: "14px" }}
-                            placeholder="Enter Campaign ID"
-                            required
-                            readOnly={editingIndex !== null}
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="row mb-4 align-items-center">
-                      <div className="col-4">
-                        <label
-                          className="fw-bold mb-0"
-                          style={{
-                            color: "var(--text-secondary)",
-                            fontSize: "0.78rem",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.6px",
-                          }}
-                        >
-                          Insertion Order ID
-                        </label>
-                      </div>
-                      <div className="col-8">
-                        <div className="app-input-group">
-                          <input
-                            name="insertionOrderId"
-                            value={campaignData?.insertionOrderId || ""}
-                            onChange={handleInputChange}
-                            className="app-input"
-                            style={{ paddingLeft: "14px" }}
-                            placeholder="Enter Insertion Order ID"
-                            required
-                            readOnly={editingIndex !== null}
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="row mb-4 align-items-center">
-                      <div className="col-4">
-                        <label
-                          className="fw-bold mb-0"
-                          style={{
-                            color: "var(--text-secondary)",
-                            fontSize: "0.78rem",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.6px",
-                          }}
-                        >
-                          CPCV Rate ($)
-                        </label>
-                      </div>
-                      <div className="col-8">
-                        <div className="app-input-group">
-                          <input
-                            type="number"
-                            name="cpcv"
-                            value={campaignData?.cpcv || ""}
-                            onChange={handleInputChange}
-                            className="app-input"
-                            style={{ paddingLeft: "14px" }}
-                            placeholder="0.0000"
-                            min="0"
-                            step="0.0001"
-                            required
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="row mb-2 align-items-center">
-                      <div className="col-4">
-                        <label
-                          className="fw-bold mb-0"
-                          style={{
-                            color: "var(--text-secondary)",
-                            fontSize: "0.78rem",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.6px",
-                          }}
-                        >
-                          Active Traffic Status
-                        </label>
-                      </div>
-                      <div className="col-8 d-flex align-items-center">
-                        <div className="form-check form-switch mb-0">
-                          <input
-                            className="form-check-input"
-                            type="checkbox"
-                            role="switch"
-                            id="campaign-active-modal"
-                            name="active"
-                            checked={campaignData?.active !== false}
-                            onChange={(e) => {
-                              setCampaignData((prev) => ({
-                                ...prev,
-                                active: e.target.checked,
-                              }));
-                            }}
-                            style={{
-                              cursor: "pointer",
-                              transform: "scale(1.2)",
-                              transformOrigin: "left",
-                            }}
-                          />
-                          <label
-                            className="form-check-label ms-3"
-                            htmlFor="campaign-active-modal"
-                            style={{
-                              fontSize: "0.85rem",
-                              fontWeight: "600",
-                              color:
-                                campaignData?.active !== false
-                                  ? "#10B981"
-                                  : "var(--text-secondary)",
-                            }}
-                          >
-                            {campaignData?.active !== false
-                              ? "Active (Receiving Traffic/Reports)"
-                              : "Inactive"}
-                          </label>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div
-                    className="modal-footer"
-                    style={{
-                      backgroundColor: "var(--card-bg)",
-                      borderTop: "1px solid var(--card-border)",
-                      padding: "20px 28px",
-                      gap: "12px",
-                    }}
-                  >
-                    <button
-                      type="button"
-                      style={{
-                        padding: "9px 22px",
-                        borderRadius: "12px",
-                        border: "1px solid var(--card-border)",
-                        backgroundColor: "var(--card-bg)",
-                        color: "var(--text-primary)",
-                        fontWeight: "700",
-                        fontSize: "0.85rem",
-                        cursor: "pointer",
-                        transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
-                      }}
-                      onClick={closeModal}
-                      onMouseEnter={(e) =>
-                        (e.currentTarget.style.backgroundColor =
-                          "var(--table-hover-bg)")
-                      }
-                      onMouseLeave={(e) =>
-                        (e.currentTarget.style.backgroundColor =
-                          "var(--card-bg)")
-                      }
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      style={{
-                        padding: "9px 24px",
-                        borderRadius: "12px",
-                        border: "none",
-                        background:
-                          "linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)",
-                        color: "#ffffff",
-                        fontWeight: "700",
-                        fontSize: "0.85rem",
-                        letterSpacing: "0.3px",
-                        boxShadow: "0 4px 16px rgba(37, 99, 235, 0.4)",
-                        cursor: "pointer",
-                        transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
-                      }}
-                      onMouseEnter={(e) =>
-                        (e.currentTarget.style.transform = "translateY(-1px)")
-                      }
-                      onMouseLeave={(e) =>
-                        (e.currentTarget.style.transform = "translateY(0)")
-                      }
-                      disabled={
-                        !(
-                          campaignData?.reportName?.trim() &&
-                          campaignData?.advertiserId?.trim() &&
-                          campaignData?.campaignId?.trim() &&
-                          campaignData?.insertionOrderId?.trim() &&
-                          campaignData?.cpcv?.toString().trim()
-                        )
-                      }
-                    >
-                      {editingIndex !== null
-                        ? "Update Campaign"
-                        : "Create Campaign"}
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Add User to Campaign Modal */}
-      {showEmailModal && (
-        <div
-          className="modal fade show d-block app-modal-overlay"
-          tabIndex="-1"
-        >
-          <div className="modal-dialog modal-dialog-centered">
-            <div className="modal-content app-modal-content">
-              {/* Header */}
-              <div
-                className="modal-header"
-                style={{
-                  backgroundColor: "var(--card-bg)",
-                  borderBottom: "1px solid var(--card-border)",
-                  padding: "22px 28px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
-                <div
-                  style={{ display: "flex", alignItems: "center", gap: "12px" }}
-                >
-                  <div
-                    style={{
-                      width: "36px",
-                      height: "36px",
-                      borderRadius: "12px",
-                      background:
-                        "linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: "#ffffff",
-                      boxShadow: "0 4px 14px rgba(37,99,235,0.4)",
-                    }}
-                  >
-                    <Search size={18} />
-                  </div>
-                  <h5
-                    className="modal-title"
-                    style={{
-                      fontWeight: "700",
-                      color: "var(--text-primary)",
-                      margin: 0,
-                      fontSize: "1.1rem",
-                      letterSpacing: "0.2px",
-                    }}
-                  >
-                    Add User to Campaign
-                  </h5>
+            <div className="campaign-modal-header">
+              <div className="campaign-modal-title-wrap">
+                <div className="campaign-modal-icon">
+                  <Database size={16} />
                 </div>
-                <button
-                  type="button"
-                  className="btn-close"
-                  onClick={() => setShowEmailModal(false)}
-                  style={{
-                    filter: "invert(1)",
-                    opacity: 1,
-                  }}
-                ></button>
+                <h4 className="campaign-modal-title">
+                  {editingIndex !== null ? "Edit Campaign Details" : "Create New Campaign"}
+                </h4>
               </div>
+              <button
+                type="button"
+                className="campaign-modal-close"
+                onClick={closeModal}
+                title="Close"
+              >
+                <X size={18} />
+              </button>
+            </div>
 
-              {/* Body */}
-              <div className="modal-body" style={{ padding: "28px" }}>
-                {error && (
-                  <div
-                    className="alert alert-danger py-2 px-3 mb-3"
-                    style={{
-                      borderRadius: "10px",
-                      fontSize: "0.85rem",
-                      fontWeight: "600",
-                    }}
-                  >
-                    {error}
-                  </div>
-                )}
-                <div className="mb-2">
-                  <label
-                    className="form-label fw-bold"
-                    style={{
-                      color: "var(--text-secondary)",
-                      fontSize: "0.78rem",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.6px",
-                      marginBottom: "10px",
-                    }}
-                  >
-                    Select User Email
-                  </label>
-                  <Select
-                    options={userOptions}
-                    value={selectedUser}
-                    onChange={(val) => {
-                      setSelectedUser(val);
-                      setEmail(val ? val.value : "");
-                    }}
-                    isClearable
-                    isSearchable
-                    placeholder="Search user email..."
-                    menuPortalTarget={
-                      typeof window !== "undefined" ? document.body : null
-                    }
-                    styles={{
-                      control: (base, state) => ({
-                        ...base,
-                        backgroundColor: "var(--input-bg)",
-                        borderColor: state.isFocused
-                          ? "#2563EB"
-                          : "var(--input-border)",
-                        boxShadow: state.isFocused
-                          ? "0 0 0 3.5px rgba(37, 99, 235, 0.25)"
-                          : "none",
-                        color: "var(--text-primary)",
-                        borderRadius: "12px",
-                        padding: "3px 6px",
-                        minHeight: "44px",
-                      }),
-                      singleValue: (base) => ({
-                        ...base,
-                        color: "var(--text-primary)",
-                        fontWeight: "500",
-                        fontSize: "0.88rem",
-                      }),
-                      input: (base) => ({
-                        ...base,
-                        color: "var(--text-primary)",
-                      }),
-                      menuList: (base) => ({
-                        ...base,
-                        maxHeight: "180px",
-                        backgroundColor: "var(--card-bg)",
-                      }),
-                      menuPortal: (base) => ({
-                        ...base,
-                        zIndex: 9999,
-                      }),
-                      option: (base, state) => ({
-                        ...base,
-                        whiteSpace: "normal",
-                        wordBreak: "break-all",
-                        backgroundColor: state.isFocused
-                          ? "var(--table-hover-bg)"
-                          : "var(--card-bg)",
-                        color: "var(--text-primary)",
-                        fontSize: "0.85rem",
-                        padding: "10px 14px",
-                        cursor: "pointer",
-                      }),
-                    }}
+            <form onSubmit={handleSave}>
+              <div className="campaign-modal-body">
+                <div className="campaign-form-row">
+                  <label className="campaign-form-label">Report Name</label>
+                  <input
+                    type="text"
+                    name="reportName"
+                    value={campaignData?.reportName || ""}
+                    onChange={handleInputChange}
+                    className="campaign-form-input"
+                    placeholder="e.g. Q1 Performance Campaign"
+                    required
                   />
                 </div>
+
+                <div className="row g-3">
+                  <div className="col-md-6">
+                    <div className="campaign-form-row">
+                      <label className="campaign-form-label">Advertiser ID</label>
+                      <input
+                        type="text"
+                        name="advertiserId"
+                        value={campaignData?.advertiserId || ""}
+                        onChange={handleInputChange}
+                        className="campaign-form-input"
+                        placeholder="Enter Advertiser ID"
+                        required
+                        readOnly={editingIndex !== null}
+                      />
+                    </div>
+                  </div>
+                  <div className="col-md-6">
+                    <div className="campaign-form-row">
+                      <label className="campaign-form-label">Campaign ID</label>
+                      <input
+                        type="text"
+                        name="campaignId"
+                        value={campaignData?.campaignId || ""}
+                        onChange={handleInputChange}
+                        className="campaign-form-input"
+                        placeholder="Enter Campaign ID"
+                        required
+                        readOnly={editingIndex !== null}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="row g-3">
+                  <div className="col-md-6">
+                    <div className="campaign-form-row">
+                      <label className="campaign-form-label">Insertion Order ID</label>
+                      <input
+                        type="text"
+                        name="insertionOrderId"
+                        value={campaignData?.insertionOrderId || ""}
+                        onChange={handleInputChange}
+                        className="campaign-form-input"
+                        placeholder="Enter Insertion Order ID"
+                        required
+                        readOnly={editingIndex !== null}
+                      />
+                    </div>
+                  </div>
+                  <div className="col-md-6">
+                    <div className="campaign-form-row">
+                      <label className="campaign-form-label">CPCV Rate</label>
+                      <input
+                        type="number"
+                        name="cpcv"
+                        value={campaignData?.cpcv || ""}
+                        onChange={handleInputChange}
+                        className="campaign-form-input"
+                        placeholder="0.0000"
+                        min="0"
+                        step="0.0001"
+                        required
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="campaign-form-row mt-2">
+                  <label className="campaign-form-label">Active Traffic Status</label>
+                  <div className="d-flex align-items-center gap-3 mt-1">
+                    <div className="form-check form-switch mb-0">
+                      <input
+                        className="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        id="campaign-active-modal"
+                        name="active"
+                        checked={campaignData?.active !== false}
+                        onChange={(e) => {
+                          setCampaignData((prev) => ({
+                            ...prev,
+                            active: e.target.checked,
+                          }));
+                        }}
+                        style={{ cursor: "pointer" }}
+                      />
+                    </div>
+                    <label
+                      htmlFor="campaign-active-modal"
+                      style={{
+                        fontSize: "0.76rem",
+                        fontWeight: "600",
+                        color: campaignData?.active !== false ? "#16a34a" : "#7a7169",
+                        cursor: "pointer",
+                        margin: 0,
+                      }}
+                    >
+                      {campaignData?.active !== false
+                        ? "Active (Receiving Traffic & Syncing Reports)"
+                        : "Inactive (Paused)"}
+                    </label>
+                  </div>
+                </div>
               </div>
 
-              {/* Footer */}
-              <div
-                className="modal-footer"
-                style={{
-                  backgroundColor: "var(--card-bg)",
-                  borderTop: "1px solid var(--card-border)",
-                  padding: "20px 28px",
-                  gap: "12px",
-                }}
-              >
+              <div className="campaign-modal-footer">
                 <button
-                  style={{
-                    padding: "9px 22px",
-                    borderRadius: "12px",
-                    border: "1px solid var(--card-border)",
-                    backgroundColor: "var(--card-bg)",
-                    color: "var(--text-primary)",
-                    fontWeight: "700",
-                    fontSize: "0.85rem",
-                    cursor: "pointer",
-                    transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
-                  }}
-                  onClick={() => setShowEmailModal(false)}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.backgroundColor =
-                      "var(--table-hover-bg)")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.backgroundColor = "var(--card-bg)")
-                  }
+                  type="button"
+                  className="campaign-modal-cancel-btn"
+                  onClick={closeModal}
                 >
                   Cancel
                 </button>
                 <button
-                  style={{
-                    padding: "9px 24px",
-                    borderRadius: "12px",
-                    border: "none",
-                    background:
-                      "linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)",
-                    color: "#ffffff",
-                    fontWeight: "700",
-                    fontSize: "0.85rem",
-                    letterSpacing: "0.3px",
-                    boxShadow: "0 4px 16px rgba(37, 99, 235, 0.4)",
-                    cursor: "pointer",
-                    transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
-                  }}
-                  onClick={() => handleAddUser()}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.transform = "translateY(-1px)")
+                  type="submit"
+                  className="campaign-primary-btn"
+                  disabled={
+                    !(
+                      campaignData?.reportName?.trim() &&
+                      campaignData?.advertiserId?.trim() &&
+                      campaignData?.campaignId?.trim() &&
+                      campaignData?.insertionOrderId?.trim() &&
+                      campaignData?.cpcv?.toString().trim()
+                    )
                   }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.transform = "translateY(0)")
-                  }
-                  disabled={!email}
                 >
-                  Add User
+                  {editingIndex !== null ? "Update Campaign" : "Create Campaign"}
                 </button>
               </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ── Add User to Campaign Modal ── */}
+      {showEmailModal && (
+        <div className="campaign-modal-overlay" onClick={() => setShowEmailModal(false)}>
+          <div
+            className="campaign-modal-card"
+            style={{ maxWidth: "480px" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="campaign-modal-header">
+              <div className="campaign-modal-title-wrap">
+                <div className="campaign-modal-icon">
+                  <UserPlus size={16} />
+                </div>
+                <h4 className="campaign-modal-title">Assign User to Campaign</h4>
+              </div>
+              <button
+                type="button"
+                className="campaign-modal-close"
+                onClick={() => setShowEmailModal(false)}
+                title="Close"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="campaign-modal-body">
+              {error && (
+                <div
+                  style={{
+                    backgroundColor: "#fdf5f5",
+                    border: "1px solid #f5dcdc",
+                    color: "#85242b",
+                    padding: "8px 12px",
+                    borderRadius: "6px",
+                    fontSize: "0.76rem",
+                    fontWeight: "600",
+                    marginBottom: "14px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "6px",
+                  }}
+                >
+                  <AlertCircle size={14} />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <div className="campaign-form-row">
+                <label className="campaign-form-label">Select User Account</label>
+                <Select
+                  options={userOptions}
+                  value={selectedUser}
+                  onChange={(val) => {
+                    setSelectedUser(val);
+                    setEmail(val ? val.value : "");
+                  }}
+                  isClearable
+                  isSearchable
+                  placeholder="Search user email or role..."
+                  menuPortalTarget={typeof window !== "undefined" ? document.body : null}
+                  styles={{
+                    control: (base, state) => ({
+                      ...base,
+                      backgroundColor: "#fafaf7",
+                      borderColor: state.isFocused ? "#2563eb" : "#eee1d4",
+                      boxShadow: state.isFocused ? "0 0 0 3px rgba(37, 99, 235, 0.12)" : "none",
+                      color: "#1d1d1d",
+                      borderRadius: "6px",
+                      padding: "2px 4px",
+                      minHeight: "36px",
+                      fontSize: "0.76rem",
+                    }),
+                    singleValue: (base) => ({
+                      ...base,
+                      color: "#1d1d1d",
+                      fontWeight: "500",
+                    }),
+                    input: (base) => ({
+                      ...base,
+                      color: "#1d1d1d",
+                    }),
+                    menuPortal: (base) => ({
+                      ...base,
+                      zIndex: 9999,
+                    }),
+                    menuList: (base) => ({
+                      ...base,
+                      maxHeight: "180px",
+                      backgroundColor: "#ffffff",
+                      border: "1px solid #eee1d4",
+                      borderRadius: "6px",
+                      boxShadow: "0 10px 25px rgba(50, 48, 47, 0.08)",
+                    }),
+                    option: (base, state) => ({
+                      ...base,
+                      backgroundColor: state.isSelected
+                        ? "#eff6ff"
+                        : state.isFocused
+                          ? "#fafaf7"
+                          : "#ffffff",
+                      color: state.isSelected ? "#2563eb" : "#1d1d1d",
+                      fontSize: "0.76rem",
+                      fontWeight: state.isSelected ? "600" : "400",
+                      padding: "8px 12px",
+                      cursor: "pointer",
+                    }),
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="campaign-modal-footer">
+              <button
+                type="button"
+                className="campaign-modal-cancel-btn"
+                onClick={() => setShowEmailModal(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="campaign-primary-btn"
+                onClick={handleAddUser}
+                disabled={!email}
+              >
+                Assign User
+              </button>
             </div>
           </div>
         </div>

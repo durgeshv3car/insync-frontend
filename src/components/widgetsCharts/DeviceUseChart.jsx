@@ -9,10 +9,10 @@ import getIcon from '@/utils/getIcon'
 const ReactApexChart = dynamic(() => import('react-apexcharts'), { ssr: false })
 
 const deviceStatsData = [
-    { deviceType: 'Desktop', icon: 'feather-monitor', deviceCount: '64K', chartColor: "#FF9F43" },
-    { deviceType: 'Mobile', icon: 'feather-smartphone', deviceCount: '45K', chartColor: "#475e77" },
-    { deviceType: 'Tablet', icon: 'feather-tablet', deviceCount: '25K', chartColor: "#DC3545" },
-    { deviceType: 'Others', icon: 'feather-compass', deviceCount: '15K', chartColor: "#3454D1" },
+    { deviceType: 'Desktop', icon: 'feather-monitor', deviceCount: '64K', chartColor: "#0C45C2" },
+    { deviceType: 'Mobile', icon: 'feather-smartphone', deviceCount: '45K', chartColor: "#641319" },
+    { deviceType: 'Tablet', icon: 'feather-tablet', deviceCount: '25K', chartColor: "#86A86C" },
+    { deviceType: 'Others', icon: 'feather-compass', deviceCount: '15K', chartColor: "#387F93" },
 ];
 
 const DeviceUseChart = () => {

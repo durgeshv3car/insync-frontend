@@ -13,23 +13,16 @@ function DateSection() {
   const [isInitialized, setIsInitialized] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Detect current theme (Light / Dark)
-  const isDark =
-    typeof document !== "undefined" &&
-    document.documentElement.getAttribute("data-theme") === "dark";
-
-  // Theme Colors
+  // Theme Colors (Les Intranquilles Literary Design System)
   const colors = {
-    background: isDark ? "#111827" : "#FFFFFF",
-    secondaryBackground: isDark ? "#1E293B" : "#F8FAFC",
-    border: isDark ? "#334155" : "#E2E8F0",
-    text: isDark ? "#F8FAFC" : "#334155",
-    secondaryText: isDark ? "#94A3B8" : "#64748B",
-    accent: "#2563EB",
-    accentSoft: isDark ? "#1E3A8A" : "#EFF6FF",
-    shadow: isDark
-      ? "0 20px 40px rgba(0,0,0,.55)"
-      : "0 20px 40px rgba(15,23,42,.12)",
+    background: "#FFFFFF",
+    secondaryBackground: "#F5F5EE",
+    border: "#EEE1D4",
+    text: "#1D1D1D",
+    secondaryText: "#5C5550",
+    accent: "#0C45C2",
+    accentSoft: "#EEE1D4",
+    shadow: "0 12px 32px rgba(50,48,47,.08)",
   };
 
   const dateRanges = [
@@ -182,21 +175,25 @@ function DateSection() {
   };
 
   const handleReset = () => {
-    setSelectedRange("Select Date");
+    setSelectedRange("LAST_30_DAYS");
     setCustomStartDate("");
     setCustomEndDate("");
     setIsCustom(false);
 
-    const keys = ["selectedRange", "startDate", "endDate"];
+    const updates = [
+      { key: "selectedRange", value: "LAST_30_DAYS" },
+      { key: "startDate", value: "" },
+      { key: "endDate", value: "" },
+    ];
 
-    keys.forEach((key) => {
-      localStorage.removeItem(key);
+    updates.forEach(({ key, value }) => {
+      localStorage.setItem(key, value);
 
       window.dispatchEvent(
         new CustomEvent("storage", {
           detail: {
             key,
-            newValue: null,
+            newValue: value,
           },
         }),
       );
@@ -216,7 +213,7 @@ function DateSection() {
   };
 
   const hasSelection =
-    selectedRange !== "Select Date" || customStartDate || customEndDate;
+    selectedRange !== "LAST_30_DAYS" || customStartDate || customEndDate;
 
   return (
     <div className="date-section-wrapper">
@@ -226,52 +223,32 @@ function DateSection() {
             type="button"
             className="header-pill-btn"
             onClick={() => setShow(!show)}
-            style={{
-              minWidth: "170px",
-              background: "transparent",
-              border: `1px solid ${colors.border}`,
-              color: colors.text,
-              borderRadius: "10px",
-              transition: "all .25s ease",
-            }}
+            aria-label="Select Date Range"
+            aria-expanded={show}
+            style={{ minWidth: "125px" }}
           >
             <Calendar
-              size={15}
+              size={14}
+              strokeWidth={1.8}
               style={{
-                marginRight: "8px",
-                color: colors.accent,
+                color: "#2563eb",
                 flexShrink: 0,
               }}
             />
 
-            <div
-              style={{
-                flex: 1,
-                textAlign: "left",
-                whiteSpace: "nowrap",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-              }}
-            >
-              <span
-                style={{
-                  color: colors.text,
-                  fontSize: "12.5px",
-                  fontWeight: 600,
-                }}
-              >
-                {getSelectedLabel()}
-              </span>
-            </div>
+            <span className="header-pill-label" title={getSelectedLabel()}>
+              {getSelectedLabel()}
+            </span>
 
             <ChevronDown
-              size={15}
+              size={13}
+              strokeWidth={2}
               style={{
-                marginLeft: "10px",
-                color: colors.secondaryText,
+                color: "#7a7169",
                 flexShrink: 0,
+                marginLeft: "auto",
                 transform: show ? "rotate(180deg)" : "rotate(0deg)",
-                transition: "transform .25s ease",
+                transition: "transform .2s ease",
               }}
             />
           </button>
@@ -540,17 +517,19 @@ function DateSection() {
 
                 <div className="d-flex gap-2">
                   <button
-                    className="btn"
+                    className="btn date-section-apply-btn"
                     style={{
                       flex: 1,
-                      borderRadius: "10px",
+                      borderRadius: "6px",
                       padding: "10px",
-                      color: "#fff",
-                      fontWeight: 700,
-                      fontSize: "13px",
-                      border: "none",
-                      background: "linear-gradient(135deg,#2563EB,#1D4ED8)",
-                      boxShadow: "0 8px 20px rgba(37,99,235,.30)",
+                      color: "#ffffff",
+                      fontWeight: 600,
+                      fontSize: "12px",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.05em",
+                      border: "1px solid #2563eb",
+                      background: "#2563eb",
+                      boxShadow: "0 4px 14px rgba(37, 99, 235, 0.3)",
                     }}
                     onClick={handleApply}
                     disabled={isCustom && (!customStartDate || !customEndDate)}
@@ -560,18 +539,19 @@ function DateSection() {
 
                   {hasSelection && (
                     <button
-                      className="btn d-flex align-items-center justify-content-center"
+                      className="btn date-section-reset-btn"
                       style={{
-                        width: "48px",
-                        borderRadius: "10px",
-                        border: `1px solid ${colors.border}`,
-                        background: colors.secondaryBackground,
-                        color: colors.text,
+                        width: "44px",
+                        height: "38px",
+                        borderRadius: "6px",
+                        border: "1px solid #fecdd3",
+                        background: "#fdf2f2",
+                        color: "#dc2626",
                       }}
                       onClick={handleReset}
                       title="Reset To Default"
                     >
-                      <RotateCcw size={18} color={colors.text} />
+                      <RotateCcw size={16} color="#dc2626" strokeWidth={2.2} />
                     </button>
                   )}
                 </div>
@@ -628,11 +608,6 @@ function DateSection() {
             cursor: pointer;
             opacity: 0.8;
             transition: 0.25s;
-            ${isDark
-              ? `
-      filter: invert(1);
-    `
-              : ""}
           }
 
           input[type="date"]::-webkit-calendar-picker-indicator:hover {
