@@ -18,7 +18,7 @@ const page = () => {
                         <div className="wd-50 mb-5">
                             <img src="/images/logo-abbr.png" alt='img' className="img-fluid" />
                         </div>
-                        <LoginForm registerPath={"/authentication/register/cover"} resetPath={"/authentication/reset/cover"} />
+                        <LoginForm resetPath={"/authentication/reset/cover"} />
                     </div>
                 </div>
             </div>

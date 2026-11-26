@@ -319,7 +319,7 @@
 .user-action-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   padding: 4px 10px;
   border-radius: 5px;
   font-family: "Plus Jakarta Sans", sans-serif;
@@ -331,48 +331,77 @@
   border: 1px solid #eee1d4;
   background-color: #fafaf7;
   color: #1d1d1d;
+  line-height: 1;
+}
+
+.user-action-btn span {
+  color: inherit !important;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  display: inline-block;
+}
+
+.user-action-btn svg {
+  color: inherit !important;
+  flex-shrink: 0;
 }
 
 .user-action-btn.campaigns {
-  color: #2563eb;
-  border-color: #bfdbfe;
-  background-color: #eff6ff;
+  color: #2563eb !important;
+  border-color: #bfdbfe !important;
+  background-color: #eff6ff !important;
 }
 
 .user-action-btn.campaigns:hover {
-  background-color: #2563eb;
-  color: #ffffff;
-  border-color: #2563eb;
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #2563eb !important;
   transform: translateY(-1px);
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
 }
 
+.user-action-btn.campaigns:hover span,
+.user-action-btn.campaigns:hover svg {
+  color: #ffffff !important;
+}
+
 .user-action-btn.edit {
-  color: #1d1d1d;
-  border-color: #eee1d4;
-  background-color: #fafaf7;
+  color: #1d1d1d !important;
+  border-color: #eee1d4 !important;
+  background-color: #fafaf7 !important;
 }
 
 .user-action-btn.edit:hover {
-  background-color: #1d1d1d;
-  color: #ffffff;
-  border-color: #1d1d1d;
+  background-color: #1d1d1d !important;
+  color: #ffffff !important;
+  border-color: #1d1d1d !important;
   transform: translateY(-1px);
   box-shadow: 0 2px 6px rgba(29, 29, 29, 0.2);
 }
 
+.user-action-btn.edit:hover span,
+.user-action-btn.edit:hover svg {
+  color: #ffffff !important;
+}
+
 .user-action-btn.delete {
-  color: #85242b;
-  border-color: #f5dcdc;
-  background-color: #fdf5f5;
+  color: #85242b !important;
+  border-color: #f5dcdc !important;
+  background-color: #fdf5f5 !important;
 }
 
 .user-action-btn.delete:hover {
-  background-color: #85242b;
-  color: #ffffff;
-  border-color: #85242b;
+  background-color: #85242b !important;
+  color: #ffffff !important;
+  border-color: #85242b !important;
   transform: translateY(-1px);
   box-shadow: 0 2px 6px rgba(133, 36, 43, 0.25);
+}
+
+.user-action-btn.delete:hover span,
+.user-action-btn.delete:hover svg {
+  color: #ffffff !important;
 }
 
 /* Table Footer */

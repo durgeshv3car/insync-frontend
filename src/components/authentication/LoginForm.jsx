@@ -50,35 +50,44 @@ const LoginForm = ({ registerPath, resetPath }) => {
     <>
       <ToastContainer />
       <h2
-        className="fs-22 fw-bolder mb-2"
         style={{
-          fontFamily: '"Newsreader", "Cormorant Garamond", Georgia, serif',
-          color: "var(--text-primary)",
-          letterSpacing: "-0.01em",
+          fontFamily: "'Plus Jakarta Sans', sans-serif",
+          fontSize: "1.2rem",
+          fontWeight: 700,
+          color: "#111827",
+          letterSpacing: "-0.02em",
+          marginBottom: "4px",
         }}
       >
         Login to your account
       </h2>
       <p
-        className="fs-13 mb-4"
-        style={{ color: "var(--text-secondary)", fontWeight: "500" }}
+        style={{
+          fontFamily: "'Plus Jakarta Sans', sans-serif",
+          fontSize: "0.8125rem",
+          color: "#6B7280",
+          fontWeight: 400,
+          lineHeight: 1.4,
+          marginBottom: "16px",
+        }}
       >
         Welcome back! Please enter your credentials to continue
       </p>
 
-      <form onSubmit={formik.handleSubmit} className="w-100 mt-3">
+      <form onSubmit={formik.handleSubmit} className="w-100 mt-2">
         {/* Email */}
-        <div className="mb-3">
+        <div className="mb-2">
           <label
             htmlFor="loginEmail"
             style={{
-              fontWeight: "700",
-              color: "var(--text-primary)",
-              fontSize: "0.74rem",
+              fontWeight: "600",
+              color: "#4B5563",
+              fontSize: "0.7rem",
               textTransform: "uppercase",
-              letterSpacing: "0.6px",
-              marginBottom: "6px",
+              letterSpacing: "0.05em",
+              marginBottom: "4px",
               display: "block",
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
             }}
           >
             Email or Username
@@ -92,23 +101,27 @@ const LoginForm = ({ registerPath, resetPath }) => {
             onChange={formik.handleChange}
             style={{
               width: "100%",
-              padding: "11px 16px",
-              borderRadius: "12px",
-              border: "1px solid var(--input-border)",
-              backgroundColor: "var(--input-bg)",
-              color: "var(--text-primary)",
-              fontSize: "0.88rem",
+              height: "38px",
+              padding: "0 12px",
+              borderRadius: "8px",
+              border: "1px solid #DCE3EC",
+              backgroundColor: "#F9FAFB",
+              color: "#111827",
+              fontSize: "0.8125rem",
               fontWeight: "500",
               outline: "none",
-              transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              transition: "all 0.15s ease",
             }}
             onFocus={(e) => {
               e.currentTarget.style.borderColor = "#2563EB";
-              e.currentTarget.style.boxShadow = "0 0 0 3.5px rgba(37, 99, 235, 0.2)";
+              e.currentTarget.style.backgroundColor = "#FFFFFF";
+              e.currentTarget.style.boxShadow = "0 0 0 3px rgba(37, 99, 235, 0.12)";
             }}
             onBlur={(e) => {
               formik.handleBlur(e);
-              e.currentTarget.style.borderColor = "var(--input-border)";
+              e.currentTarget.style.borderColor = "#DCE3EC";
+              e.currentTarget.style.backgroundColor = "#F9FAFB";
               e.currentTarget.style.boxShadow = "none";
             }}
           />
@@ -122,13 +135,14 @@ const LoginForm = ({ registerPath, resetPath }) => {
           <label
             htmlFor="loginPassword"
             style={{
-              fontWeight: "700",
-              color: "var(--text-primary)",
-              fontSize: "0.74rem",
+              fontWeight: "600",
+              color: "#4B5563",
+              fontSize: "0.7rem",
               textTransform: "uppercase",
-              letterSpacing: "0.6px",
-              marginBottom: "6px",
+              letterSpacing: "0.05em",
+              marginBottom: "4px",
               display: "block",
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
             }}
           >
             Password
@@ -143,33 +157,37 @@ const LoginForm = ({ registerPath, resetPath }) => {
               onChange={formik.handleChange}
               style={{
                 width: "100%",
-                padding: "11px 44px 11px 16px",
-                borderRadius: "12px",
-                border: "1px solid var(--input-border)",
-                backgroundColor: "var(--input-bg)",
-                color: "var(--text-primary)",
-                fontSize: "0.88rem",
+                height: "38px",
+                padding: "0 38px 0 12px",
+                borderRadius: "8px",
+                border: "1px solid #DCE3EC",
+                backgroundColor: "#F9FAFB",
+                color: "#111827",
+                fontSize: "0.8125rem",
                 fontWeight: "500",
                 outline: "none",
-                transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                transition: "all 0.15s ease",
               }}
               onFocus={(e) => {
                 e.currentTarget.style.borderColor = "#2563EB";
-                e.currentTarget.style.boxShadow = "0 0 0 3.5px rgba(37, 99, 235, 0.2)";
+                e.currentTarget.style.backgroundColor = "#FFFFFF";
+                e.currentTarget.style.boxShadow = "0 0 0 3px rgba(37, 99, 235, 0.12)";
               }}
               onBlur={(e) => {
                 formik.handleBlur(e);
-                e.currentTarget.style.borderColor = "var(--input-border)";
+                e.currentTarget.style.borderColor = "#DCE3EC";
+                e.currentTarget.style.backgroundColor = "#F9FAFB";
                 e.currentTarget.style.boxShadow = "none";
               }}
             />
 
             <span
               className="position-absolute top-50 translate-middle-y c-pointer"
-              style={{ right: "14px", color: "var(--text-secondary)", display: "flex" }}
+              style={{ right: "12px", color: "#9CA3AF", display: "flex" }}
               onClick={() => setShowPassword(!showPassword)}
             >
-              {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
+              {showPassword ? <FiEyeOff size={16} /> : <FiEye size={16} />}
             </span>
           </div>
           {formik.touched.password && formik.errors.password && (
@@ -178,7 +196,7 @@ const LoginForm = ({ registerPath, resetPath }) => {
         </div>
 
         {/* Remember Me + Forgot Password */}
-        <div className="d-flex align-items-center justify-content-between mb-4">
+        <div className="d-flex align-items-center justify-content-between mb-3">
           <div className="d-flex align-items-center gap-2">
             <input
               type="checkbox"
@@ -187,66 +205,73 @@ const LoginForm = ({ registerPath, resetPath }) => {
               checked={formik.values.rememberMe}
               onChange={formik.handleChange}
               style={{
-                width: "18px",
-                height: "18px",
+                width: "15px",
+                height: "15px",
                 borderRadius: "4px",
-                accentColor: "#0C45C2",
+                accentColor: "#2563EB",
                 cursor: "pointer",
               }}
             />
             <label
-              className="c-pointer mb-0 fs-13"
+              className="c-pointer mb-0"
               htmlFor="rememberMe"
-              style={{ color: "var(--text-secondary)", fontWeight: "500" }}
+              style={{ color: "#6B7280", fontWeight: "400", fontSize: "0.75rem", fontFamily: "'Plus Jakarta Sans', sans-serif" }}
             >
               Remember Me
             </label>
           </div>
-          <div>
-            <Link
-              href={resetPath}
-              style={{ color: "#0C45C2", fontWeight: "600", fontSize: "0.83rem", textDecoration: "none" }}
-            >
-              Forgot password?
-            </Link>
-          </div>
+          {resetPath && (
+            <div>
+              <Link
+                href={resetPath}
+                style={{ color: "#2563EB", fontWeight: "600", fontSize: "0.75rem", textDecoration: "none", fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+              >
+                Forgot password?
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Submit */}
-        <div className="mt-4">
+        <div className="mt-3">
           <button
             type="submit"
             style={{
               width: "100%",
-              padding: "12px 24px",
-              borderRadius: "6px",
-              border: "1px solid #0C45C2",
-              background: "#0C45C2",
+              height: "38px",
+              padding: "0 16px",
+              borderRadius: "8px",
+              border: "1px solid #2563EB",
+              background: "#2563EB",
               color: "#ffffff",
               fontWeight: "600",
-              fontSize: "0.85rem",
-              textTransform: "uppercase",
-              letterSpacing: "0.06em",
+              fontSize: "0.8125rem",
+              letterSpacing: "0.01em",
               cursor: "pointer",
-              boxShadow: "0 4px 14px rgba(12, 69, 194, 0.35)",
-              transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+              boxShadow: "0 2px 6px rgba(37, 99, 235, 0.25)",
+              transition: "all 0.15s ease",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "translateY(-1px)";
-              e.currentTarget.style.background = "#093699";
-              e.currentTarget.style.boxShadow = "0 6px 18px rgba(12, 69, 194, 0.45)";
+              e.currentTarget.style.background = "#1D4ED8";
+              e.currentTarget.style.borderColor = "#1D4ED8";
+              e.currentTarget.style.boxShadow = "0 4px 12px rgba(37, 99, 235, 0.35)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "translateY(0)";
-              e.currentTarget.style.background = "#0C45C2";
-              e.currentTarget.style.boxShadow = "0 4px 14px rgba(12, 69, 194, 0.35)";
+              e.currentTarget.style.background = "#2563EB";
+              e.currentTarget.style.borderColor = "#2563EB";
+              e.currentTarget.style.boxShadow = "0 2px 6px rgba(37, 99, 235, 0.25)";
             }}
           >
             Login
           </button>
         </div>
       </form>
-
     </>
   );
 };

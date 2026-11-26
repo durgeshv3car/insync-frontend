@@ -24,21 +24,34 @@ const page = ({params}) => {
                 </div>
               </div>
 
-              {/* Right Side - 30% with Register Form */}
-              <div className="col-lg-5 h-100 my-auto order-1 order-lg-1 position-relative">
-                {/* Logo positioned at top center */}
-                <div className="text-center pt-4 pb-3">
-                  <img
-                    src="/images/login_logo.png"
-                    alt="logo"
-                    className="img-fluid"
-                    style={{ width: '240px', marginBottom: '30' }}
-                  />
-                </div>
+              {/* Right Side - 30% with Password Form */}
+              <div
+                className="col-lg-5 col-12 order-1 position-relative d-flex align-items-center justify-content-center"
+                style={{
+                  backgroundColor: "var(--page-bg)",
+                  minHeight: "100vh",
+                  padding: "40px 20px",
+                  transition: "background-color 0.25s ease",
+                }}
+              >
+                <div style={{ width: "100%", maxWidth: "380px", margin: "auto" }}>
+                  {/* Logo positioned at top center */}
+                  <div className="text-center pb-3">
+                    <img
+                      src="/images/login_logo.png"
+                      alt="logo"
+                      className="img-fluid app-auth-logo"
+                      style={{
+                        width: "160px",
+                        filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.08))",
+                      }}
+                    />
+                  </div>
 
-                {/* Register Form */}
-                <div className="creative-card-body card-body px-4 pb-5">
-                  <PasswordForm token={token} path={"/authentication/login/creative"} />
+                  {/* Password Form */}
+                  <div className="creative-card-body card-body p-0">
+                    <PasswordForm token={token} path={"/authentication/login/creative"} />
+                  </div>
                 </div>
               </div>
             </div>

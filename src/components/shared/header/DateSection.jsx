@@ -13,16 +13,17 @@ function DateSection() {
   const [isInitialized, setIsInitialized] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Theme Colors (Les Intranquilles Literary Design System)
+  // Authentic Website Theme Colors
   const colors = {
-    background: "#FFFFFF",
+    background: "rgb(250, 250, 247)",
     secondaryBackground: "#F5F5EE",
     border: "#EEE1D4",
+    borderSubtle: "#EAE3D9",
     text: "#1D1D1D",
     secondaryText: "#5C5550",
-    accent: "#0C45C2",
-    accentSoft: "#EEE1D4",
-    shadow: "0 12px 32px rgba(50,48,47,.08)",
+    accent: "#2563EB",
+    accentSoft: "#EEF3FC",
+    shadow: "0 12px 32px rgba(50, 48, 47, 0.12)",
   };
 
   const dateRanges = [
@@ -258,17 +259,18 @@ function DateSection() {
           style={{
             display: show ? undefined : "none",
             position: "absolute",
-            width: "620px",
+            width: "580px",
             maxWidth: "92vw",
             right: 0,
             left: "auto",
-            marginTop: "12px",
-            borderRadius: "14px",
+            marginTop: "8px",
+            borderRadius: "12px",
             overflow: "hidden",
             border: `1px solid ${colors.border}`,
             background: colors.background,
             boxShadow: colors.shadow,
             zIndex: 1050,
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
           }}
           onClick={(e) => e.stopPropagation()}
         >
@@ -295,10 +297,11 @@ function DateSection() {
                 <small
                   style={{
                     color: colors.secondaryText,
-                    letterSpacing: "1px",
-                    fontSize: "10px",
+                    letterSpacing: "0.06em",
+                    fontSize: "10.5px",
                     fontWeight: 700,
                     textTransform: "uppercase",
+                    fontFamily: "'Plus Jakarta Sans', sans-serif",
                   }}
                 >
                   Quick Selection
@@ -308,7 +311,7 @@ function DateSection() {
               <div
                 className="p-2 custom-scrollbar"
                 style={{
-                  maxHeight: "380px",
+                  maxHeight: "360px",
                   overflowY: "auto",
                 }}
               >
@@ -319,29 +322,38 @@ function DateSection() {
                     className="mb-1"
                     style={{
                       cursor: "pointer",
-                      borderRadius: "10px",
-                      padding: "12px",
-                      transition: "all .2s ease",
-
+                      borderRadius: "8px",
+                      padding: "8px 12px",
+                      transition: "all .15s ease",
                       border:
                         selectedRange === range.value && !isCustom
-                          ? `1.5px solid ${colors.accent}`
-                          : "1.5px solid transparent",
-
+                          ? "1px solid #C7D8F9"
+                          : "1px solid transparent",
                       background:
                         selectedRange === range.value && !isCustom
                           ? colors.accentSoft
                           : "transparent",
                     }}
+                    onMouseEnter={(e) => {
+                      if (selectedRange !== range.value || isCustom) {
+                        e.currentTarget.style.background = "#FAF7F2";
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (selectedRange !== range.value || isCustom) {
+                        e.currentTarget.style.background = "transparent";
+                      }
+                    }}
                   >
                     <div
                       style={{
-                        fontSize: "13.5px",
-                        fontWeight: 700,
+                        fontSize: "13px",
+                        fontWeight: 600,
                         color:
                           selectedRange === range.value && !isCustom
-                            ? colors.accent
+                            ? "#0C45C2"
                             : colors.text,
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
                       }}
                     >
                       {range.label}
@@ -349,10 +361,14 @@ function DateSection() {
 
                     <div
                       style={{
-                        marginTop: "3px",
-                        fontSize: "12px",
-                        color: colors.secondaryText,
+                        marginTop: "1px",
+                        fontSize: "11.5px",
+                        color:
+                          selectedRange === range.value && !isCustom
+                            ? "#2563EB"
+                            : colors.secondaryText,
                         fontWeight: 500,
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
                       }}
                     >
                       {range.description}
@@ -362,7 +378,6 @@ function DateSection() {
               </div>
             </div>
 
-            {/* Right Section - Custom Range */}
             {/* Right Section - Custom Range */}
             <div
               className="col-md-6"
@@ -379,28 +394,29 @@ function DateSection() {
                 <small
                   style={{
                     color: colors.secondaryText,
-                    letterSpacing: "1px",
-                    fontSize: "10px",
+                    letterSpacing: "0.06em",
+                    fontSize: "10.5px",
                     fontWeight: 700,
                     textTransform: "uppercase",
+                    fontFamily: "'Plus Jakarta Sans', sans-serif",
                   }}
                 >
                   Custom Range
                 </small>
               </div>
 
-              <div className="p-4">
+              <div className="p-3">
                 {/* START DATE */}
-
-                <div className="mb-4">
+                <div className="mb-3">
                   <label
                     style={{
-                      fontSize: "11px",
+                      fontSize: "10.5px",
                       fontWeight: 700,
-                      letterSpacing: ".6px",
+                      letterSpacing: "0.05em",
                       color: colors.secondaryText,
                       display: "block",
-                      marginBottom: "8px",
+                      marginBottom: "6px",
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
                     }}
                   >
                     START DATE
@@ -410,14 +426,16 @@ function DateSection() {
                     type="date"
                     className="form-control"
                     style={{
-                      borderRadius: "10px",
+                      borderRadius: "8px",
                       border: `1px solid ${colors.border}`,
                       background: colors.secondaryBackground,
                       color: colors.text,
-                      padding: "10px 12px",
-                      fontSize: "13px",
+                      padding: "8px 12px",
+                      fontSize: "12.5px",
                       fontWeight: 500,
+                      height: "36px",
                       boxShadow: "none",
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
                     }}
                     value={customStartDate}
                     onChange={(e) => {
@@ -428,16 +446,16 @@ function DateSection() {
                 </div>
 
                 {/* END DATE */}
-
-                <div className="mb-4">
+                <div className="mb-3">
                   <label
                     style={{
-                      fontSize: "11px",
+                      fontSize: "10.5px",
                       fontWeight: 700,
-                      letterSpacing: ".6px",
+                      letterSpacing: "0.05em",
                       color: colors.secondaryText,
                       display: "block",
-                      marginBottom: "8px",
+                      marginBottom: "6px",
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
                     }}
                   >
                     END DATE
@@ -447,14 +465,16 @@ function DateSection() {
                     type="date"
                     className="form-control"
                     style={{
-                      borderRadius: "10px",
+                      borderRadius: "8px",
                       border: `1px solid ${colors.border}`,
                       background: colors.secondaryBackground,
                       color: colors.text,
-                      padding: "10px 12px",
-                      fontSize: "13px",
+                      padding: "8px 12px",
+                      fontSize: "12.5px",
                       fontWeight: 500,
+                      height: "36px",
                       boxShadow: "none",
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
                     }}
                     value={customEndDate}
                     onChange={(e) => {
@@ -465,21 +485,20 @@ function DateSection() {
                 </div>
 
                 {/* Active Selection */}
-
                 <div
-                  className="mb-4"
+                  className="mb-3"
                   style={{
-                    borderRadius: "12px",
-                    padding: "14px",
+                    borderRadius: "8px",
+                    padding: "10px 12px",
                     background: colors.accentSoft,
-                    border: `1px solid ${colors.border}`,
+                    border: "1px solid #BFDBFE",
                   }}
                 >
-                  <div className="d-flex align-items-center gap-2 mb-2">
+                  <div className="d-flex align-items-center gap-2 mb-1">
                     <div
                       style={{
-                        width: 8,
-                        height: 8,
+                        width: 7,
+                        height: 7,
                         borderRadius: "50%",
                         background: colors.accent,
                       }}
@@ -487,10 +506,11 @@ function DateSection() {
 
                     <small
                       style={{
-                        color: colors.secondaryText,
+                        color: "#0C45C2",
                         fontWeight: 700,
                         fontSize: "10px",
-                        letterSpacing: ".5px",
+                        letterSpacing: "0.05em",
+                        fontFamily: "'Plus Jakarta Sans', sans-serif",
                       }}
                     >
                       ACTIVE SELECTION
@@ -500,8 +520,9 @@ function DateSection() {
                   <div
                     style={{
                       color: colors.text,
-                      fontSize: "13px",
-                      fontWeight: 700,
+                      fontSize: "12.5px",
+                      fontWeight: 600,
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
                     }}
                   >
                     {isCustom
@@ -514,22 +535,24 @@ function DateSection() {
                 </div>
 
                 {/* Buttons */}
-
                 <div className="d-flex gap-2">
                   <button
                     className="btn date-section-apply-btn"
                     style={{
                       flex: 1,
-                      borderRadius: "6px",
-                      padding: "10px",
+                      height: "36px",
+                      borderRadius: "8px",
+                      padding: "0 12px",
                       color: "#ffffff",
                       fontWeight: 600,
-                      fontSize: "12px",
-                      textTransform: "uppercase",
-                      letterSpacing: "0.05em",
+                      fontSize: "12.5px",
                       border: "1px solid #2563eb",
                       background: "#2563eb",
-                      boxShadow: "0 4px 14px rgba(37, 99, 235, 0.3)",
+                      boxShadow: "0 2px 6px rgba(37, 99, 235, 0.25)",
+                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                     onClick={handleApply}
                     disabled={isCustom && (!customStartDate || !customEndDate)}
@@ -541,17 +564,21 @@ function DateSection() {
                     <button
                       className="btn date-section-reset-btn"
                       style={{
-                        width: "44px",
-                        height: "38px",
-                        borderRadius: "6px",
+                        width: "36px",
+                        height: "36px",
+                        borderRadius: "8px",
                         border: "1px solid #fecdd3",
                         background: "#fdf2f2",
                         color: "#dc2626",
+                        padding: 0,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
                       }}
                       onClick={handleReset}
                       title="Reset To Default"
                     >
-                      <RotateCcw size={16} color="#dc2626" strokeWidth={2.2} />
+                      <RotateCcw size={14} color="#dc2626" strokeWidth={2.2} />
                     </button>
                   )}
                 </div>

@@ -75,7 +75,7 @@ const Layout = ({ children }) => {
                   transition: "background-color 0.25s ease",
                 }}
               >
-                <div style={{ width: "100%", maxWidth: "440px", margin: "auto" }}>
+                <div style={{ width: "100%", maxWidth: "380px", margin: "auto" }}>
                   {/* Logo positioned at top center */}
                   <div className="text-center pb-3">
                     <img
@@ -83,7 +83,7 @@ const Layout = ({ children }) => {
                       alt="logo"
                       className="img-fluid app-auth-logo"
                       style={{
-                        width: "210px",
+                        width: "160px",
                         filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.08))",
                       }}
                     />
@@ -92,7 +92,6 @@ const Layout = ({ children }) => {
                   {/* Login Form */}
                   <div className="creative-card-body card-body p-0">
                     <LoginForm
-                      registerPath={"/authentication/register/creative"}
                       resetPath={"/authentication/reset/creative"}
                     />
                   </div>

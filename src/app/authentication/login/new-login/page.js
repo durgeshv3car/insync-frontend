@@ -106,7 +106,6 @@ const Page = () => {
           </p>
 
           <LoginForm
-            registerPath="/authentication/register/creative"
             resetPath="/authentication/reset/creative"
           />
         </div>

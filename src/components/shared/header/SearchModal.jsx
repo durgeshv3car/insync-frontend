@@ -14,14 +14,16 @@ const SearchModal = ({
   selectedAudience,
 }) => {
   const colors = {
-    background: "#ffffff",
+    background: "rgb(250, 250, 247)",
     secondaryBackground: "#f5f5ee",
+    cardBackground: "rgb(250, 250, 247)",
     border: "#eee1d4",
+    borderSubtle: "#eae3d9",
     text: "#1d1d1d",
     secondaryText: "#5c5550",
-    accent: "#0c45c2",
-    accentSoft: "#eee1d4",
-    shadow: "0 16px 36px rgba(50,48,47,0.08)",
+    accent: "#2563eb",
+    accentSoft: "#eef3fc",
+    shadow: "0 12px 32px rgba(50, 48, 47, 0.12)",
   };
   const [tempAudience, setTempAudience] = useState(selectedAudience || null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -94,22 +96,23 @@ const SearchModal = ({
             display: isOpen ? undefined : "none",
             position: "absolute",
             right: 0,
-            top: "120%",
+            top: "calc(100% + 8px)",
             zIndex: 9999,
-            minWidth: "420px",
-            maxWidth: "480px",
-            borderRadius: "14px",
+            minWidth: "400px",
+            maxWidth: "460px",
+            borderRadius: "12px",
             overflow: "hidden",
             background: colors.background,
             border: `1px solid ${colors.border}`,
             boxShadow: colors.shadow,
+            fontFamily: "'Plus Jakarta Sans', sans-serif",
           }}
         >
           {/* Header */}
           <div
             style={{
               background: colors.secondaryBackground,
-              padding: "24px",
+              padding: "16px 20px 14px 20px",
               borderBottom: `1px solid ${colors.border}`,
               position: "relative",
             }}
@@ -118,37 +121,40 @@ const SearchModal = ({
               onClick={() => setIsOpen(false)}
               style={{
                 position: "absolute",
-                top: "16px",
-                right: "16px",
+                top: "14px",
+                right: "14px",
                 background: "transparent",
                 border: "none",
                 color: colors.secondaryText,
-                width: "32px",
-                height: "32px",
-                borderRadius: "8px",
+                width: "28px",
+                height: "28px",
+                borderRadius: "6px",
                 cursor: "pointer",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                transition: "all 0.2s ease",
+                transition: "all 0.15s ease",
               }}
-              onMouseEnter={(e) =>
-                (e.currentTarget.style.background = "rgba(133, 36, 43, 0.08)")
-              }
-              onMouseLeave={(e) =>
-                (e.currentTarget.style.background = "transparent")
-              }
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = "rgba(133, 36, 43, 0.08)";
+                e.currentTarget.style.color = colors.text;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.color = colors.secondaryText;
+              }}
             >
-              <FiX size={18} />
+              <FiX size={16} />
             </button>
 
             <h6
               style={{
-                marginBottom: "16px",
+                margin: "0 0 12px 0",
                 color: colors.text,
-                fontWeight: 800,
-                fontSize: "16px",
-                letterSpacing: "-0.2px",
+                fontWeight: 700,
+                fontSize: "14px",
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                letterSpacing: "-0.01em",
               }}
             >
               Select Campaign
@@ -157,13 +163,13 @@ const SearchModal = ({
             {/* Search */}
             <div style={{ position: "relative" }}>
               <FiSearch
-                size={18}
+                size={15}
                 style={{
                   position: "absolute",
-                  left: "16px",
+                  left: "12px",
                   top: "50%",
                   transform: "translateY(-50%)",
-                  color: colors.accent,
+                  color: colors.secondaryText,
                   zIndex: 1,
                 }}
               />
@@ -174,19 +180,21 @@ const SearchModal = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
                   width: "100%",
-                  padding: "14px 16px 14px 48px",
-                  borderRadius: "12px",
-                  border: `2px solid ${colors.border}`,
+                  height: "36px",
+                  padding: "0 12px 0 36px",
+                  borderRadius: "8px",
+                  border: `1px solid ${colors.border}`,
                   background: colors.background,
-                  fontSize: "14px",
+                  fontSize: "12.5px",
                   fontWeight: 500,
                   outline: "none",
-                  transition: "all 0.2s ease",
+                  transition: "all 0.15s ease",
                   color: colors.text,
+                  fontFamily: "'Plus Jakarta Sans', sans-serif",
                 }}
                 onFocus={(e) => {
                   e.target.style.borderColor = colors.accent;
-                  e.target.style.boxShadow = `0 0 0 4px rgba(37,99,235,0.12)`;
+                  e.target.style.boxShadow = "0 0 0 3px rgba(37,99,235,0.12)";
                 }}
                 onBlur={(e) => {
                   e.target.style.borderColor = colors.border;
@@ -203,12 +211,12 @@ const SearchModal = ({
                 searchQuery.length > 0
                   ? filteredAudienceList.length > 3
                     ? "210px"
-                    : "360px"
+                    : "340px"
                   : filteredAudienceList.length > 4
                     ? "280px"
-                    : "360px",
+                    : "340px",
               overflowY: "auto",
-              padding: "16px",
+              padding: "12px 16px",
               background: colors.background,
             }}
           >
@@ -225,16 +233,16 @@ const SearchModal = ({
             ) : (
                 <div
                   style={{
-                    padding: "40px 20px",
+                    padding: "36px 20px",
                     textAlign: "center",
                     color: colors.secondaryText,
                   }}
                 >
                 <FiSearch
-                  size={32}
-                  style={{ marginBottom: "12px", opacity: 0.5 }}
+                  size={28}
+                  style={{ marginBottom: "10px", opacity: 0.4 }}
                 />
-                <p style={{ fontSize: "14px", fontWeight: 500 }}>
+                <p style={{ fontSize: "13px", fontWeight: 500, margin: 0 }}>
                   No campaigns found
                 </p>
               </div>
@@ -244,7 +252,7 @@ const SearchModal = ({
           {/* Footer */}
           <div
             style={{
-              padding: "20px 24px",
+              padding: "12px 16px",
               borderTop: `1px solid ${colors.border}`,
               background: colors.secondaryBackground,
             }}
@@ -253,7 +261,7 @@ const SearchModal = ({
               className="confirm-selection-btn"
               style={{
                 width: "100%",
-                height: "40px",
+                height: "36px",
                 padding: "0 16px",
                 background: "#2563eb",
                 color: "#ffffff",
@@ -261,16 +269,27 @@ const SearchModal = ({
                 borderRadius: "8px",
                 border: "1px solid #2563eb",
                 fontWeight: 600,
-                fontSize: "13px",
+                fontSize: "12.5px",
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
                 cursor: !tempAudience ? "not-allowed" : "pointer",
-                transition: "all 0.2s ease",
-                opacity: !tempAudience ? 0.6 : 1,
-                boxShadow: "0 2px 8px rgba(37, 99, 235, 0.25)",
+                transition: "all 0.15s ease",
+                opacity: !tempAudience ? 0.5 : 1,
+                boxShadow: "0 2px 6px rgba(37, 99, 235, 0.25)",
               }}
               disabled={!tempAudience}
               onClick={() => {
                 setSelectedAudience(tempAudience);
                 setIsOpen(false);
+              }}
+              onMouseEnter={(e) => {
+                if (tempAudience) {
+                  e.currentTarget.style.background = "#1d4ed8";
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (tempAudience) {
+                  e.currentTarget.style.background = "#2563eb";
+                }
               }}
             >
               Confirm Selection
@@ -286,27 +305,17 @@ export default SearchModal;
 
 // Card Component
 const AudienceCard = ({ title, subTitle, onSelect, isSelected }) => {
-  const colors = {
-    background: "#ffffff",
-    secondaryBackground: "#f5f5ee",
-    border: "#eee1d4",
-    text: "#1d1d1d",
-    secondaryText: "#5c5550",
-    accent: "#0c45c2",
-    accentSoft: "#eee1d4",
-  };
-
   return (
     <div
       onClick={onSelect}
       style={{
-        padding: "14px 18px",
-        borderRadius: "12px",
-        border: isSelected ? `2px solid ${colors.accent}` : `2px solid ${colors.border}`,
-        marginBottom: "12px",
+        padding: "10px 14px",
+        borderRadius: "8px",
+        border: isSelected ? "1.5px solid #2563eb" : "1px solid #eee1d4",
+        marginBottom: "8px",
         cursor: "pointer",
-        background: isSelected ? colors.accentSoft : colors.background,
-        transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+        background: isSelected ? "#eef3fc" : "rgb(250, 250, 247)",
+        transition: "all 0.15s ease",
         display: "flex",
         flexDirection: "column",
         gap: "2px",
@@ -315,16 +324,14 @@ const AudienceCard = ({ title, subTitle, onSelect, isSelected }) => {
       }}
       onMouseEnter={(e) => {
         if (!isSelected) {
-          e.currentTarget.style.borderColor = colors.border;
-          e.currentTarget.style.background = colors.secondaryBackground;
-          e.currentTarget.style.transform = "translateX(4px)";
+          e.currentTarget.style.borderColor = "#e2d5c5";
+          e.currentTarget.style.background = "#f5f5ee";
         }
       }}
       onMouseLeave={(e) => {
         if (!isSelected) {
-          e.currentTarget.style.borderColor = colors.border;
-          e.currentTarget.style.background = colors.background;
-          e.currentTarget.style.transform = "translateX(0)";
+          e.currentTarget.style.borderColor = "#eee1d4";
+          e.currentTarget.style.background = "rgb(250, 250, 247)";
         }
       }}
     >
@@ -335,25 +342,27 @@ const AudienceCard = ({ title, subTitle, onSelect, isSelected }) => {
             left: 0,
             top: 0,
             bottom: 0,
-            width: "4px",
-            background: colors.accent,
+            width: "3px",
+            background: "#2563eb",
           }}
         />
       )}
       <div
         style={{
-          fontWeight: 700,
-          color: isSelected ? colors.accent : colors.text,
-          fontSize: "14px",
+          fontWeight: 600,
+          color: isSelected ? "#0c45c2" : "#1d1d1d",
+          fontSize: "13px",
+          fontFamily: "'Plus Jakarta Sans', sans-serif",
         }}
       >
         {title}
       </div>
       <div
         style={{
-          fontSize: "12px",
-          color: isSelected ? colors.accent : colors.secondaryText,
+          fontSize: "11.5px",
+          color: isSelected ? "#2563eb" : "#5c5550",
           fontWeight: 500,
+          fontFamily: "'Plus Jakarta Sans', sans-serif",
         }}
       >
         {subTitle}

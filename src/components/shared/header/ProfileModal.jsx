@@ -14,18 +14,20 @@ const ProfileModal = () => {
   const [isOpen, setIsOpen] = useState(false);
   const wrapperRef = useRef(null);
 
-  // Theme Colors (Les Intranquilles Literary Design System)
+  // Authentic Website Theme Colors
   const colors = {
-    background: "#FFFFFF",
+    background: "rgb(250, 250, 247)",
     secondaryBackground: "#F5F5EE",
     border: "#EEE1D4",
+    borderSubtle: "#EAE3D9",
     text: "#1D1D1D",
     secondaryText: "#5C5550",
     accent: "#0C45C2",
-    accentSoft: "#EEE1D4",
-    danger: "#85242B",
-    dangerSoft: "#FDF0F0",
-    shadow: "0 12px 32px rgba(50,48,47,.08)",
+    accentSoft: "#EEF3FC",
+    danger: "#DC2626",
+    dangerSoft: "#FDF2F2",
+    dangerBorder: "#FECDD3",
+    shadow: "0 12px 32px rgba(50, 48, 47, 0.12)",
   };
 
   let userDetails = {
@@ -82,30 +84,24 @@ const ProfileModal = () => {
     borderRadius: "14px",
     overflow: "hidden",
     border: `1px solid ${colors.border}`,
-    background: "#FFFFFF",
-    boxShadow: "0 16px 36px rgba(50,48,47,.12)",
-    animation: "dropdown .22s ease",
+    background: colors.background,
+    boxShadow: colors.shadow,
+    animation: "dropdown .2s ease",
     zIndex: 9999,
-  };
-
-  const cardStyles = {
-    background: colors.secondaryBackground,
-    border: `1px solid ${colors.border}`,
-    borderRadius: "10px",
-    padding: "14px",
-    transition: ".25s",
+    padding: "12px",
   };
 
   const buttonStyles = {
     width: "100%",
-    height: "38px",
-    border: "1px solid #fecdd3",
+    height: "36px",
+    border: `1px solid ${colors.dangerBorder}`,
     borderRadius: "8px",
-    background: "#fdf2f2",
-    color: "#dc2626",
-    WebkitTextFillColor: "#dc2626",
+    background: colors.dangerSoft,
+    color: colors.danger,
+    WebkitTextFillColor: colors.danger,
     fontWeight: 600,
-    fontSize: "13px",
+    fontSize: "12.5px",
+    fontFamily: "'Plus Jakarta Sans', sans-serif",
     cursor: "pointer",
     transition: "all .2s ease",
     display: "flex",
@@ -167,98 +163,117 @@ const ProfileModal = () => {
       </div>
 
       <div className="profile-modal-dropdown" style={dropdownStyles}>
-        <div style={{ padding: "10px" }}>
-          <div style={cardStyles} className="profile-modal-card">
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <div
-                style={{
-                  position: "relative",
-                  width: 46,
-                  height: 46,
-                }}
-              >
-                <div
-                  className="profile-avatar"
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    borderRadius: "50%",
-                    background: "#0C45C2",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontWeight: 700,
-                    fontSize: 17,
-                    color: "#ffffff",
-                  }}
-                >
-                  <span>{userInitial}</span>
-                </div>
-
-                <span
-                  style={{
-                    position: "absolute",
-                    right: 2,
-                    bottom: 2,
-                    width: 12,
-                    height: 12,
-                    background: "#86A86C",
-                    borderRadius: "50%",
-                    border: `2px solid ${colors.background}`,
-                  }}
-                />
-              </div>
-              <div
-                className="profile-modal-info"
-                style={{ overflow: "hidden" }}
-              >
-                <h6
-                  style={{
-                    margin: 0,
-                    fontSize: "16px",
-                    fontWeight: 700,
-                    color: colors.text,
-                  }}
-                >
-                  {userDetails.name}
-                </h6>
-
-                <div
-                  className="profile-modal-email"
-                  style={{
-                    marginTop: 4,
-                    fontSize: 13,
-                    color: colors.secondaryText,
-                  }}
-                >
-                  {userDetails.email}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div style={{ padding: "0 14px 14px" }}>
+        {/* User Profile Card with Theme Background */}
+        <div
+          style={{
+            background: colors.secondaryBackground,
+            border: `1px solid ${colors.border}`,
+            borderRadius: "10px",
+            padding: "12px 14px",
+            display: "flex",
+            alignItems: "center",
+            gap: "12px",
+          }}
+        >
+          <div
+            style={{
+              position: "relative",
+              width: 42,
+              height: 42,
+              flexShrink: 0,
+            }}
+          >
             <div
+              className="profile-avatar"
               style={{
-                height: 1,
-                background: colors.border,
-                margin: "12px 0",
-              }}
-            />
-            <button
-              onClick={handleLogout}
-              className="profile-modal-signout"
-              style={{
-                ...buttonStyles,
-                color: "#dc2626",
-                WebkitTextFillColor: "#dc2626",
+                width: "100%",
+                height: "100%",
+                borderRadius: "50%",
+                background: "linear-gradient(135deg, #2563eb, #1d4ed8)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontWeight: 700,
+                fontSize: 15,
+                color: "#ffffff",
+                boxShadow: "0 2px 6px rgba(37, 99, 235, 0.25)",
               }}
             >
-              <FiLogOut size={15} className="logout-icon" />
+              <span>{userInitial}</span>
+            </div>
 
-              <span className="profile-modal-signout-text">Sign Out</span>
-            </button>
+            <span
+              style={{
+                position: "absolute",
+                right: 0,
+                bottom: 0,
+                width: 10,
+                height: 10,
+                background: "#10b981",
+                borderRadius: "50%",
+                border: `2px solid ${colors.secondaryBackground}`,
+              }}
+            />
           </div>
+
+          <div
+            className="profile-modal-info"
+            style={{
+              overflow: "hidden",
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              minHeight: "42px",
+              margin: 0,
+              padding: 0,
+            }}
+          >
+            <div
+              style={{
+                margin: 0,
+                fontSize: "13.5px",
+                fontWeight: 700,
+                color: colors.text,
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                lineHeight: 1.25,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {userDetails.name || "User"}
+            </div>
+
+            <div
+              className="profile-modal-email"
+              style={{
+                marginTop: "3px",
+                fontSize: "11.5px",
+                color: colors.secondaryText,
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontWeight: 500,
+                lineHeight: 1.25,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+              title={userDetails.email}
+            >
+              {userDetails.email}
+            </div>
+          </div>
+        </div>
+
+        <div style={{ marginTop: "10px" }}>
+          <button
+            onClick={handleLogout}
+            className="profile-modal-signout"
+            style={buttonStyles}
+          >
+            <FiLogOut size={14} className="logout-icon" />
+            <span className="profile-modal-signout-text">Sign Out</span>
+          </button>
         </div>
 
         <style jsx>{`
@@ -314,17 +329,8 @@ const ProfileModal = () => {
             transform: translateY(0px);
           }
 
-          .profile-modal-info {
-            margin-bottom: 14px;
-          }
-
-          .profile-modal-info h6 {
-            margin-bottom: 6px;
-            letter-spacing: 0.01em;
-          }
-
           .profile-modal-email {
-            opacity: 0.75;
+            opacity: 0.85;
           }
 
           @keyframes dropdown {
@@ -356,15 +362,6 @@ const ProfileModal = () => {
             .profile-modal-trigger span {
               max-width: 100px;
             }
-          }
-
-          .profile-modal-card {
-            transition: 0.25s;
-          }
-
-          .profile-modal-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 18px 45px rgba(37, 99, 235, 0.12);
           }
 
           /* Dropdown avatar letter */

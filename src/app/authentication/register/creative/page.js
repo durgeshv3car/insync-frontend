@@ -82,36 +82,32 @@ const page = async () => {
 
               {/* Right Side - 30% with Register Form */}
               <div
-                className="col-lg-5 col-12 order-1 position-relative"
+                className="col-lg-5 col-12 order-1 position-relative d-flex align-items-center justify-content-center"
                 style={{
                   backgroundColor: "var(--page-bg)",
                   minHeight: "100vh",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  padding: "20px 0",
+                  padding: "40px 20px",
                   transition: "background-color 0.25s ease",
                 }}
               >
-                {/* Logo positioned at top center */}
-                <div className="text-center pt-3 pb-2">
-                  <img
-                    src="/images/login_logo.png"
-                    alt="logo"
-                    className="img-fluid app-auth-logo"
-                    style={{
-                      width: "210px",
-                      filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.08))",
-                    }}
-                  />
-                </div>
+                <div style={{ width: "100%", maxWidth: "380px", margin: "auto" }}>
+                  {/* Logo positioned above form */}
+                  <div className="text-center pb-3">
+                    <img
+                      src="/images/login_logo.png"
+                      alt="logo"
+                      className="img-fluid app-auth-logo"
+                      style={{
+                        width: "160px",
+                        filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.08))",
+                      }}
+                    />
+                  </div>
 
-                {/* Register Form */}
-                <div
-                  className="creative-card-body card-body px-4 pb-4"
-                  style={{ width: "100%", maxWidth: "440px", margin: "0 auto" }}
-                >
-                  <RegisterForm path={"/authentication/login/creative"} />
+                  {/* Register Form */}
+                  <div className="creative-card-body card-body p-0">
+                    <RegisterForm path={"/authentication/login/creative"} />
+                  </div>
                 </div>
               </div>
             </div>
