@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Chart from "chart.js/auto";
 import ChartDataLabels from "chartjs-plugin-datalabels";
 import { downloadDashboardPDF } from "@/utils/pdfExport";
+import { OrbitalSpinner } from "@/components/shared/OrbitalLoader";
 import "./styles.css";
 
 Chart.register(ChartDataLabels);
@@ -27,6 +28,7 @@ import {
   createReportsDataCity,
   downloadAllDailyCityCSV,
 } from "@/services/city";
+import { useAudienceVerified } from "@/hooks/useAudienceVerified";
 
 function formatNumber(num) {
   const rounded = Math.round(num);
@@ -206,6 +208,7 @@ export default function OverviewPage() {
   const [audienceId, setAudienceId] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [isInitialized, setIsInitialized] = useState(false);
+  const audienceVerified = useAudienceVerified();
   const [insertionOrderId, setInsertionOrderId] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem("insertionId") || "";
@@ -428,10 +431,17 @@ export default function OverviewPage() {
 
   // Fetch data after initialization and whenever date values change
   useEffect(() => {
-    if (!isInitialized) return; // Wait until localStorage is loaded
+    if (!isInitialized || !audienceVerified) return; // Wait until localStorage & permissions are verified
+
+    if (!insertionOrderId) {
+      setDailyReportsData(null);
+      setDailyReportsDataCity(null);
+      setIsLoadingData(false);
+      return;
+    }
 
     fetchReportsData();
-  }, [isInitialized, dateRange, startDate, endDate, insertionOrderId]); // Re-fetch when dates or audience change
+  }, [isInitialized, audienceVerified, dateRange, startDate, endDate, insertionOrderId]); // Re-fetch when dates or audience change
 
   const aggregatedData = React.useMemo(
     () => groupDemographicsData(dailyReportsData),
@@ -635,7 +645,7 @@ export default function OverviewPage() {
               anchor: "end",
               align: "end",
               color: () => (isLight ? "#475569" : "#94a3b8"),
-              font: { weight: "bold", size: 10, family: "Inter, sans-serif" },
+              font: { weight: "bold", size: 11, family: '"Space Grotesk", system-ui, sans-serif' },
               formatter: (v) => formatNumber(v),
             },
           },
@@ -646,7 +656,7 @@ export default function OverviewPage() {
               ticks: {
                 callback: (v) => formatNumber(v),
                 color: () => (isLight ? "#475569" : "#94a3b8"),
-                font: { size: 10, family: "Inter, sans-serif" },
+                font: { size: 11, family: '"Space Grotesk", system-ui, sans-serif' },
               },
               grid: {
                 color: () => (isLight ? "#E2E8F0" : "rgba(255,255,255,0.06)"),
@@ -658,7 +668,7 @@ export default function OverviewPage() {
               grid: { display: false },
               ticks: {
                 color: () => (isLight ? "#334155" : "#cbd5e1"),
-                font: { size: 12, weight: "600", family: "Inter, sans-serif" },
+                font: { size: 13, weight: "600", family: '"Space Grotesk", system-ui, sans-serif' },
                 autoSkip: false,
               },
             },
@@ -692,7 +702,7 @@ export default function OverviewPage() {
             <div className="demographics-card" style={{ position: "relative" }}>
               {isLoadingData && (
                 <div className="loading-overlay">
-                  <div className="loading-spinner"></div>
+                  <OrbitalSpinner size={52} className="ks-orbital-overlay" />
                   <div className="loading-text">Refreshing...</div>
                 </div>
               )}
@@ -850,7 +860,7 @@ export default function OverviewPage() {
             <div className="demographics-card" style={{ position: "relative" }}>
               {isLoadingData && (
                 <div className="loading-overlay">
-                  <div className="loading-spinner"></div>
+                  <OrbitalSpinner size={52} className="ks-orbital-overlay" />
                   <div className="loading-text">Refreshing top cities...</div>
                 </div>
               )}
@@ -1000,7 +1010,7 @@ export default function OverviewPage() {
           <div className="demographics-card demographics-table-card" style={{ position: "relative" }}>
             {isLoadingData && (
               <div className="loading-overlay">
-                <div className="loading-spinner"></div>
+                <OrbitalSpinner size={52} className="ks-orbital-overlay" />
                 <div className="loading-text">Updating demographics...</div>
               </div>
             )}

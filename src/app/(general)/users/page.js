@@ -32,26 +32,27 @@ export default async function Page() {
               alignItems: "center",
               justifyContent: "center",
               margin: "0 auto 12px",
-              fontSize: "0.95rem",
-              fontWeight: 700,
-              fontFamily: '"DM Mono", monospace',
+              fontSize: "var(--font-size-lg)",
+              fontWeight: 600,
+              fontFamily: "var(--font-mono)",
             }}
           >
             !
           </div>
           <h2
             style={{
-              fontFamily: '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif',
-              fontSize: "1.05rem",
+              fontFamily: "var(--font-primary)",
+              fontSize: "var(--font-size-2xl)",
               fontWeight: 700,
+              lineHeight: 1.35,
               color: "#1d1d1d",
               marginBottom: "6px",
-              letterSpacing: "-0.01em",
+              letterSpacing: "var(--letter-spacing-heading)",
             }}
           >
             Access Restricted
           </h2>
-          <p style={{ color: "#7a7169", fontSize: "0.78rem", margin: 0, lineHeight: 1.45 }}>
+          <p style={{ color: "#7a7169", fontFamily: "var(--font-primary)", fontSize: "var(--font-size-base)", margin: 0, lineHeight: 1.6 }}>
             You do not have administrative privileges to manage user credentials and campaign allocations.
           </p>
         </div>

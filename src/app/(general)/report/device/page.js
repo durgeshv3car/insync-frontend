@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Chart from "chart.js/auto";
 import ChartDataLabels from "chartjs-plugin-datalabels";
 import { downloadDashboardPDF } from "@/utils/pdfExport";
+import { OrbitalSpinner } from "@/components/shared/OrbitalLoader";
 import "./styles.css";
 
 Chart.register(ChartDataLabels);
@@ -20,6 +21,7 @@ import {
 import { formatDate } from "@/utils/dateFormatter";
 import { FiSmartphone, FiMonitor, FiTablet, FiTv, FiDownload } from "react-icons/fi";
 import { Monitor, Smartphone, Users, Table } from "lucide-react";
+import { useAudienceVerified } from "@/hooks/useAudienceVerified";
 
 const getDeviceIcon = (type) => {
   const t = type?.toLowerCase() || "";
@@ -75,6 +77,7 @@ export default function OverviewPage() {
   const [audienceId, setAudienceId] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [isInitialized, setIsInitialized] = useState(false);
+  const audienceVerified = useAudienceVerified();
   const [insertionOrderId, setInsertionOrderId] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem("insertionId") || "";
@@ -313,10 +316,17 @@ export default function OverviewPage() {
 
   // Fetch data after initialization and whenever date values change
   useEffect(() => {
-    if (!isInitialized) return; // Wait until localStorage is loaded
+    if (!isInitialized || !audienceVerified) return; // Wait until localStorage & permissions are verified
+
+    if (!insertionOrderId) {
+      setDailyReportsData(null);
+      setDailyDemographicsData(null);
+      setIsLoadingData(false);
+      return;
+    }
 
     fetchReportsData();
-  }, [isInitialized, dateRange, startDate, endDate, insertionOrderId]); // Re-fetch when dates or audience change
+  }, [isInitialized, audienceVerified, dateRange, startDate, endDate, insertionOrderId]); // Re-fetch when dates or audience change
 
   const groupDataByDevice = (data) => {
     if (!data || !Array.isArray(data)) return [];
@@ -870,7 +880,7 @@ export default function OverviewPage() {
         <div className="device-table-card" style={{ position: "relative" }}>
           {isLoadingData && (
             <div className="loading-overlay">
-              <div className="loading-spinner"></div>
+              <OrbitalSpinner size={52} className="ks-orbital-overlay" />
               <div className="loading-text">Updating device data...</div>
             </div>
           )}

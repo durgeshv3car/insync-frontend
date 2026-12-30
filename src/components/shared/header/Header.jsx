@@ -20,6 +20,7 @@ const Header = () => {
 
   const [audienceList, setAudienceList] = useState([]);
   const [selectedAudience, setSelectedAudience] = useState(null);
+  const [hasFetchedAudiences, setHasFetchedAudiences] = useState(false);
   // const [navigationExpand, setNavigationExpand] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
 
@@ -32,61 +33,85 @@ const Header = () => {
     userDetails = { userId: decoded.id, role: decoded.role };
   }
 
+  const syncAudienceStorage = (audience) => {
+    const updates = [
+      { key: "audienceId", value: audience?._id || "" },
+      { key: "audienceName", value: audience?.reportName || "" },
+      { key: "insertionId", value: audience?.insertionOrderId || "" },
+      { key: "count", value: audience?.cpcv || "" },
+    ];
+
+    updates.forEach(({ key, value }) => {
+      if (value) {
+        localStorage.setItem(key, value);
+      } else {
+        localStorage.removeItem(key);
+      }
+      window.dispatchEvent(
+        new CustomEvent("storage", {
+          detail: { key, newValue: value },
+        })
+      );
+    });
+  };
+
   // Fetch audiences
   useEffect(() => {
     const fetchAudiences = async () => {
+      if (typeof window !== "undefined") {
+        window.__insyncAudienceVerified = false;
+      }
+      setHasFetchedAudiences(false);
       try {
         const res = await getAudienceByUser(
           userDetails.userId,
           userDetails.role,
         );
-        setAudienceList(res.data);
+        setAudienceList(Array.isArray(res?.data) ? res.data : []);
       } catch (err) {
         console.log(err);
+        setAudienceList([]);
+      } finally {
+        setHasFetchedAudiences(true);
       }
     };
 
     if (userDetails.userId) fetchAudiences();
-  }, [session]);
+  }, [userDetails.userId, userDetails.role]);
 
-  // Initialize audience from localStorage
-
+  // Initialize or clear audience from localStorage once permitted campaigns are known
   useEffect(() => {
-    if (!audienceList.length) return;
+    if (!hasFetchedAudiences) return;
+
+    if (!audienceList.length) {
+      setSelectedAudience(null);
+      syncAudienceStorage(null);
+      setIsInitialized(true);
+      if (typeof window !== "undefined") {
+        window.__insyncAudienceVerified = true;
+        window.dispatchEvent(new CustomEvent("insyncAudienceVerified"));
+      }
+      return;
+    }
 
     const storedId = localStorage.getItem("audienceId");
     const found = audienceList.find((a) => a._id === storedId);
     const defaultAudience = found || audienceList[0];
 
     setSelectedAudience(defaultAudience);
-
-    localStorage.setItem("audienceId", defaultAudience._id);
-    localStorage.setItem("audienceName", defaultAudience.reportName);
-    localStorage.setItem("insertionId", defaultAudience.insertionOrderId);
-    localStorage.setItem("count", defaultAudience.cpcv);
-
+    syncAudienceStorage(defaultAudience);
     setIsInitialized(true);
-  }, [audienceList]);
+    if (typeof window !== "undefined") {
+      window.__insyncAudienceVerified = true;
+      window.dispatchEvent(new CustomEvent("insyncAudienceVerified"));
+    }
+  }, [audienceList, hasFetchedAudiences]);
 
   // Update localStorage when audience changes
   useEffect(() => {
     if (!isInitialized || !selectedAudience) return;
 
-    const updates = [
-      { key: "audienceId", value: selectedAudience._id },
-      { key: "audienceName", value: selectedAudience.reportName },
-      { key: "insertionId", value: selectedAudience.insertionOrderId },
-      { key: "count", value: selectedAudience.cpcv },
-    ];
-
-    updates.forEach(({ key, value }) => {
-      localStorage.setItem(key, value);
-      window.dispatchEvent(
-        new CustomEvent("storage", {
-          detail: { key, newValue: value },
-        }),
-      );
-    });
+    syncAudienceStorage(selectedAudience);
   }, [selectedAudience, isInitialized]);
 
   // Sync desktop navigation minimenu class and persist preference

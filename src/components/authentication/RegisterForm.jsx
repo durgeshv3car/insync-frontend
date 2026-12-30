@@ -48,11 +48,12 @@ const RegisterForm = ({ path }) => {
       <ToastContainer />
       <h2
         style={{
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
-          fontSize: "1.2rem",
+          fontFamily: "var(--font-primary)",
+          fontSize: "var(--font-size-2xl)",
           fontWeight: 700,
+          lineHeight: 1.35,
           color: "#111827",
-          letterSpacing: "-0.02em",
+          letterSpacing: "var(--letter-spacing-heading)",
           marginBottom: "4px",
         }}
       >
@@ -60,11 +61,11 @@ const RegisterForm = ({ path }) => {
       </h2>
       <p
         style={{
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
-          fontSize: "0.8125rem",
+          fontFamily: "var(--font-primary)",
+          fontSize: "var(--font-size-base)",
           color: "#6B7280",
           fontWeight: 400,
-          lineHeight: 1.4,
+          lineHeight: 1.6,
           marginBottom: "16px",
         }}
       >
@@ -77,14 +78,13 @@ const RegisterForm = ({ path }) => {
           <label
             htmlFor="fullName"
             style={{
-              fontWeight: "600",
+              fontWeight: 500,
               color: "#4B5563",
-              fontSize: "0.7rem",
-              textTransform: "uppercase",
-              letterSpacing: "0.05em",
+              fontSize: "var(--font-size-sm)",
+              lineHeight: 1.4,
               marginBottom: "4px",
               display: "block",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontFamily: "var(--font-primary)",
             }}
           >
             Full Name
@@ -104,10 +104,11 @@ const RegisterForm = ({ path }) => {
               border: "1px solid #DCE3EC",
               backgroundColor: "#F9FAFB",
               color: "#111827",
-              fontSize: "0.8125rem",
-              fontWeight: "500",
+              fontSize: "var(--font-size-base)",
+              fontWeight: 400,
+              lineHeight: 1.4,
               outline: "none",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontFamily: "var(--font-primary)",
               transition: "all 0.15s ease",
             }}
             onFocus={(e) => {
@@ -132,14 +133,13 @@ const RegisterForm = ({ path }) => {
           <label
             htmlFor="email"
             style={{
-              fontWeight: "600",
+              fontWeight: 500,
               color: "#4B5563",
-              fontSize: "0.7rem",
-              textTransform: "uppercase",
-              letterSpacing: "0.05em",
+              fontSize: "var(--font-size-sm)",
+              lineHeight: 1.4,
               marginBottom: "4px",
               display: "block",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontFamily: "var(--font-primary)",
             }}
           >
             Email Address
@@ -159,10 +159,11 @@ const RegisterForm = ({ path }) => {
               border: "1px solid #DCE3EC",
               backgroundColor: "#F9FAFB",
               color: "#111827",
-              fontSize: "0.8125rem",
-              fontWeight: "500",
+              fontSize: "var(--font-size-base)",
+              fontWeight: 400,
+              lineHeight: 1.4,
               outline: "none",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontFamily: "var(--font-primary)",
               transition: "all 0.15s ease",
             }}
             onFocus={(e) => {
@@ -187,14 +188,13 @@ const RegisterForm = ({ path }) => {
           <label
             htmlFor="password"
             style={{
-              fontWeight: "600",
+              fontWeight: 500,
               color: "#4B5563",
-              fontSize: "0.7rem",
-              textTransform: "uppercase",
-              letterSpacing: "0.05em",
+              fontSize: "var(--font-size-sm)",
+              lineHeight: 1.4,
               marginBottom: "4px",
               display: "block",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontFamily: "var(--font-primary)",
             }}
           >
             Password
@@ -215,10 +215,11 @@ const RegisterForm = ({ path }) => {
                 border: "1px solid #DCE3EC",
                 backgroundColor: "#F9FAFB",
                 color: "#111827",
-                fontSize: "0.8125rem",
-                fontWeight: "500",
+                fontSize: "var(--font-size-base)",
+                fontWeight: 400,
+                lineHeight: 1.4,
                 outline: "none",
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontFamily: "var(--font-primary)",
                 transition: "all 0.15s ease",
               }}
               onFocus={(e) => {
@@ -252,14 +253,13 @@ const RegisterForm = ({ path }) => {
           <label
             htmlFor="role"
             style={{
-              fontWeight: "600",
+              fontWeight: 500,
               color: "#4B5563",
-              fontSize: "0.7rem",
-              textTransform: "uppercase",
-              letterSpacing: "0.05em",
+              fontSize: "var(--font-size-sm)",
+              lineHeight: 1.4,
               marginBottom: "4px",
               display: "block",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontFamily: "var(--font-primary)",
             }}
           >
             User Role
@@ -277,11 +277,12 @@ const RegisterForm = ({ path }) => {
               border: "1px solid #DCE3EC",
               backgroundColor: "#F9FAFB",
               color: "#111827",
-              fontSize: "0.8125rem",
-              fontWeight: "500",
+              fontSize: "var(--font-size-base)",
+              fontWeight: 400,
+              lineHeight: 1.4,
               outline: "none",
               cursor: "pointer",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontFamily: "var(--font-primary)",
               transition: "all 0.15s ease",
             }}
             onFocus={(e) => {
@@ -328,7 +329,7 @@ const RegisterForm = ({ path }) => {
             <label
               className="c-pointer mb-0"
               htmlFor="termsCondition"
-              style={{ color: "#6B7280", fontWeight: "400", fontSize: "0.75rem", fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+              style={{ color: "#6B7280", fontWeight: 400, fontSize: "var(--font-size-sm)", fontFamily: "var(--font-primary)" }}
             >
               I agree to all the{" "}
               <a href="#" style={{ color: "#2563EB", fontWeight: "600", textDecoration: "none" }}>
@@ -358,16 +359,17 @@ const RegisterForm = ({ path }) => {
               border: "1px solid #2563EB",
               background: "#2563EB",
               color: "#ffffff",
-              fontWeight: "600",
-              fontSize: "0.8125rem",
-              letterSpacing: "0.01em",
+              fontWeight: 600,
+              fontSize: "var(--font-size-sm)",
+              lineHeight: 1.4,
+              letterSpacing: "normal",
               cursor: "pointer",
               boxShadow: "0 2px 6px rgba(37, 99, 235, 0.25)",
               transition: "all 0.15s ease",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontFamily: "var(--font-primary)",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "translateY(-1px)";
@@ -387,7 +389,7 @@ const RegisterForm = ({ path }) => {
         </div>
       </form>
 
-      <div className="mt-3 pt-1 text-center" style={{ fontSize: "0.78rem", color: "#6B7280", fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+      <div className="mt-3 pt-1 text-center" style={{ fontSize: "var(--font-size-sm)", color: "#6B7280", fontFamily: "var(--font-primary)" }}>
         <span>Already have an account?</span>
         <Link
           href={path}

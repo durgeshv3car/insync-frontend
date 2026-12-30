@@ -347,7 +347,8 @@ function UserPage() {
               backgroundColor: "#fafaf7",
               border: "1px solid #eee1d4",
               borderRadius: "6px",
-              fontSize: "0.825rem",
+              fontFamily: "var(--font-primary)",
+              fontSize: "var(--font-size-base)",
               color: "#1d1d1d",
               display: "flex",
               alignItems: "center",
@@ -360,25 +361,27 @@ function UserPage() {
             <div>
               <span
                 style={{
-                  fontFamily: '"DM Mono", monospace',
-                  fontSize: "0.72rem",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "var(--font-size-xs)",
                   color: "#7a7169",
                   textTransform: "uppercase",
-                  fontWeight: 700,
+                  fontWeight: 500,
+                  letterSpacing: "var(--letter-spacing-mono)",
                   marginRight: "8px",
                 }}
               >
                 Target Account:
               </span>
-              <strong style={{ color: "#2563eb", fontFamily: '"DM Mono", monospace' }}>
+              <strong style={{ color: "#2563eb", fontFamily: "var(--font-mono)", fontSize: "var(--font-size-sm)" }}>
                 {selectedUserEmail}
               </strong>
             </div>
 
             <span
               style={{
-                fontFamily: '"DM Mono", monospace',
-                fontSize: "0.72rem",
+                fontFamily: "var(--font-mono)",
+                fontSize: "var(--font-size-xs)",
+                letterSpacing: "var(--letter-spacing-mono)",
                 color: "#7a7169",
               }}
             >
@@ -405,14 +408,16 @@ function UserPage() {
                       borderColor: state.isFocused ? "#2563eb" : "#eee1d4",
                       backgroundColor: "#fafaf7",
                       boxShadow: state.isFocused ? "0 0 0 3px rgba(37, 99, 235, 0.12)" : "none",
-                      fontSize: "0.76rem",
+                      fontFamily: "var(--font-primary)",
+                      fontSize: "var(--font-size-base)",
                       minHeight: "36px",
                       transition: "all 0.15s ease",
                     }),
                     singleValue: (base) => ({
                       ...base,
                       color: "#1d1d1d",
-                      fontWeight: 500,
+                      fontWeight: 400,
+                      fontSize: "var(--font-size-base)",
                     }),
                     menu: (base) => ({
                       ...base,
@@ -425,7 +430,9 @@ function UserPage() {
                     }),
                     option: (base, state) => ({
                       ...base,
-                      fontSize: "0.76rem",
+                      fontFamily: "var(--font-primary)",
+                      fontSize: "var(--font-size-base)",
+                      fontWeight: state.isSelected ? 500 : 400,
                       backgroundColor: state.isSelected
                         ? "#2563eb"
                         : state.isFocused
@@ -472,11 +479,11 @@ function UserPage() {
             >
               <span
                 style={{
-                  fontFamily: '"DM Mono", monospace',
-                  fontSize: "0.72rem",
-                  fontWeight: 700,
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "var(--font-size-xs)",
+                  fontWeight: 600,
                   color: "#7a7169",
-                  letterSpacing: "0.08em",
+                  letterSpacing: "var(--letter-spacing-mono)",
                   textTransform: "uppercase",
                 }}
               >
@@ -504,8 +511,8 @@ function UserPage() {
                           padding: "36px 16px",
                           textAlign: "center",
                           color: "#7a7169",
-                          fontSize: "0.85rem",
-                          fontFamily: "Plus Jakarta Sans, sans-serif",
+                          fontSize: "var(--font-size-base)",
+                          fontFamily: "var(--font-primary)",
                         }}
                       >
                         No campaigns currently assigned to this account

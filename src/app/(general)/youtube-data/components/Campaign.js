@@ -41,6 +41,7 @@ import {
   getLatestQueryByUserId,
   getRecentTenQueries,
   getQueryResults,
+  updateLatestQuery,
 } from "@/services/youtube";
 import { useSession } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
@@ -364,12 +365,41 @@ const YouTubeTable = () => {
       if (debounceRef.current) clearTimeout(debounceRef.current);
       debounceRef.current = setTimeout(() => {
         setCurrentPage(1);
-        setFilters((prev) => ({ ...prev, [name]: value, page: 1 }));
+        setFilters((prev) => ({
+          ...prev,
+          [name]: value,
+          ...(name === "query" ? { csvResults: "all" } : {}),
+          page: 1,
+        }));
       }, 600);
     } else {
       // Dropdowns: update immediately
       setCurrentPage(1);
       setFilters((prev) => ({ ...prev, [name]: value, page: 1 }));
+    }
+  };
+
+  const handleFilterKeywordSelect = async (keyword) => {
+    const trimmedKeyword = String(keyword || "").trim();
+    handleChange({
+      target: {
+        name: "csvResults",
+        value: trimmedKeyword.toLowerCase(),
+      },
+    });
+
+    if (!filters.userId || !trimmedKeyword) return;
+
+    const updated = await updateLatestQuery(filters.userId, trimmedKeyword);
+    if (updated?.queries && Array.isArray(updated.queries)) {
+      setRecentQueries(updated.queries);
+    } else {
+      setRecentQueries((prev) =>
+        [trimmedKeyword, ...prev.filter((item) => item !== trimmedKeyword)].slice(
+          0,
+          10,
+        ),
+      );
     }
   };
 
@@ -762,6 +792,7 @@ const YouTubeTable = () => {
                             setFilters((prev) => ({
                               ...prev,
                               query: q,
+                              csvResults: "all",
                               page: 1,
                             }));
                             setQueryInput(q);
@@ -889,14 +920,7 @@ const YouTubeTable = () => {
                           key={idx}
                           type="button"
                           className={`yt-chip-btn ${isActive ? "active" : ""}`}
-                          onClick={() =>
-                            handleChange({
-                              target: {
-                                name: "csvResults",
-                                value: q.toLowerCase(),
-                              },
-                            })
-                          }
+                          onClick={() => handleFilterKeywordSelect(q)}
                         >
                           {q}
                         </button>
@@ -964,8 +988,9 @@ const YouTubeTable = () => {
                         border: "1px solid #eee1d4",
                         borderRadius: "6px",
                         padding: "5px 12px",
-                        fontSize: "0.74rem",
-                        fontWeight: "600",
+                        fontFamily: "var(--font-primary)",
+                        fontSize: "var(--font-size-sm)",
+                        fontWeight: 600,
                         display: "flex",
                         alignItems: "center",
                         gap: "6px",
@@ -980,8 +1005,9 @@ const YouTubeTable = () => {
                           color: selectedBasket.size > 0 ? "#2563eb" : "#1d1d1d",
                           borderRadius: "10px",
                           padding: "1px 6px",
-                          fontSize: "0.68rem",
-                          fontWeight: "700",
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "var(--font-size-xs)",
+                          fontWeight: 500,
                           minWidth: "18px",
                           textAlign: "center",
                         }}
@@ -1020,7 +1046,8 @@ const YouTubeTable = () => {
                                 textAlign: "center",
                                 color: "#7a7169",
                                 marginTop: "50px",
-                                fontSize: "0.78rem",
+                                fontFamily: "var(--font-primary)",
+                                fontSize: "var(--font-size-sm)",
                               }}
                             >
                               <div style={{ fontSize: "2rem", marginBottom: "10px" }}>🗂</div>
@@ -1091,8 +1118,9 @@ const YouTubeTable = () => {
                               border: "none",
                               borderRadius: "6px",
                               padding: "8px 14px",
-                              fontSize: "0.78rem",
-                              fontWeight: "700",
+                              fontFamily: "var(--font-primary)",
+                              fontSize: "var(--font-size-sm)",
+                              fontWeight: 600,
                               cursor: selectedBasket.size > 0 ? "pointer" : "not-allowed",
                               display: "flex",
                               alignItems: "center",
@@ -1115,8 +1143,9 @@ const YouTubeTable = () => {
                               border: `1px solid ${selectedBasket.size > 0 ? "#ebdcd6" : "#eee1d4"}`,
                               borderRadius: "6px",
                               padding: "6px 14px",
-                              fontSize: "0.74rem",
-                              fontWeight: "600",
+                              fontFamily: "var(--font-primary)",
+                              fontSize: "var(--font-size-sm)",
+                              fontWeight: 600,
                               cursor: selectedBasket.size > 0 ? "pointer" : "not-allowed",
                               transition: "all 0.15s ease",
                             }}
@@ -1155,8 +1184,9 @@ const YouTubeTable = () => {
                       border: "none",
                       borderRadius: "6px",
                       padding: "6px 14px",
-                      fontSize: "0.74rem",
-                      fontWeight: "700",
+                      fontFamily: "var(--font-primary)",
+                      fontSize: "var(--font-size-sm)",
+                      fontWeight: 600,
                       display: "flex",
                       alignItems: "center",
                       transition: "all 0.15s cubic-bezier(0.4, 0, 0.2, 1)",
@@ -1187,8 +1217,9 @@ const YouTubeTable = () => {
                           backgroundColor: "rgba(255,255,255,0.25)",
                           borderRadius: "10px",
                           padding: "1px 6px",
-                          fontSize: "0.68rem",
-                          fontWeight: "700",
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "var(--font-size-xs)",
+                          fontWeight: 500,
                         }}
                       >
                         {selectedBasket.size}
@@ -1387,9 +1418,10 @@ const YouTubeTable = () => {
                         <h5
                           style={{
                             color: "#1d1d1d",
-                            fontWeight: "700",
+                            fontFamily: "var(--font-primary)",
+                            fontWeight: 600,
                             marginBottom: "4px",
-                            fontSize: "0.95rem",
+                            fontSize: "var(--font-size-md)",
                           }}
                         >
                           No videos found {filters.query ? `for "${filters.query}"` : ""}
@@ -1401,8 +1433,9 @@ const YouTubeTable = () => {
                               style={{
                                 color: "#7a7169",
                                 marginBottom: "8px",
-                                fontSize: "0.78rem",
-                                fontWeight: "600",
+                                fontFamily: "var(--font-primary)",
+                                fontSize: "var(--font-size-sm)",
+                                fontWeight: 500,
                               }}
                             >
                               Did you mean?
@@ -1451,8 +1484,9 @@ const YouTubeTable = () => {
                                       border: "1px solid #eee1d4",
                                       borderRadius: "6px",
                                       padding: "4px 10px",
-                                      fontSize: "0.74rem",
-                                      fontWeight: "600",
+                                      fontFamily: "var(--font-mono)",
+                                      fontSize: "var(--font-size-xs)",
+                                      fontWeight: 400,
                                       color: "#1d1d1d",
                                       cursor: "pointer",
                                       display: "inline-flex",
@@ -1487,7 +1521,8 @@ const YouTubeTable = () => {
                             style={{
                               color: "#7a7169",
                               marginBottom: "0",
-                              fontSize: "0.78rem",
+                              fontFamily: "var(--font-primary)",
+                              fontSize: "var(--font-size-sm)",
                               marginTop: "6px",
                             }}
                           >
@@ -1719,9 +1754,10 @@ const YouTubeTable = () => {
                     htmlFor="limit"
                     style={{
                       marginBottom: "0",
-                      fontSize: "0.74rem",
+                      fontFamily: "var(--font-primary)",
+                      fontSize: "var(--font-size-sm)",
                       color: "#7a7169",
-                      fontWeight: "600",
+                      fontWeight: 500,
                     }}
                   >
                     Rows per page:
@@ -1745,9 +1781,9 @@ const YouTubeTable = () => {
                       border: "1px solid #eee1d4",
                       backgroundColor: "#ffffff",
                       color: "#1d1d1d",
-                      fontSize: "0.74rem",
-                      fontWeight: "600",
-                      fontFamily: "'DM Mono', monospace",
+                      fontSize: "var(--font-size-sm)",
+                      fontWeight: 500,
+                      fontFamily: "var(--font-mono)",
                       outline: "none",
                       cursor: "pointer",
                     }}
@@ -1782,7 +1818,8 @@ const YouTubeTable = () => {
                   </select>
                   <span
                     style={{
-                      fontSize: "0.74rem",
+                      fontFamily: "var(--font-primary)",
+                      fontSize: "var(--font-size-sm)",
                       color: "#7a7169",
                       marginLeft: "4px",
                     }}
@@ -1938,9 +1975,10 @@ const YouTubeTable = () => {
                     htmlFor="jumpToPage"
                     className="mb-0"
                     style={{
-                      fontSize: "0.74rem",
+                      fontFamily: "var(--font-primary)",
+                      fontSize: "var(--font-size-sm)",
                       color: "#7a7169",
-                      fontWeight: "600",
+                      fontWeight: 500,
                     }}
                   >
                     Go to page:
@@ -1956,9 +1994,9 @@ const YouTubeTable = () => {
                       border: "1px solid #eee1d4",
                       backgroundColor: "#ffffff",
                       color: "#1d1d1d",
-                      fontSize: "0.74rem",
-                      fontWeight: "600",
-                      fontFamily: "'DM Mono', monospace",
+                      fontSize: "var(--font-size-sm)",
+                      fontWeight: 500,
+                      fontFamily: "var(--font-mono)",
                       textAlign: "center",
                       outline: "none",
                     }}

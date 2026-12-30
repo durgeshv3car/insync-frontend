@@ -238,7 +238,7 @@
 
 .react-datepicker-popper {
 	.react-datepicker {
-		font-family: Inter, sans-serif;
+		font-family: $font-plus-jakarta;
 		box-shadow: 0 2px 3px hsla(0, 0%, 4%, .1), 0 0 0 1px hsla(0, 0%, 4%, .1);
 		border-radius: 4px;
 		border: 0;
@@ -267,7 +267,7 @@
 			font-size: 12px;
 			font-weight: 700;
 			text-transform: uppercase;
-			font-family: Inter, sans-serif;
+			font-family: $font-plus-jakarta;
 			padding: 5px 0;
 		}
 

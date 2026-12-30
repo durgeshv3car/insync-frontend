@@ -11,95 +11,12 @@ import {
   RotateCcw,
   TrendingUp,
 } from "lucide-react";
-import { getYouTubeResultsByChannel } from "@/services/youtube";
+import { getYouTubeResultsByChannel, updateLatestQuery } from "@/services/youtube";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import OrbitalLoader from "@/components/shared/OrbitalLoader";
 
-const AILoader = ({ realProgress }) => {
-  const [progress, setProgress] = useState(0);
-  const [statusIndex, setStatusIndex] = useState(0);
-
-  const statuses = [
-    "Initializing AI engine",
-    "Analyzing search patterns",
-    "Fetching viral keywords",
-    "Filtering high-potential videos",
-    "Optimizing data presentation",
-    "Finalizing results",
-  ];
-
-  useEffect(() => {
-    const statusInterval = setInterval(() => {
-      setStatusIndex((prev) => (prev + 1) % statuses.length);
-    }, 3000);
-
-    // Strictly follow real data
-    if (realProgress) {
-      const calculatedPercent =
-        realProgress.total > 0
-          ? Math.floor((realProgress.processed / realProgress.total) * 100)
-          : 0;
-
-      // Starting from 3% just to show active state, then follow data
-      const finalPercent = realProgress.processed === 0 ? 3 : calculatedPercent;
-      setProgress(finalPercent);
-    }
-
-    return () => {
-      clearInterval(statusInterval);
-    };
-  }, [realProgress]);
-
-  return (
-    <div className="ai-loader-wrapper">
-      <div className="ai-loader-card">
-        {/* Animated AI Brain Icon */}
-        <div className="ai-loader-icon-wrap">
-          <div className="ai-loader-pulse">
-            <Search color="#2563eb" size={18} />
-          </div>
-        </div>
-
-        <h4 className="ai-loader-title">
-          AI Channel Analysis in Progress
-        </h4>
-        <p className="ai-loader-status">
-          {statuses[statusIndex]}
-        </p>
-
-        {realProgress && (
-          <div className="ai-loader-counter-box">
-            <span className="ai-loader-counter-badge">
-              {realProgress.processed} / {realProgress.total}
-            </span>
-            <div className="ai-loader-counter-label">
-              Videos Processed
-            </div>
-          </div>
-        )}
-
-        {/* Progress Bar Container */}
-        <div className="ai-loader-track">
-          {/* Progress Bar Fill */}
-          <div
-            className="ai-loader-fill"
-            style={{ width: `${progress}%` }}
-          >
-            {/* Shimmer effect */}
-            <div className="ai-loader-shimmer" />
-          </div>
-        </div>
-
-        <div className="ai-loader-meta">
-          <span>{Math.round(progress)}% Complete</span>
-          <span>Please wait...</span>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
+const YouTubeTableChannelCampaign = () => {
   const router = useRouter();
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -170,12 +87,14 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
           res.results || (Array.isArray(res.data) ? res.data : []);
         setVideos(videoData);
 
-        // Redirect to youtube-data page after getting all data
+        // Redirect to clean /youtube-data URL using backend latestQuery only
         if (videoData.length > 0) {
-          const queryParams = new URLSearchParams();
-          if (filters.channelName) queryParams.set("channelName", filters.channelName);
-          if (filters.query) queryParams.set("query", filters.query);
-          router.push(`/youtube-data?${queryParams.toString()}`);
+          const targetQuery = (filters.query || filters.channelName || "").trim();
+          const uid = filters.userId || session?.user?.id;
+          if (uid && targetQuery) {
+            await updateLatestQuery(uid, targetQuery);
+          }
+          router.push("/youtube-data");
         }
       }
     } catch (error) {
@@ -206,7 +125,12 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
   };
 
   if (loading) {
-    return <AILoader realProgress={jobProgress} />;
+    return (
+      <OrbitalLoader
+        title="Scanning Channel Videos"
+        realProgress={jobProgress}
+      />
+    );
   }
 
   return (
@@ -214,7 +138,7 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
       <div>
         {/* Discovery Filter Card */}
         <div className="discovery-card">
-          {/* Top Bar: Title + Segmented Control */}
+          {/* Top Bar: Title */}
           <div className="discovery-top-bar">
             <div className="discovery-badge-wrap">
               <div className="discovery-icon-badge channel">
@@ -223,25 +147,6 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
               <span className="discovery-section-label">
                 CHANNEL SEARCH FILTER
               </span>
-            </div>
-
-            <div className="discovery-toggle-pill">
-              <button
-                onClick={() => setSearchType("keyword")}
-                className={`discovery-toggle-btn ${searchType === "keyword" ? "active" : ""}`}
-                type="button"
-              >
-                <Search size={13} />
-                <span>Keyword</span>
-              </button>
-              <button
-                onClick={() => setSearchType("channel")}
-                className={`discovery-toggle-btn ${searchType === "channel" ? "active" : ""}`}
-                type="button"
-              >
-                <Users size={13} />
-                <span>Channel</span>
-              </button>
             </div>
           </div>
 
@@ -322,9 +227,8 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
               <div className="discovery-filters-grid channel-filters-grid">
                 {/* Search Query within Channel */}
                 <div
-                  className={`discovery-filter-item ${
-                    filters.query?.trim() ? "is-active" : ""
-                  }`}
+                  className={`discovery-filter-item ${filters.query?.trim() ? "is-active" : ""
+                    }`}
                 >
                   <div className="discovery-filter-item-head">
                     <span className="discovery-filter-micro-icon region">
@@ -352,9 +256,8 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
 
                 {/* Sort By */}
                 <div
-                  className={`discovery-filter-item ${
-                    filters.sortBy !== "relevance" ? "is-active" : ""
-                  }`}
+                  className={`discovery-filter-item ${filters.sortBy !== "relevance" ? "is-active" : ""
+                    }`}
                 >
                   <div className="discovery-filter-item-head">
                     <span className="discovery-filter-micro-icon sort">
@@ -379,9 +282,8 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
 
                 {/* Date Filter */}
                 <div
-                  className={`discovery-filter-item ${
-                    filters.dateRange !== "none" ? "is-active" : ""
-                  }`}
+                  className={`discovery-filter-item ${filters.dateRange !== "none" ? "is-active" : ""
+                    }`}
                 >
                   <div className="discovery-filter-item-head">
                     <span className="discovery-filter-micro-icon date">
@@ -412,9 +314,8 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
 
                 {/* Max Results */}
                 <div
-                  className={`discovery-filter-item ${
-                    String(filters.maxResults) !== "100" ? "is-active" : ""
-                  }`}
+                  className={`discovery-filter-item ${String(filters.maxResults) !== "100" ? "is-active" : ""
+                    }`}
                 >
                   <div className="discovery-filter-item-head">
                     <span className="discovery-filter-micro-icon max">
@@ -448,8 +349,10 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
               <h5
                 style={{
                   margin: 0,
-                  fontSize: "0.88rem",
-                  fontWeight: "700",
+                  fontFamily: "var(--font-primary)",
+                  fontSize: "var(--font-size-md)",
+                  fontWeight: 600,
+                  lineHeight: 1.4,
                   color: "#85242B",
                 }}
               >
@@ -459,7 +362,8 @@ const YouTubeTableChannelCampaign = ({ searchType, setSearchType }) => {
             <p
               style={{
                 color: "var(--text-secondary, #7F545B)",
-                fontSize: "0.74rem",
+                fontFamily: "var(--font-primary)",
+                fontSize: "var(--font-size-sm)",
                 margin: "6px 0 12px 0",
               }}
             >

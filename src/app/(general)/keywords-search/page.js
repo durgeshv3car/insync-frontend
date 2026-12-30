@@ -55,15 +55,9 @@ function Page() {
         }}
       >
         {searchType === "channel" ? (
-          <YouTubeTableChannelCampaign
-            searchType={searchType}
-            setSearchType={setSearchType}
-          />
+          <YouTubeTableChannelCampaign />
         ) : (
-          <YouTubeTableKeywordCampaign
-            searchType={searchType}
-            setSearchType={setSearchType}
-          />
+          <YouTubeTableKeywordCampaign />
         )}
       </div>
 

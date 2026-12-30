@@ -1,6 +1,6 @@
 "use client";
 
-import { signIn, signOut } from "next-auth/react";
+import { signIn } from "next-auth/react";
 
 export const loginUser = async ({ email, password }) => {
   try {
@@ -18,16 +18,5 @@ export const loginUser = async ({ email, password }) => {
       status: 500,
       ok: false,
     };
-  }
-};
-
-/**
- * Logout user
- */
-export const logoutUser = async () => {
-  try {
-    await signOut({ redirect: true, callbackUrl: "/" });
-  } catch (error) {
-    console.error("Logout error:", error);
   }
 };

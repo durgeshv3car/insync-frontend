@@ -28,18 +28,21 @@
 }
 
 .audience-section-heading h2 {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
   color: #1d1d1d;
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--letter-spacing-heading);
 }
 
 .audience-section-caption {
-  font-size: 0.74rem;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
   color: #7a7169;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
   margin-top: 3px;
   display: block;
 }
@@ -59,9 +62,11 @@
   border-radius: 5px;
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   color: #1d1d1d;
   box-shadow: 0 1px 2px rgba(50, 48, 47, 0.03);
 }
@@ -84,10 +89,11 @@
   background-color: #2563eb;
   color: #ffffff;
   border: none;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
+  letter-spacing: normal;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -123,10 +129,11 @@
   background-color: #ffffff;
   border: 1px solid #eee1d4;
   color: #5c5550;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
+  letter-spacing: normal;
   cursor: pointer;
   transition: all 0.18s ease;
   white-space: nowrap;
@@ -149,9 +156,10 @@
   color: #5c5550;
   padding: 4px 10px;
   border-radius: 5px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
   cursor: pointer;
   transition: all 0.18s ease;
 }
@@ -242,17 +250,21 @@
 }
 
 .audience-card-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-section);
+  letter-spacing: var(--letter-spacing-section);
   color: #1d1d1d;
   margin: 0;
 }
 
 .audience-card-subtitle {
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
   color: #7a7169;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
   margin: 2px 0 0 0;
 }
 
@@ -264,10 +276,11 @@
   background-color: #eff6ff;
   color: #2563eb;
   border: 1px solid #dbeafe;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
 }
 
 /* =========================================================
@@ -304,10 +317,11 @@
 
 .audience-th {
   padding: 9px 12px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-table-th);
   text-transform: uppercase;
   color: #6a6259;
   background-color: #faf8f5 !important;
@@ -334,8 +348,9 @@
   vertical-align: middle;
   border-bottom: 1px solid #f3ece3;
   color: #1d1d1d;
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-table);
 }
 
 /* Audience List Table Specific */
@@ -355,18 +370,19 @@
   align-items: center;
   justify-content: center;
   color: #2563eb;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
   flex-shrink: 0;
 }
 
 .audience-item-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-medium);
   color: #1d1d1d;
-  font-size: 0.78rem;
-  letter-spacing: -0.01em;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-table);
+  letter-spacing: normal;
 }
 
 /* Action Icon Buttons */
@@ -426,10 +442,11 @@
 }
 
 .audience-video-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-medium);
   color: #1d1d1d;
-  font-size: 0.76rem;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-table);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -437,9 +454,9 @@
 }
 
 .audience-video-link {
-  font-size: 0.68rem;
+  font-size: var(--font-size-sm);
   color: #2563eb;
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -464,8 +481,8 @@
   background-color: #eff6ff;
   border: 1px solid #dbeafe;
   color: #2563eb;
-  font-weight: 700;
-  font-size: 0.64rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -473,8 +490,9 @@
 }
 
 .audience-channel-name {
-  font-size: 0.76rem;
-  font-weight: 500;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-table);
   color: #1d1d1d;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -489,9 +507,11 @@
   background-color: #eff6ff;
   border: 1px solid #dbeafe;
   color: #2563eb;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -503,9 +523,10 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.76rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-table);
   color: #1d1d1d;
 }
 
@@ -516,9 +537,11 @@
 
 /* ER Rate & Region Chips */
 .audience-er-chip {
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   color: #166534;
   background-color: #f0fdf4;
   border: 1px solid #bbf7d0;
@@ -527,9 +550,11 @@
 }
 
 .audience-region-chip {
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   color: #7a7169;
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
@@ -557,15 +582,17 @@
 }
 
 .audience-empty-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-section);
   color: #1d1d1d;
   margin: 0 0 4px 0;
 }
 
 .audience-empty-caption {
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
   color: #7a7169;
   margin: 0;
 }
@@ -583,13 +610,15 @@
 }
 
 .audience-pagination-info {
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   color: #7a7169;
 }
 
 .audience-pagination-info strong {
   color: #1d1d1d;
+  font-family: var(--font-mono);
 }
 
 .audience-pagination-nav {
@@ -605,9 +634,9 @@
   border: 1px solid #eee1d4;
   background-color: #ffffff;
   color: #1d1d1d;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -632,9 +661,9 @@
   border-radius: 4px;
   background: #2563eb;
   color: #ffffff;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -646,8 +675,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   color: #7a7169;
 }
 
@@ -659,8 +689,9 @@
   border: 1px solid #eee1d4;
   background-color: #ffffff;
   text-align: center;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   color: #1d1d1d;
   outline: none;
 }
@@ -727,9 +758,11 @@
 }
 
 .audience-modal-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
   color: #1d1d1d;
   margin: 0;
 }
@@ -757,11 +790,11 @@
 }
 
 .audience-form-label {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: normal;
   color: #6a6259;
   margin-bottom: 5px;
   display: block;
@@ -774,8 +807,10 @@
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
   border-radius: 5px;
-  font-size: 0.76rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: var(--font-size-base);
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-control);
   color: #1d1d1d;
   outline: none;
   transition: all 0.18s ease;
@@ -803,9 +838,10 @@
   border: 1px solid #eee1d4;
   background-color: #ffffff;
   color: #5c5550;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
   cursor: pointer;
   transition: all 0.15s ease;
 }

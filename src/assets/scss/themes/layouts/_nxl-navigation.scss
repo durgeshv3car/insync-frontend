@@ -44,9 +44,9 @@
 		.nxl-caption {
 			display: block;
 			color: $brand-muted;
-			font-size: $font-10;
-			font-weight: $font-700;
-			letter-spacing: 0.07em;
+			font-size: $font-11;
+			font-weight: $font-600;
+			letter-spacing: 0.05em;
 			padding: 15px 20px 10px;
 			text-transform: uppercase;
 
@@ -81,11 +81,11 @@
 
 		.nxl-link {
 			display: block;
-			line-height: 1.2;
+			line-height: 1.4;
 			padding: 10px 16px;
-			font-size: 13.5px;
+			font-size: $font-13;
 			color: $brand-dark;
-			font-weight: $font-600;
+			font-weight: $font-500;
 			transition: all 0.3s ease;
 
 			&.active,
@@ -117,7 +117,8 @@
 
 		.nxl-submenu {
 			.nxl-link {
-				font-size: 12.5px;
+				font-size: $font-13;
+				font-weight: $font-500;
 				padding: 8px 14px;
 				margin-left: 35px !important;
 				margin-right: 5px !important;

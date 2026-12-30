@@ -28,18 +28,21 @@
 }
 
 .campaign-section-heading h2 {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
   color: #1d1d1d;
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--letter-spacing-heading);
 }
 
 .campaign-section-caption {
-  font-size: 0.74rem;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
   color: #7a7169;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
   margin-top: 3px;
   display: block;
 }
@@ -59,9 +62,11 @@
   border-radius: 5px;
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   color: #1d1d1d;
   box-shadow: 0 1px 2px rgba(50, 48, 47, 0.03);
 }
@@ -84,10 +89,11 @@
   background-color: #2563eb;
   color: #ffffff;
   border: none;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
+  letter-spacing: normal;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -159,9 +165,11 @@
 }
 
 .campaign-toolbar-label {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-section);
+  letter-spacing: var(--letter-spacing-section);
   color: #1d1d1d;
   margin: 0;
 }
@@ -198,8 +206,10 @@
   border: none;
   background: transparent;
   outline: none;
-  font-size: 0.76rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: var(--font-size-base);
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-control);
   color: #1d1d1d;
   width: 100%;
   min-width: 0;
@@ -207,7 +217,7 @@
 
 .campaign-search-box input::placeholder {
   color: #a3998f;
-  font-size: 0.74rem;
+  font-size: var(--font-size-sm);
 }
 
 /* Table Elements */
@@ -241,10 +251,11 @@
 
 .campaign-th {
   padding: 9px 12px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-table-th);
   text-transform: uppercase;
   color: #6a6259;
   background-color: #faf8f5 !important;
@@ -267,8 +278,9 @@
   vertical-align: middle;
   border-bottom: 1px solid #f3ece3;
   color: #1d1d1d;
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-table);
 }
 
 /* Campaign Name & Identity */
@@ -288,37 +300,42 @@
   align-items: center;
   justify-content: center;
   color: #2563eb;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
   flex-shrink: 0;
 }
 
 .campaign-name-text {
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
   color: #1d1d1d;
-  font-size: 0.78rem;
-  letter-spacing: -0.01em;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-table);
+  letter-spacing: normal;
 }
 
 /* Monospace Code Chips */
 .campaign-mono-code {
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-compact);
   color: #1d1d1d;
   background: #fafaf7;
   border: 1px solid #eee1d4;
   padding: 2px 6px;
   border-radius: 4px;
   display: inline-block;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--letter-spacing-mono);
 }
 
 /* CPCV Pricing Pill */
 .campaign-cpcv-chip {
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   color: #2563eb;
   background: #eff6ff;
   border: 1px solid #dbeafe;
@@ -334,10 +351,11 @@
   gap: 5px;
   padding: 2px 8px;
   border-radius: 4px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: normal;
 }
 
 .campaign-status-pill.active {
@@ -430,15 +448,17 @@
 }
 
 .campaign-empty-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-section);
   color: #1d1d1d;
   margin: 0 0 4px 0;
 }
 
 .campaign-empty-caption {
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
   color: #7a7169;
   margin: 0;
 }
@@ -500,9 +520,11 @@
 }
 
 .campaign-modal-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
   color: #1d1d1d;
   margin: 0;
 }
@@ -537,11 +559,11 @@
 }
 
 .campaign-form-label {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: normal;
   color: #6a6259;
 }
 
@@ -552,8 +574,10 @@
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
   border-radius: 5px;
-  font-size: 0.76rem;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: var(--font-size-base);
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-control);
   color: #1d1d1d;
   outline: none;
   transition: all 0.18s ease;
@@ -587,9 +611,10 @@
   border: 1px solid #eee1d4;
   background-color: #ffffff;
   color: #5c5550;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -635,17 +660,17 @@
 }
 
 .campaign-loader-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
   color: #1d1d1d;
   margin-bottom: 4px;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--letter-spacing-section);
 }
 
 .campaign-loader-subtitle {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.74rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
   color: #7a7169;
   margin-bottom: 14px;
 }
@@ -671,10 +696,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
   color: #7a7169;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 @keyframes modalSlideIn {

@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import Header from "@/components/shared/header/Header";
 import NavigationManu from "@/components/shared/navigationMenu/NavigationMenu";
-import SupportDetails from "@/components/supportDetails";
 import useBootstrapUtils from "@/hooks/useBootstrapUtils";
 import LoginForm from "@/components/authentication/LoginForm";
 import Image from "next/image";
@@ -30,7 +29,6 @@ const Layout = ({ children }) => {
         <main className="nxl-container">
           <div className="nxl-content">{children}</div>
         </main>
-        <SupportDetails />
       </>
     );
   }

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Chart from "chart.js/auto";
 import ChartDataLabels from "chartjs-plugin-datalabels";
 import { downloadDashboardPDF } from "@/utils/pdfExport";
+import { OrbitalSpinner } from "@/components/shared/OrbitalLoader";
 import "./styles.css";
 
 Chart.register(ChartDataLabels);
@@ -29,6 +30,7 @@ import {
 import { FiDownload, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import VisitorsChart from "@/components/widgetsCharts/VisitorsChart";
 import VisitorsChartVcr from "@/components/widgetsCharts/VistiorsChartVcr";
+import { useAudienceVerified } from "@/hooks/useAudienceVerified";
 
 function formatNumber(num) {
   const rounded = Math.round(num);
@@ -48,6 +50,7 @@ export default function OverviewPage() {
   const [audienceId, setAudienceId] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [isInitialized, setIsInitialized] = useState(false);
+  const audienceVerified = useAudienceVerified();
 
   // Initialize count from localStorage immediately to prevent showing 0 on first render
   const [count, setCount] = useState(() => {
@@ -318,17 +321,23 @@ export default function OverviewPage() {
 
   // Fetch data after initialization and whenever date values change
   useEffect(() => {
-    if (
-      !isInitialized ||
-      !dateRange ||
-      !insertionOrderId ||
-      (dateRange === "CUSTOM" && (!startDate || !endDate))
-    ) {
+    if (!isInitialized || !audienceVerified) {
+      return;
+    }
+
+    if (!insertionOrderId) {
+      setDailyReportsData(null);
+      setMonthlyReportsData(null);
+      setIsLoadingData(false);
+      return;
+    }
+
+    if (!dateRange || (dateRange === "CUSTOM" && (!startDate || !endDate))) {
       return;
     }
 
     fetchReportsData();
-  }, [isInitialized, dateRange, startDate, endDate, insertionOrderId]);
+  }, [isInitialized, audienceVerified, dateRange, startDate, endDate, insertionOrderId]);
 
   const [campaigns, setCampaigns] = useState([]);
   const [activities, setActivities] = useState([]);
@@ -1049,13 +1058,13 @@ export default function OverviewPage() {
                 </div>
               </div>
               <span className="realtime-badge-chip">
-                {audienceName || "Campaign Overview"}
+                {audienceName || (insertionOrderId ? "Campaign Overview" : "No Campaign Assigned")}
               </span>
             </div>
 
             {isLoadingData && (
               <div className="loading-overlay">
-                <div className="loading-spinner"></div>
+                <OrbitalSpinner size={52} className="ks-orbital-overlay" />
                 <div className="loading-text">Updating metrics...</div>
               </div>
             )}
@@ -1111,7 +1120,7 @@ export default function OverviewPage() {
         <section className="charts-section" style={{ position: "relative" }}>
           {isLoadingData && (
             <div className="loading-overlay">
-              <div className="loading-spinner"></div>
+              <OrbitalSpinner size={52} className="ks-orbital-overlay" />
               <div className="loading-text">Refreshing charts...</div>
             </div>
           )}
@@ -1125,7 +1134,7 @@ export default function OverviewPage() {
         <div className="data-table-card" style={{ position: "relative" }}>
           {isLoadingData && (
             <div className="loading-overlay">
-              <div className="loading-spinner"></div>
+              <OrbitalSpinner size={52} className="ks-orbital-overlay" />
               <div className="loading-text">Updating table...</div>
             </div>
           )}

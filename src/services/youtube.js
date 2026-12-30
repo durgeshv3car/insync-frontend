@@ -280,3 +280,20 @@ export const getRecentTenQueries = async (userId) => {
     return [];
   }
 };
+
+export const updateLatestQuery = async (userId, query) => {
+  try {
+    const res = await api.post(
+      "/recent-keywords/latest-query",
+      { userId, query },
+      { skipToast: true },
+    );
+    return res.data;
+  } catch (error) {
+    console.warn(
+      "Failed to update latest query:",
+      error.response?.data || error.message,
+    );
+    return null;
+  }
+};

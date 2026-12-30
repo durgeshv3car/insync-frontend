@@ -35,45 +35,12 @@ const emptyCampaign = {
   active: true,
 };
 
-const CampaignLoader = ({ progress, status }) => {
-  return (
-    <div className="d-flex flex-column justify-content-center align-items-center vh-100 campaign-loader">
-      <div className="campaign-loader-card">
-        {/* Animated Icon */}
-        <div className="campaign-loader-icon-wrap">
-          <div className="campaign-loader-pulse">
-            <Database color="#ffffff" size={30} />
-            <Database color="#2563eb" size={18} />
-          </div>
-        </div>
-
-        <h4 className="campaign-loader-title">Generating Campaign Intelligence</h4>
-        <p className="campaign-loader-subtitle">{status || "Processing datasets..."}</p>
-
-        {/* Progress Bar Container */}
-        <div className="campaign-progress-track">
-          <div
-            className="campaign-progress-fill"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-
-        <div className="campaign-loader-meta">
-          <span>{Math.round(progress)}% Complete</span>
-          <span>Please wait...</span>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const Campaign = () => {
   const [campaigns, setCampaigns] = useState([]);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingIndex, setEditingIndex] = useState(null);
   const [campaignData, setCampaignData] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [loadingStatus, setLoadingStatus] = useState("");
   const [search, setSearch] = useState("");
   const [showEmailModal, setShowEmailModal] = useState(false);
@@ -85,17 +52,11 @@ const Campaign = () => {
 
   useEffect(() => {
     const fetchAudiences = async () => {
-      setLoading(true);
-      setProgress(10);
-      setLoadingStatus("Fetching campaigns...");
       try {
         const res = await getAudience(search);
         setCampaigns(res.data || []);
-        setProgress(100);
       } catch (error) {
         console.log("Error fetching audience:", error);
-      } finally {
-        setTimeout(() => setLoading(false), 500);
       }
     };
 
@@ -212,19 +173,16 @@ const Campaign = () => {
 
     if (!isValid) return;
     setLoading(true);
-    setProgress(5);
     setLoadingStatus("Initializing campaign...");
     try {
       let res;
       if (editingIndex !== null) {
         const id = campaignData._id || campaigns[editingIndex]?._id;
-        setLoadingStatus("Updating campaign details...");
+        setLoadingStatus("Updating campaign...");
         res = await updateAudience(id, campaignData);
-        setProgress(20);
       } else {
-        setLoadingStatus("Creating active audience...");
+        setLoadingStatus("Creating audience...");
         res = await createAudience(campaignData);
-        setProgress(20);
       }
 
       if (editingIndex === null && res.audience?._id) {
@@ -233,45 +191,41 @@ const Campaign = () => {
           dataRange: "ALL_TIME",
         };
 
-        setLoadingStatus("Generating Overview reports...");
+        setLoadingStatus("Generating Overview...");
         const overviewRes = await createReportsData(params);
         if (overviewRes.jobId) {
           await pollJob(overviewRes.jobId, "Overview");
         }
-        setProgress(40);
 
-        setLoadingStatus("Processing Device analytics...");
+        setLoadingStatus("Processing Device...");
         const deviceRes = await createReportsDataDevice(params);
         if (deviceRes.jobId) {
           await pollJob(deviceRes.jobId, "Device");
         }
-        setProgress(60);
 
-        setLoadingStatus("Analyzing Demographics data...");
+        setLoadingStatus("Analyzing Demographics...");
         const ageRes = await createReportsDataAge(params);
         if (ageRes.jobId) {
           await pollJob(ageRes.jobId, "Demographics");
         }
-        setProgress(80);
 
-        setLoadingStatus("Mapping Geographic performance...");
+        setLoadingStatus("Mapping City...");
         const cityRes = await createReportsDataCity(params);
         if (cityRes.jobId) {
           await pollJob(cityRes.jobId, "City");
         }
-        setProgress(95);
       }
 
-      setLoadingStatus("Refreshing campaign list...");
+      setLoadingStatus("Refreshing...");
       const all = await getAudience();
       setCampaigns(all?.data || []);
-      setProgress(100);
-      setTimeout(() => closeModal(), 500);
+      closeModal();
     } catch (err) {
       console.error("Error saving campaign:", err);
       closeModal();
     } finally {
-      setTimeout(() => setLoading(false), 800);
+      setLoading(false);
+      setLoadingStatus("");
     }
   };
 
@@ -311,10 +265,6 @@ const Campaign = () => {
       setLoading(false);
     }
   };
-
-  if (loading) {
-    return <CampaignLoader progress={progress} status={loadingStatus} />;
-  }
 
   return (
     <div className="campaign-container">
@@ -387,7 +337,7 @@ const Campaign = () => {
               onClick={openAddModal}
               className="campaign-primary-btn"
               type="button"
-              style={{ padding: "6px 14px", fontSize: "0.78rem" }}
+              style={{ padding: "6px 14px", fontSize: "var(--font-size-sm)" }}
             >
               <Plus size={14} />
               <span>Add</span>
@@ -642,8 +592,8 @@ const Campaign = () => {
                     <label
                       htmlFor="campaign-active-modal"
                       style={{
-                        fontSize: "0.76rem",
-                        fontWeight: "600",
+                        fontSize: "var(--font-size-sm)",
+                        fontWeight: 500,
                         color: campaignData?.active !== false ? "#16a34a" : "#7a7169",
                         cursor: "pointer",
                         margin: 0,
@@ -662,6 +612,7 @@ const Campaign = () => {
                   type="button"
                   className="campaign-modal-cancel-btn"
                   onClick={closeModal}
+                  disabled={loading}
                 >
                   Cancel
                 </button>
@@ -669,6 +620,7 @@ const Campaign = () => {
                   type="submit"
                   className="campaign-primary-btn"
                   disabled={
+                    loading ||
                     !(
                       campaignData?.reportName?.trim() &&
                       campaignData?.advertiserId?.trim() &&
@@ -678,7 +630,11 @@ const Campaign = () => {
                     )
                   }
                 >
-                  {editingIndex !== null ? "Update Campaign" : "Create Campaign"}
+                  {loading
+                    ? loadingStatus || "Saving..."
+                    : editingIndex !== null
+                      ? "Update Campaign"
+                      : "Create Campaign"}
                 </button>
               </div>
             </form>
@@ -720,8 +676,8 @@ const Campaign = () => {
                     color: "#85242b",
                     padding: "8px 12px",
                     borderRadius: "6px",
-                    fontSize: "0.76rem",
-                    fontWeight: "600",
+                    fontSize: "var(--font-size-base)",
+                    fontWeight: 500,
                     marginBottom: "14px",
                     display: "flex",
                     alignItems: "center",
@@ -756,16 +712,19 @@ const Campaign = () => {
                       borderRadius: "6px",
                       padding: "2px 4px",
                       minHeight: "36px",
-                      fontSize: "0.76rem",
+                      fontFamily: "var(--font-primary)",
+                      fontSize: "var(--font-size-base)",
                     }),
                     singleValue: (base) => ({
                       ...base,
                       color: "#1d1d1d",
-                      fontWeight: "500",
+                      fontWeight: "400",
+                      fontSize: "var(--font-size-base)",
                     }),
                     input: (base) => ({
                       ...base,
                       color: "#1d1d1d",
+                      fontSize: "var(--font-size-base)",
                     }),
                     menuPortal: (base) => ({
                       ...base,
@@ -787,8 +746,9 @@ const Campaign = () => {
                           ? "#fafaf7"
                           : "#ffffff",
                       color: state.isSelected ? "#2563eb" : "#1d1d1d",
-                      fontSize: "0.76rem",
-                      fontWeight: state.isSelected ? "600" : "400",
+                      fontFamily: "var(--font-primary)",
+                      fontSize: "var(--font-size-base)",
+                      fontWeight: state.isSelected ? "500" : "400",
                       padding: "8px 12px",
                       cursor: "pointer",
                     }),
@@ -802,6 +762,7 @@ const Campaign = () => {
                 type="button"
                 className="campaign-modal-cancel-btn"
                 onClick={() => setShowEmailModal(false)}
+                disabled={loading}
               >
                 Cancel
               </button>
@@ -809,9 +770,9 @@ const Campaign = () => {
                 type="button"
                 className="campaign-primary-btn"
                 onClick={handleAddUser}
-                disabled={!email}
+                disabled={loading || !email}
               >
-                Assign User
+                {loading ? "Assigning..." : "Assign User"}
               </button>
             </div>
           </div>

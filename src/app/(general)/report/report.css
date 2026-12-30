@@ -49,10 +49,11 @@ html {
 }
 
 .report-masthead-kicker {
-  font-family: "DM Mono", monospace;
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   text-transform: uppercase;
   color: #7a7169;
   margin-bottom: 8px;
@@ -71,23 +72,24 @@ html {
 }
 
 .report-masthead-title {
-  font-family: "Newsreader", "Cormorant Garamond", Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
   color: #1d1d1d;
-  letter-spacing: -0.018em;
-  line-height: 1.15;
+  letter-spacing: var(--letter-spacing-heading);
+  line-height: var(--line-height-heading);
   margin: 0 0 4px 0;
 }
 
 .report-masthead-desc {
-  font-family: "Newsreader", Georgia, serif;
-  font-size: 0.76rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
   color: #7a7169;
-  font-style: italic;
+  font-style: normal;
   margin: 0;
   max-width: 720px;
-  line-height: 1.45;
+  line-height: var(--line-height-body);
 }
 
 .report-masthead-actions {
@@ -102,9 +104,10 @@ html {
   gap: 6px;
   padding: 6px 13px;
   border-radius: 5px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.70rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   background-color: #0c45c2;
@@ -142,14 +145,17 @@ html {
   border-radius: 4px;
   background-color: #f5f5ee;
   border: 1px solid #eee1d4;
-  font-size: 0.68rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-compact);
   color: #5c5550;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .report-meta-chip.campaign {
-  font-family: "DM Mono", monospace;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-mono);
   color: #641319;
   background-color: #faf5f3;
   border-color: #ebdcd6;
@@ -183,10 +189,11 @@ html {
 }
 
 .quick-jump-label {
-  font-family: "DM Mono", monospace;
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   color: #7a7169;
   text-transform: uppercase;
   margin-right: 6px;
@@ -198,9 +205,10 @@ html {
   gap: 6px;
   padding: 5px 11px;
   border-radius: 4px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.70rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
   color: #5c5550;
   text-decoration: none;
   background-color: #fafaf7;
@@ -222,9 +230,10 @@ html {
 }
 
 .quick-jump-num {
-  font-family: "DM Mono", monospace;
-  font-size: 0.64rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-mono);
   color: #0c45c2;
   background-color: #f5f5ee;
   border: 1px solid #eee1d4;
@@ -270,9 +279,10 @@ html {
   gap: 7px;
   padding: 0 16px;
   height: 36px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
   border-radius: 6px;
   cursor: pointer;
   background-color: #2563eb;
@@ -305,23 +315,24 @@ html {
 }
 
 .report-section-heading h2 {
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 0.95rem !important;
-  font-weight: 700 !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-2xl) !important;
+  font-weight: var(--font-weight-bold) !important;
   color: #1d1d1d !important;
   margin: 0 !important;
-  letter-spacing: -0.01em !important;
-  line-height: 1.3 !important;
+  letter-spacing: var(--letter-spacing-heading) !important;
+  line-height: var(--line-height-heading) !important;
 }
 
 .report-section-caption {
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 0.74rem !important;
-  font-weight: 400 !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-base) !important;
+  font-weight: var(--font-weight-regular) !important;
+  line-height: var(--line-height-body) !important;
   color: #7a7169 !important;
   display: block !important;
   margin-top: 3px !important;
-  letter-spacing: -0.005em !important;
+  letter-spacing: normal !important;
 }
 
 @media (max-width: 900px) {
@@ -334,11 +345,11 @@ html {
   }
 
   .report-masthead-title {
-    font-size: 1.15rem;
+    font-size: var(--font-size-2xl);
   }
 
   .report-section-heading h2 {
-    font-size: 0.95rem !important;
+    font-size: var(--font-size-2xl) !important;
   }
 }
 
@@ -404,13 +415,13 @@ html {
 .report-dossier-wrapper .realtime-card-title,
 .report-dossier-wrapper .device-analytics-title,
 .report-dossier-wrapper .table-header h3 {
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-lg) !important;
+  font-weight: var(--font-weight-semibold) !important;
   color: #1d1d1d !important;
   margin: 0 !important;
-  line-height: 1.25 !important;
-  letter-spacing: -0.01em !important;
+  line-height: var(--line-height-section) !important;
+  letter-spacing: var(--letter-spacing-section) !important;
 }
 
 .report-dossier-wrapper .table-card-subtitle,
@@ -419,12 +430,12 @@ html {
 .report-dossier-wrapper .realtime-card-subtitle,
 .report-dossier-wrapper .realtime-subtitle {
   display: block !important;
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 0.72rem !important;
-  font-weight: 400 !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-sm) !important;
+  font-weight: var(--font-weight-regular) !important;
   color: #7a7169 !important;
   margin: 2px 0 0 0 !important;
-  line-height: 1.4 !important;
+  line-height: var(--line-height-body) !important;
   letter-spacing: normal !important;
 }
 
@@ -438,8 +449,9 @@ html {
   background-color: #eff6ff !important;
   color: #2563eb !important;
   border: 1px solid #dbeafe !important;
-  font-family: "DM Mono", monospace !important;
-  font-size: 0.68rem !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.01em !important;
+  font-family: var(--font-mono) !important;
+  font-size: var(--font-size-xs) !important;
+  font-weight: var(--font-weight-medium) !important;
+  line-height: var(--line-height-compact) !important;
+  letter-spacing: var(--letter-spacing-mono) !important;
 }

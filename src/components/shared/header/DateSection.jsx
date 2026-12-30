@@ -270,7 +270,7 @@ function DateSection() {
             background: colors.background,
             boxShadow: colors.shadow,
             zIndex: 1050,
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            fontFamily: "var(--font-primary)",
           }}
           onClick={(e) => e.stopPropagation()}
         >
@@ -297,11 +297,11 @@ function DateSection() {
                 <small
                   style={{
                     color: colors.secondaryText,
-                    letterSpacing: "0.06em",
-                    fontSize: "10.5px",
-                    fontWeight: 700,
+                    letterSpacing: "var(--letter-spacing-mono)",
+                    fontSize: "var(--font-size-xs)",
+                    fontWeight: 600,
                     textTransform: "uppercase",
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
+                    fontFamily: "var(--font-mono)",
                   }}
                 >
                   Quick Selection
@@ -347,13 +347,14 @@ function DateSection() {
                   >
                     <div
                       style={{
-                        fontSize: "13px",
-                        fontWeight: 600,
+                        fontSize: "var(--font-size-base)",
+                        fontWeight: 500,
+                        lineHeight: 1.4,
                         color:
                           selectedRange === range.value && !isCustom
                             ? "#0C45C2"
                             : colors.text,
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        fontFamily: "var(--font-primary)",
                       }}
                     >
                       {range.label}
@@ -362,13 +363,14 @@ function DateSection() {
                     <div
                       style={{
                         marginTop: "1px",
-                        fontSize: "11.5px",
+                        fontSize: "var(--font-size-sm)",
+                        lineHeight: 1.4,
                         color:
                           selectedRange === range.value && !isCustom
                             ? "#2563EB"
                             : colors.secondaryText,
-                        fontWeight: 500,
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        fontWeight: 400,
+                        fontFamily: "var(--font-primary)",
                       }}
                     >
                       {range.description}
@@ -394,11 +396,11 @@ function DateSection() {
                 <small
                   style={{
                     color: colors.secondaryText,
-                    letterSpacing: "0.06em",
-                    fontSize: "10.5px",
-                    fontWeight: 700,
+                    letterSpacing: "var(--letter-spacing-mono)",
+                    fontSize: "var(--font-size-xs)",
+                    fontWeight: 600,
                     textTransform: "uppercase",
-                    fontFamily: "'Plus Jakarta Sans', sans-serif",
+                    fontFamily: "var(--font-mono)",
                   }}
                 >
                   Custom Range
@@ -410,16 +412,16 @@ function DateSection() {
                 <div className="mb-3">
                   <label
                     style={{
-                      fontSize: "10.5px",
-                      fontWeight: 700,
-                      letterSpacing: "0.05em",
+                      fontSize: "var(--font-size-sm)",
+                      fontWeight: 500,
+                      letterSpacing: "normal",
                       color: colors.secondaryText,
                       display: "block",
                       marginBottom: "6px",
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontFamily: "var(--font-primary)",
                     }}
                   >
-                    START DATE
+                    Start Date
                   </label>
 
                   <input
@@ -431,11 +433,12 @@ function DateSection() {
                       background: colors.secondaryBackground,
                       color: colors.text,
                       padding: "8px 12px",
-                      fontSize: "12.5px",
-                      fontWeight: 500,
+                      fontSize: "var(--font-size-base)",
+                      fontWeight: 400,
+                      lineHeight: 1.4,
                       height: "36px",
                       boxShadow: "none",
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontFamily: "var(--font-primary)",
                     }}
                     value={customStartDate}
                     onChange={(e) => {
@@ -449,16 +452,16 @@ function DateSection() {
                 <div className="mb-3">
                   <label
                     style={{
-                      fontSize: "10.5px",
-                      fontWeight: 700,
-                      letterSpacing: "0.05em",
+                      fontSize: "var(--font-size-sm)",
+                      fontWeight: 500,
+                      letterSpacing: "normal",
                       color: colors.secondaryText,
                       display: "block",
                       marginBottom: "6px",
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontFamily: "var(--font-primary)",
                     }}
                   >
-                    END DATE
+                    End Date
                   </label>
 
                   <input
@@ -470,11 +473,12 @@ function DateSection() {
                       background: colors.secondaryBackground,
                       color: colors.text,
                       padding: "8px 12px",
-                      fontSize: "12.5px",
-                      fontWeight: 500,
+                      fontSize: "var(--font-size-base)",
+                      fontWeight: 400,
+                      lineHeight: 1.4,
                       height: "36px",
                       boxShadow: "none",
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontFamily: "var(--font-primary)",
                     }}
                     value={customEndDate}
                     onChange={(e) => {
@@ -507,10 +511,10 @@ function DateSection() {
                     <small
                       style={{
                         color: "#0C45C2",
-                        fontWeight: 700,
-                        fontSize: "10px",
-                        letterSpacing: "0.05em",
-                        fontFamily: "'Plus Jakarta Sans', sans-serif",
+                        fontWeight: 600,
+                        fontSize: "var(--font-size-xs)",
+                        letterSpacing: "var(--letter-spacing-mono)",
+                        fontFamily: "var(--font-mono)",
                       }}
                     >
                       ACTIVE SELECTION
@@ -520,9 +524,10 @@ function DateSection() {
                   <div
                     style={{
                       color: colors.text,
-                      fontSize: "12.5px",
-                      fontWeight: 600,
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontSize: "var(--font-size-base)",
+                      fontWeight: 500,
+                      lineHeight: 1.4,
+                      fontFamily: "var(--font-primary)",
                     }}
                   >
                     {isCustom
@@ -545,11 +550,12 @@ function DateSection() {
                       padding: "0 12px",
                       color: "#ffffff",
                       fontWeight: 600,
-                      fontSize: "12.5px",
+                      fontSize: "var(--font-size-sm)",
+                      lineHeight: 1.4,
                       border: "1px solid #2563eb",
                       background: "#2563eb",
                       boxShadow: "0 2px 6px rgba(37, 99, 235, 0.25)",
-                      fontFamily: "'Plus Jakarta Sans', sans-serif",
+                      fontFamily: "var(--font-primary)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",

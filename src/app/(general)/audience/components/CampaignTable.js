@@ -212,7 +212,7 @@ function CampaignTable({ selectedAudience, campaignData, onBack }) {
 
                     {/* Published Date */}
                     <td className="audience-td">
-                      <span style={{ fontFamily: '"DM Mono", monospace', fontSize: "0.75rem", color: "#7a7169" }}>
+                      <span style={{ fontFamily: "var(--font-primary)", fontSize: "var(--font-size-sm)", fontWeight: 400, color: "#7a7169" }}>
                         {v.publishedAt ? v.publishedAt.split("T")[0] : "-"}
                       </span>
                     </td>

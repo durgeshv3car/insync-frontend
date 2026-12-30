@@ -84,8 +84,8 @@ export const visitorChartOption = (dailyReportsData = []) => {
         rotate: -45,
         rotateAlways: false,
         style: {
-          fontFamily: "Inter, sans-serif",
-          fontSize: "10px",
+          fontFamily: "Space Grotesk, system-ui, sans-serif",
+          fontSize: "12px",
           fontWeight: 500,
           colors: "#5c5550",
         },
@@ -104,8 +104,8 @@ export const visitorChartOption = (dailyReportsData = []) => {
           },
           style: {
             colors: [impressionsColor],
-            fontFamily: "Inter, sans-serif",
-            fontSize: "11px",
+            fontFamily: "Space Grotesk, system-ui, sans-serif",
+            fontSize: "12px",
             fontWeight: 500,
           },
         },
@@ -119,8 +119,8 @@ export const visitorChartOption = (dailyReportsData = []) => {
             typeof val === "number" ? val.toFixed(1) + "%" : val + "%",
           style: {
             colors: [vcrColor],
-            fontFamily: "Inter, sans-serif",
-            fontSize: "11px",
+            fontFamily: "Space Grotesk, system-ui, sans-serif",
+            fontSize: "12px",
             fontWeight: 500,
           },
         },

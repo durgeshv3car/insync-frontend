@@ -24,21 +24,23 @@
 }
 
 .yt-section-heading h2 {
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 0.95rem !important;
-  font-weight: 700 !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-2xl) !important;
+  font-weight: var(--font-weight-bold) !important;
+  line-height: var(--line-height-heading) !important;
   color: #1d1d1d !important;
   margin: 0 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: var(--letter-spacing-heading) !important;
 }
 
 .yt-section-caption {
-  font-size: 0.74rem !important;
+  font-size: var(--font-size-base) !important;
+  line-height: var(--line-height-body) !important;
   color: #7a7169 !important;
-  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-family: var(--font-primary) !important;
   margin-top: 3px !important;
   display: block !important;
-  font-weight: 400 !important;
+  font-weight: var(--font-weight-regular) !important;
 }
 
 .yt-header-actions {
@@ -56,9 +58,11 @@
   border-radius: 5px;
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   color: #1d1d1d;
   box-shadow: 0 1px 2px rgba(50, 48, 47, 0.03);
 }
@@ -80,9 +84,10 @@
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
   color: #5c5550;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
@@ -138,11 +143,12 @@
 }
 
 .yt-section-label {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-section);
   color: #1d1d1d;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--letter-spacing-section);
   text-transform: none;
 }
 
@@ -239,12 +245,13 @@
 }
 
 .yt-filter-label {
-  font-family: "DM Mono", monospace;
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
   color: #7a7169;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing-mono);
   margin: 0;
   flex: 1;
   white-space: nowrap;
@@ -268,9 +275,10 @@
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
   border-radius: 6px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.76rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-control);
   color: #1d1d1d;
   outline: none;
   transition: all 0.15s ease;
@@ -284,7 +292,7 @@
 
 .yt-compact-input::placeholder {
   color: #a89f94;
-  font-size: 0.74rem;
+  font-size: var(--font-size-sm);
 }
 
 .yt-compact-select {
@@ -327,8 +335,10 @@
 
 .yt-history-item {
   padding: 6px 10px;
-  font-size: 0.74rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-control);
   cursor: pointer;
   color: #1d1d1d;
   transition: background-color 0.12s ease, color 0.12s ease;
@@ -365,9 +375,11 @@
 .yt-chip-btn {
   padding: 3px 9px;
   border-radius: 5px;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   cursor: pointer;
   white-space: nowrap;
   border: 1px solid #eee1d4;
@@ -433,16 +445,16 @@
 }
 
 .yt-count-text {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.70rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
   color: #6a6259;
-  letter-spacing: 0.02em;
+  letter-spacing: normal;
 }
 
 .yt-count-num {
-  font-family: "DM Mono", monospace;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-medium);
   color: #1d1d1d;
   font-variant-numeric: tabular-nums;
 }
@@ -460,10 +472,11 @@
   gap: 5px;
   padding: 5px 12px;
   border-radius: 6px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.70rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
+  letter-spacing: normal;
   cursor: pointer;
   transition: all 0.15s ease;
   box-shadow: none;
@@ -560,12 +573,13 @@
 
 .yt-th {
   padding: 10px 12px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-compact);
   color: #6a6259;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing-table-th);
   text-align: left;
   vertical-align: middle;
   border-bottom: 1px solid #eee1d4;
@@ -612,7 +626,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.78rem;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-table);
   color: #1d1d1d;
 }
 
@@ -654,11 +669,11 @@
 }
 
 .yt-video-title {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
   color: #1d1d1d;
-  line-height: 1.3;
+  line-height: var(--line-height-table);
   margin-bottom: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -666,9 +681,10 @@
 }
 
 .yt-video-link {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.70rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
   color: #2563eb;
   text-decoration: none;
   display: inline-flex;
@@ -702,8 +718,8 @@
   border: 1px solid #eee1d4;
   flex-shrink: 0;
   color: #ffffff;
-  font-weight: 700;
-  font-size: 0.65rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
 }
 
 .yt-channel-avatar img {
@@ -713,9 +729,10 @@
 }
 
 .yt-channel-name {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.76rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-table);
   color: #1d1d1d;
   white-space: nowrap;
   overflow: hidden;
@@ -729,9 +746,11 @@
   align-items: center;
   padding: 2px 7px;
   border-radius: 4px;
-  font-family: "DM Mono", monospace;
-  font-size: 0.66rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   background-color: #faf5f3;
   border: 1px solid #ebdcd6;
   color: #641319;
@@ -761,9 +780,10 @@
 .yt-td:nth-child(8) .yt-metric-icon { color: #86a86c; }
 
 .yt-metric-val {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.76rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-table);
   color: #1d1d1d;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -773,9 +793,10 @@
 
 /* Published Date */
 .yt-published-date {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.74rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-table);
   color: #5c5550;
   white-space: nowrap;
   overflow: hidden;
@@ -802,9 +823,9 @@
   background-color: #ffffff !important;
   border: 1px solid #eee1d4 !important;
   color: #5c5550 !important;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem !important;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm) !important;
+  font-weight: var(--font-weight-medium);
   border-radius: 4px !important;
   padding: 3px 8px !important;
   transition: all 0.15s ease;
@@ -867,9 +888,11 @@
 }
 
 .yt-basket-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-weight: 700;
-  font-size: 0.88rem;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-section);
+  letter-spacing: var(--letter-spacing-section);
   color: #1d1d1d;
   display: flex;
   align-items: center;
@@ -877,7 +900,7 @@
 }
 
 .yt-basket-subtitle {
-  font-size: 0.70rem;
+  font-size: var(--font-size-sm);
   color: #7a7169;
   margin-top: 2px;
 }
@@ -885,7 +908,7 @@
 .yt-basket-close-btn {
   background: none;
   border: none;
-  font-size: 1.1rem;
+  font-size: var(--font-size-lg);
   cursor: pointer;
   color: #7a7169;
   line-height: 1;
@@ -932,9 +955,10 @@
 }
 
 .yt-basket-item-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-table);
   color: #1d1d1d;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -942,7 +966,7 @@
 }
 
 .yt-basket-item-sub {
-  font-size: 0.68rem;
+  font-size: var(--font-size-sm);
   color: #7a7169;
   margin-top: 2px;
 }

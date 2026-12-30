@@ -7,11 +7,13 @@
 }
 
 .device-section-title {
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-section);
   color: var(--text-primary);
   margin-bottom: 14px;
-  letter-spacing: -0.2px;
+  letter-spacing: var(--letter-spacing-section);
 }
 
 /* =========================================================
@@ -43,24 +45,25 @@
 }
 
 .device-analytics-title {
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-lg) !important;
+  font-weight: var(--font-weight-semibold) !important;
   color: #1d1d1d !important;
   margin: 0;
-  line-height: 1.25 !important;
-  letter-spacing: -0.01em !important;
+  line-height: var(--line-height-section) !important;
+  letter-spacing: var(--letter-spacing-section) !important;
 }
 
 .device-analytics-total {
-  font-size: 0.72rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
   color: #5c5550;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .device-analytics-total strong {
   color: #1d1d1d;
-  font-weight: 700;
+  font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -121,15 +124,17 @@
 }
 
 .dai-name {
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
   color: #1d1d1d;
   min-width: 80px;
 }
 
 .dai-count {
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
   color: #1d1d1d;
   font-variant-numeric: tabular-nums;
   margin-left: 6px;
@@ -141,8 +146,9 @@
 }
 
 .dai-pct {
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   color: #7a7169;
   font-variant-numeric: tabular-nums;
 }
@@ -242,13 +248,13 @@
 .device-table-card .table-header h3,
 .gender-card .table-header h3,
 .table-card-title {
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-lg) !important;
+  font-weight: var(--font-weight-semibold) !important;
   color: #1d1d1d !important;
   margin: 0;
-  line-height: 1.25 !important;
-  letter-spacing: -0.01em !important;
+  line-height: var(--line-height-section) !important;
+  letter-spacing: var(--letter-spacing-section) !important;
 }
 
 .table-header-left {
@@ -272,12 +278,12 @@
 
 .table-card-subtitle {
   display: block;
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 0.72rem !important;
-  font-weight: 400 !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-sm) !important;
+  font-weight: var(--font-weight-regular) !important;
   color: #7a7169 !important;
   margin: 2px 0 0 0;
-  line-height: 1.4 !important;
+  line-height: var(--line-height-body) !important;
   letter-spacing: normal !important;
 }
 
@@ -289,10 +295,11 @@
   background-color: #eff6ff;
   color: #2563eb;
   border: 1px solid #dbeafe;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
 }
 
 .device-table-card .table-responsive-wrapper {
@@ -312,9 +319,11 @@
   background-color: #faf8f5 !important;
   color: #6a6259 !important;
   padding: 10px 14px !important;
-  font-size: 0.70rem !important;
-  letter-spacing: 0.05em !important;
-  font-weight: 700 !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-xs) !important;
+  letter-spacing: var(--letter-spacing-table-th) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  line-height: var(--line-height-compact) !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
   border-bottom: 1px solid #eee1d4 !important;
@@ -326,7 +335,10 @@
 
 .device-summary-table tbody td {
   padding: 11px 14px !important;
-  font-size: 0.80rem !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-base) !important;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-table);
   color: #1d1d1d !important;
   border-bottom: 1px solid #f3ece3 !important;
   white-space: nowrap !important;
@@ -340,8 +352,8 @@
 .device-summary-table tfoot .totals-row td {
   background: #f6efe6 !important;
   padding: 11px 14px !important;
-  font-size: 0.80rem !important;
-  font-weight: 700 !important;
+  font-size: var(--font-size-base) !important;
+  font-weight: var(--font-weight-semibold) !important;
   color: #1d1d1d !important;
   white-space: nowrap !important;
   border-top: 2px solid #e2d5c5 !important;
@@ -458,8 +470,10 @@
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
-  font-size: 0.70rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
   border-radius: 4px;
   border: none;
   background: transparent;
@@ -532,8 +546,9 @@
 }
 
 .gender-bar-label {
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
   color: #1d1d1d;
 }
 
@@ -572,15 +587,17 @@
 }
 
 .gender-bar-value {
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
   color: #1d1d1d;
   font-variant-numeric: tabular-nums;
 }
 
 .gender-bar-pct {
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   color: #7a7169;
   font-variant-numeric: tabular-nums;
   min-width: 40px;
@@ -594,7 +611,8 @@
   align-items: center;
   padding-top: 12px;
   border-top: 1px solid #eee1d4;
-  font-size: 0.76rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
 }
 
 .gender-total-label {

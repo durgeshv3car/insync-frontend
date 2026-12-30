@@ -1,6 +1,7 @@
 "use client";
 
 import LoginForm from '@/components/authentication/LoginForm';
+import Loading from '@/components/shared/Loading';
 import Image from 'next/image';
 import React, { useEffect } from 'react';
 import { useSession } from 'next-auth/react';
@@ -18,7 +19,7 @@ const Page = () => {
   }, [status, session, router]);
 
   if (status === "loading") {
-    return <div>Loading...</div>;
+    return <Loading title="Loading Sign In" subtitle="Checking your session" />;
   }
 
   return (

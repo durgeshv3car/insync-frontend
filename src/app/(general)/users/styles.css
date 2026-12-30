@@ -28,18 +28,21 @@
 }
 
 .users-section-heading h2 {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
   color: #1d1d1d;
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--letter-spacing-heading);
 }
 
 .users-section-caption {
-  font-size: 0.74rem;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
   color: #7a7169;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
   margin-top: 2px;
   display: block;
 }
@@ -53,9 +56,11 @@
   border-radius: 6px;
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   color: #6a6259;
   box-shadow: none;
 }
@@ -111,9 +116,11 @@
 }
 
 .users-toolbar-label {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-section);
+  letter-spacing: var(--letter-spacing-section);
   color: #1d1d1d;
   margin: 0;
 }
@@ -140,14 +147,17 @@
   border: none;
   background: transparent;
   outline: none;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.76rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-control);
   color: #1d1d1d;
   width: 100%;
 }
 
 .users-search-box input::placeholder {
   color: #a3998f;
+  font-size: var(--font-size-sm);
 }
 
 /* Responsive Table */
@@ -182,10 +192,11 @@
 
 .users-th {
   padding: 10px 14px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-table-th);
   text-transform: uppercase;
   color: #6a6259;
   border-bottom: 1px solid #eee1d4;
@@ -209,7 +220,8 @@
   vertical-align: middle;
   border-bottom: 1px solid #f3ece3;
   color: #1d1d1d;
-  font-size: 0.78rem;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-table);
 }
 
 /* User Identity Cell */
@@ -229,31 +241,33 @@
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
   flex-shrink: 0;
 }
 
 .user-id-code {
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
   color: #7a7169;
   background: #fafaf7;
   border: 1px solid #eee1d4;
   padding: 2px 7px;
   border-radius: 4px;
   display: inline-block;
-  letter-spacing: 0.02em;
+  letter-spacing: var(--letter-spacing-mono);
 }
 
 .user-email-text {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-medium);
   color: #1d1d1d;
-  font-size: 0.78rem;
-  letter-spacing: -0.01em;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-table);
+  letter-spacing: normal;
 }
 
 /* Role Badges */
@@ -264,10 +278,11 @@
   gap: 5px;
   padding: 2px 8px;
   border-radius: 4px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: normal;
   white-space: nowrap;
 }
 
@@ -320,18 +335,18 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  padding: 5px 10px;
   border-radius: 5px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: normal;
   cursor: pointer;
   transition: all 0.15s ease;
   border: 1px solid #eee1d4;
   background-color: #fafaf7;
   color: #1d1d1d;
-  line-height: 1;
+  line-height: var(--line-height-control);
 }
 
 .user-action-btn span {
@@ -412,14 +427,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.70rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
   color: #7a7169;
 }
 
 .users-table-footer strong {
   color: #1d1d1d;
-  font-family: "DM Mono", monospace;
+  font-family: var(--font-mono);
 }
 
 /* Empty State */
@@ -443,15 +459,17 @@
 }
 
 .users-empty-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-section);
   color: #1d1d1d;
   margin: 0 0 4px 0;
 }
 
 .users-empty-caption {
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
   color: #7a7169;
   margin: 0;
 }
@@ -479,9 +497,11 @@
 }
 
 .users-modal-title {
-  font-family: "Plus Jakarta Sans", sans-serif !important;
-  font-size: 0.88rem !important;
-  font-weight: 700 !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--font-size-2xl) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  line-height: var(--line-height-heading) !important;
+  letter-spacing: var(--letter-spacing-heading) !important;
   color: #1d1d1d !important;
   margin: 0 !important;
   display: flex;
@@ -515,12 +535,13 @@
 }
 
 .users-panel-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #7a7169;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-section);
+  text-transform: none;
+  letter-spacing: var(--letter-spacing-section);
+  color: #1d1d1d;
   margin-bottom: 8px;
 }
 
@@ -529,10 +550,11 @@
 }
 
 .users-form-label {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.70rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
+  letter-spacing: normal;
   color: #5c5550;
   margin-bottom: 4px;
   display: block;
@@ -545,8 +567,10 @@
   border: 1px solid #eee1d4;
   border-radius: 5px;
   padding: 0 10px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.76rem;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-control);
   color: #1d1d1d;
   outline: none;
   transition: all 0.15s ease;
@@ -575,10 +599,11 @@
   gap: 5px;
   padding: 6px 14px;
   border-radius: 5px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
+  letter-spacing: normal;
   border: none;
   background: #2563eb;
   color: #ffffff;
@@ -604,9 +629,10 @@
   gap: 5px;
   padding: 6px 14px;
   border-radius: 5px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
   border: 1px solid #eee1d4;
   background-color: #ffffff;
   color: #5c5550;

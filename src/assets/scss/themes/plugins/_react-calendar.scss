@@ -5,7 +5,7 @@
     .react-calendar {
         width: auto;
         border: none;
-        font-family: Inter, sans-serif;
+        font-family: $font-plus-jakarta;
         background-color: transparent;
 
         &__viewContainer {
@@ -279,7 +279,7 @@
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
-            font-family: Inter, sans-serif;
+            font-family: $font-plus-jakarta;
             padding: 5px 0;
         }
 

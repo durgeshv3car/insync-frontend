@@ -15,9 +15,10 @@ import {
   RotateCcw,
   TrendingUp,
 } from "lucide-react";
-import { getYouTubeResults } from "@/services/youtube";
+import { getYouTubeResults, updateLatestQuery } from "@/services/youtube";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import OrbitalLoader from "@/components/shared/OrbitalLoader";
 
 const REGION_OPTIONS = [
   { code: "IN", name: "India", flag: "🇮🇳" },
@@ -41,91 +42,7 @@ const REGION_OPTIONS = [
   { code: "all", name: "Worldwide (All)", flag: "🌐" },
 ];
 
-const AILoader = ({ realProgress }) => {
-  const [progress, setProgress] = useState(0);
-  const [statusIndex, setStatusIndex] = useState(0);
-
-  const statuses = [
-    "Initializing AI engine",
-    "Analyzing search patterns",
-    "Fetching viral keywords",
-    "Filtering high-potential videos",
-    "Optimizing data presentation",
-    "Finalizing results",
-  ];
-
-  useEffect(() => {
-    const statusInterval = setInterval(() => {
-      setStatusIndex((prev) => (prev + 1) % statuses.length);
-    }, 3000);
-
-    // Strictly follow real data
-    if (realProgress) {
-      const calculatedPercent =
-        realProgress.total > 0
-          ? Math.floor((realProgress.processed / realProgress.total) * 100)
-          : 0;
-
-      // Starting from 3% just to show active state, then follow data
-      const finalPercent = realProgress.processed === 0 ? 3 : calculatedPercent;
-      setProgress(finalPercent);
-    }
-
-    return () => {
-      clearInterval(statusInterval);
-    };
-  }, [realProgress]);
-
-  return (
-    <div className="ai-loader-wrapper">
-      <div className="ai-loader-card">
-        {/* Animated AI Brain Icon */}
-        <div className="ai-loader-icon-wrap">
-          <div className="ai-loader-pulse">
-            <Search color="#2563eb" size={18} />
-          </div>
-        </div>
-
-        <h4 className="ai-loader-title">
-          AI Search in Progress
-        </h4>
-        <p className="ai-loader-status">
-          {statuses[statusIndex]}
-        </p>
-
-        {realProgress && (
-          <div className="ai-loader-counter-box">
-            <span className="ai-loader-counter-badge">
-              {realProgress.processed} / {realProgress.total}
-            </span>
-            <div className="ai-loader-counter-label">
-              Videos Processed
-            </div>
-          </div>
-        )}
-
-        {/* Progress Bar Container */}
-        <div className="ai-loader-track">
-          {/* Progress Bar Fill */}
-          <div
-            className="ai-loader-fill"
-            style={{ width: `${progress}%` }}
-          >
-            {/* Shimmer effect */}
-            <div className="ai-loader-shimmer" />
-          </div>
-        </div>
-
-        <div className="ai-loader-meta">
-          <span>{Math.round(progress)}% Complete</span>
-          <span>Please wait...</span>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
+const YouTubeTableKeywordCampaign = () => {
   const router = useRouter();
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -250,37 +167,13 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
         setAllSuggestions([]);
         setUnfilteredDbCount(0);
 
-        // Directly redirect to YouTube Data page with priority IDs on top
-        const processedIds = videoList
-          .map((v) => v._id || v.videoId)
-          .filter(Boolean)
-          .join(",");
+        const targetQuery = (effectiveOriginalQuery || currentQuery || "").trim();
+        const uid = filters.userId || session?.user?.id;
+        if (uid && targetQuery) {
+          await updateLatestQuery(uid, targetQuery);
+        }
 
-        const targetQueryForRedirect = effectiveOriginalQuery || currentQuery;
-
-        const queryParams = new URLSearchParams();
-        if (targetQueryForRedirect)
-          queryParams.set("query", targetQueryForRedirect);
-        if (
-          activeFilters.regionCode &&
-          activeFilters.regionCode !== "none" &&
-          activeFilters.regionCode !== "all"
-        )
-          queryParams.set("regionCode", activeFilters.regionCode);
-        if (activeFilters.sortBy)
-          queryParams.set("sortBy", activeFilters.sortBy);
-        if (activeFilters.dateRange && activeFilters.dateRange !== "none")
-          queryParams.set("dateRange", activeFilters.dateRange);
-        if (activeFilters.minViews && Number(activeFilters.minViews) > 0)
-          queryParams.set("minViews", activeFilters.minViews);
-        if (
-          activeFilters.minSubscribers &&
-          Number(activeFilters.minSubscribers) > 0
-        )
-          queryParams.set("minSubscribers", activeFilters.minSubscribers);
-        if (processedIds) queryParams.set("priorityIds", processedIds);
-
-        router.push(`/youtube-data?${queryParams.toString()}`);
+        router.push("/youtube-data");
         return;
       } else {
         // Zero videos found -> Stay on keyword search page and show suggestions
@@ -298,10 +191,13 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
     setLoading(false);
   };
 
-  const handleViewUnfilteredData = () => {
-    const targetQuery = originalQuery || filters.query;
-    if (!targetQuery) return;
-    router.push(`/youtube-data?query=${encodeURIComponent(targetQuery)}`);
+  const handleViewUnfilteredData = async () => {
+    const targetQuery = (originalQuery || filters.query || "").trim();
+    const uid = filters.userId || session?.user?.id;
+    if (uid && targetQuery) {
+      await updateLatestQuery(uid, targetQuery);
+    }
+    router.push("/youtube-data");
   };
 
   const handleSuggestedQueryClick = (suggestedTerm) => {
@@ -334,7 +230,12 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
   };
 
   if (loading) {
-    return <AILoader realProgress={jobProgress} />;
+    return (
+      <OrbitalLoader
+        title="Searching YouTube Videos"
+        realProgress={jobProgress}
+      />
+    );
   }
 
   return (
@@ -342,7 +243,7 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
       <div>
         {/* Discovery Filter Card */}
         <div className="discovery-card">
-          {/* Top Bar: Title + Segmented Control */}
+          {/* Top Bar: Title */}
           <div className="discovery-top-bar">
             <div className="discovery-badge-wrap">
               <div className="discovery-icon-badge">
@@ -351,25 +252,6 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
               <span className="discovery-section-label">
                 KEYWORD SEARCH FILTERS
               </span>
-            </div>
-
-            <div className="discovery-toggle-pill">
-              <button
-                onClick={() => setSearchType("keyword")}
-                className={`discovery-toggle-btn ${searchType === "keyword" ? "active" : ""}`}
-                type="button"
-              >
-                <Search size={13} />
-                <span>Keyword</span>
-              </button>
-              <button
-                onClick={() => setSearchType("channel")}
-                className={`discovery-toggle-btn ${searchType === "channel" ? "active" : ""}`}
-                type="button"
-              >
-                <Users size={13} />
-                <span>Channel</span>
-              </button>
             </div>
           </div>
 
@@ -441,9 +323,8 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
             <div className="discovery-filters-grid">
               {/* Region */}
               <div
-                className={`discovery-filter-item ${
-                  filters.regionCode !== "IN" ? "is-active" : ""
-                }`}
+                className={`discovery-filter-item ${filters.regionCode !== "IN" ? "is-active" : ""
+                  }`}
               >
                 <div className="discovery-filter-item-head">
                   <span className="discovery-filter-micro-icon region">
@@ -475,9 +356,8 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
 
               {/* Sort By */}
               <div
-                className={`discovery-filter-item ${
-                  filters.sortBy !== "relevance" ? "is-active" : ""
-                }`}
+                className={`discovery-filter-item ${filters.sortBy !== "relevance" ? "is-active" : ""
+                  }`}
               >
                 <div className="discovery-filter-item-head">
                   <span className="discovery-filter-micro-icon sort">
@@ -501,11 +381,10 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
 
               {/* Min Views */}
               <div
-                className={`discovery-filter-item ${
-                  Boolean(filters.minViews && Number(filters.minViews) > 0)
-                    ? "is-active"
-                    : ""
-                }`}
+                className={`discovery-filter-item ${Boolean(filters.minViews && Number(filters.minViews) > 0)
+                  ? "is-active"
+                  : ""
+                  }`}
               >
                 <div className="discovery-filter-item-head">
                   <span className="discovery-filter-micro-icon views">
@@ -529,9 +408,8 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
 
               {/* Min Subscribers */}
               <div
-                className={`discovery-filter-item ${
-                  filters.minSubscribers !== "1000" ? "is-active" : ""
-                }`}
+                className={`discovery-filter-item ${filters.minSubscribers !== "1000" ? "is-active" : ""
+                  }`}
               >
                 <div className="discovery-filter-item-head">
                   <span className="discovery-filter-micro-icon subscribers">
@@ -560,9 +438,8 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
 
               {/* Date Filter */}
               <div
-                className={`discovery-filter-item ${
-                  filters.dateRange !== "none" ? "is-active" : ""
-                }`}
+                className={`discovery-filter-item ${filters.dateRange !== "none" ? "is-active" : ""
+                  }`}
               >
                 <div className="discovery-filter-item-head">
                   <span className="discovery-filter-micro-icon date">
@@ -592,9 +469,8 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
 
               {/* Max Results */}
               <div
-                className={`discovery-filter-item ${
-                  filters.maxResults !== "100" ? "is-active" : ""
-                }`}
+                className={`discovery-filter-item ${filters.maxResults !== "100" ? "is-active" : ""
+                  }`}
               >
                 <div className="discovery-filter-item-head">
                   <span className="discovery-filter-micro-icon max">
@@ -626,8 +502,10 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
               <h5
                 style={{
                   margin: 0,
-                  fontSize: "0.88rem",
-                  fontWeight: "700",
+                  fontFamily: "var(--font-primary)",
+                  fontSize: "var(--font-size-md)",
+                  fontWeight: 600,
+                  lineHeight: 1.4,
                   color: "#85242B",
                 }}
               >
@@ -706,8 +584,9 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
                 <div style={{ marginTop: "14px" }}>
                   <div
                     style={{
-                      fontSize: "0.74rem",
-                      fontWeight: "600",
+                      fontFamily: "var(--font-primary)",
+                      fontSize: "var(--font-size-sm)",
+                      fontWeight: 500,
                       color: "#7a7169",
                       marginBottom: "10px",
                       display: "flex",
@@ -785,10 +664,11 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
                   <div>
                     <div
                       style={{
-                        fontSize: "0.78rem",
-                        fontWeight: "600",
+                        fontSize: "var(--font-size-base)",
+                        fontWeight: 500,
+                        lineHeight: 1.5,
                         color: "#1d1d1d",
-                        fontFamily: '"Plus Jakarta Sans", sans-serif',
+                        fontFamily: "var(--font-primary)",
                         marginBottom: "2px",
                       }}
                     >
@@ -798,9 +678,10 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
                     </div>
                     <div
                       style={{
-                        fontSize: "0.70rem",
+                        fontSize: "var(--font-size-sm)",
+                        lineHeight: 1.4,
                         color: "#7a7169",
-                        fontFamily: '"Plus Jakarta Sans", sans-serif',
+                        fontFamily: "var(--font-primary)",
                       }}
                     >
                       You can view and analyze the previously saved videos directly on the YouTube Data page.
@@ -820,11 +701,12 @@ const YouTubeTableKeywordCampaign = ({ searchType, setSearchType }) => {
                     color: "#ffffff",
                     border: "none",
                     borderRadius: "6px",
-                    fontFamily: '"Plus Jakarta Sans", sans-serif',
-                    fontSize: "0.72rem",
-                    fontWeight: "700",
-                    letterSpacing: "0.03em",
-                    textTransform: "uppercase",
+                    fontFamily: "var(--font-primary)",
+                    fontSize: "var(--font-size-sm)",
+                    fontWeight: 600,
+                    lineHeight: 1.4,
+                    letterSpacing: "normal",
+                    textTransform: "none",
                     cursor: "pointer",
                     boxShadow: "0 1px 4px rgba(37, 99, 235, 0.25)",
                     transition: "all 0.15s ease",

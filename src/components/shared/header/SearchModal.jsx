@@ -105,7 +105,7 @@ const SearchModal = ({
             background: colors.background,
             border: `1px solid ${colors.border}`,
             boxShadow: colors.shadow,
-            fontFamily: "'Plus Jakarta Sans', sans-serif",
+            fontFamily: "var(--font-primary)",
           }}
         >
           {/* Header */}
@@ -151,10 +151,11 @@ const SearchModal = ({
               style={{
                 margin: "0 0 12px 0",
                 color: colors.text,
-                fontWeight: 700,
-                fontSize: "14px",
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
-                letterSpacing: "-0.01em",
+                fontWeight: 600,
+                fontSize: "var(--font-size-lg)",
+                lineHeight: 1.4,
+                fontFamily: "var(--font-primary)",
+                letterSpacing: "var(--letter-spacing-section)",
               }}
             >
               Select Campaign
@@ -185,12 +186,13 @@ const SearchModal = ({
                   borderRadius: "8px",
                   border: `1px solid ${colors.border}`,
                   background: colors.background,
-                  fontSize: "12.5px",
-                  fontWeight: 500,
+                  fontSize: "var(--font-size-base)",
+                  fontWeight: 400,
+                  lineHeight: 1.4,
                   outline: "none",
                   transition: "all 0.15s ease",
                   color: colors.text,
-                  fontFamily: "'Plus Jakarta Sans', sans-serif",
+                  fontFamily: "var(--font-primary)",
                 }}
                 onFocus={(e) => {
                   e.target.style.borderColor = colors.accent;
@@ -242,7 +244,7 @@ const SearchModal = ({
                   size={28}
                   style={{ marginBottom: "10px", opacity: 0.4 }}
                 />
-                <p style={{ fontSize: "13px", fontWeight: 500, margin: 0 }}>
+                <p style={{ fontSize: "var(--font-size-base)", fontWeight: 500, margin: 0 }}>
                   No campaigns found
                 </p>
               </div>
@@ -269,8 +271,9 @@ const SearchModal = ({
                 borderRadius: "8px",
                 border: "1px solid #2563eb",
                 fontWeight: 600,
-                fontSize: "12.5px",
-                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontSize: "var(--font-size-sm)",
+                lineHeight: 1.4,
+                fontFamily: "var(--font-primary)",
                 cursor: !tempAudience ? "not-allowed" : "pointer",
                 transition: "all 0.15s ease",
                 opacity: !tempAudience ? 0.5 : 1,
@@ -349,20 +352,23 @@ const AudienceCard = ({ title, subTitle, onSelect, isSelected }) => {
       )}
       <div
         style={{
-          fontWeight: 600,
+          fontWeight: 500,
           color: isSelected ? "#0c45c2" : "#1d1d1d",
-          fontSize: "13px",
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
+          fontSize: "var(--font-size-base)",
+          lineHeight: 1.4,
+          fontFamily: "var(--font-primary)",
         }}
       >
         {title}
       </div>
       <div
         style={{
-          fontSize: "11.5px",
+          fontSize: "var(--font-size-xs)",
           color: isSelected ? "#2563eb" : "#5c5550",
-          fontWeight: 500,
-          fontFamily: "'Plus Jakarta Sans', sans-serif",
+          fontWeight: 400,
+          lineHeight: 1.4,
+          letterSpacing: "var(--letter-spacing-mono)",
+          fontFamily: "var(--font-mono)",
         }}
       >
         {subTitle}

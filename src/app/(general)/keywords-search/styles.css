@@ -28,18 +28,21 @@
 }
 
 .discovery-section-heading h2 {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
   color: #1d1d1d;
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--letter-spacing-heading);
 }
 
 .discovery-section-caption {
-  font-size: 0.74rem;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
   color: #7a7169;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
   margin-top: 2px;
   display: block;
 }
@@ -60,10 +63,11 @@
   padding: 5px 12px;
   border-radius: 4px;
   border: none;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
+  letter-spacing: normal;
   cursor: pointer;
   transition: all 0.15s ease;
   display: inline-flex;
@@ -140,52 +144,13 @@
 }
 
 .discovery-section-label {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-section);
   color: #1d1d1d;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--letter-spacing-section);
   text-transform: none;
-}
-
-/* Card Inner Segmented Control Pill Switch */
-.discovery-toggle-pill {
-  display: inline-flex;
-  align-items: center;
-  background-color: #fafaf7;
-  border: 1px solid #eee1d4;
-  border-radius: 6px;
-  padding: 2px;
-  gap: 3px;
-}
-
-.discovery-toggle-btn {
-  padding: 4px 10px;
-  border-radius: 4px;
-  border: none;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.70rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: transparent;
-  color: #6a6259;
-}
-
-.discovery-toggle-btn.active {
-  background: #2563eb;
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
-  font-weight: 600;
-}
-
-.discovery-toggle-btn:not(.active):hover {
-  background-color: #f2e9df;
-  color: #1d1d1d;
 }
 
 /* =========================================================
@@ -223,9 +188,10 @@
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
   border-radius: 6px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-control);
   color: #1d1d1d;
   transition: all 0.15s ease;
   outline: none;
@@ -244,8 +210,8 @@
 
 .discovery-search-input::placeholder {
   color: #a89f94;
-  font-weight: 400;
-  font-size: 0.76rem;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-sm);
 }
 
 /* Primary Search CTA Button — Royal Blue */
@@ -256,11 +222,12 @@
   color: #ffffff;
   border: none;
   border-radius: 6px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
+  letter-spacing: normal;
+  text-transform: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -331,24 +298,25 @@
 }
 
 .discovery-filters-title {
-  font-family: "DM Mono", monospace;
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--letter-spacing-mono);
   color: #7a7169;
 }
 
 .discovery-filters-badge {
-  font-family: "DM Mono", monospace;
-  font-size: 0.60rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
   padding: 1px 6px;
   border-radius: 4px;
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
   color: #7a7169;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-mono);
   text-transform: uppercase;
   transition: all 0.15s ease;
 }
@@ -364,10 +332,11 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-control);
+  letter-spacing: normal;
   padding: 3px 8px;
   border-radius: 4px;
   border: 1px solid #eee1d4;
@@ -407,6 +376,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
+
   .discovery-filters-grid.channel-filters-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -416,13 +386,16 @@
   .discovery-hero-row {
     flex-direction: column;
   }
+
   .discovery-search-btn {
     width: 100%;
   }
+
   .discovery-filters-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
+
   .discovery-filters-grid.channel-filters-grid {
     grid-template-columns: 1fr;
   }
@@ -502,12 +475,13 @@
 }
 
 .discovery-filter-label {
-  font-family: "DM Mono", monospace;
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-compact);
   color: #7a7169;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--letter-spacing-mono);
   margin: 0;
   flex: 1;
   white-space: nowrap;
@@ -516,15 +490,15 @@
 }
 
 .discovery-filter-pill {
-  font-family: "DM Mono", monospace;
-  font-size: 0.54rem;
-  font-weight: 700;
-  padding: 1px 4px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: 1px 5px;
   border-radius: 3px;
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
   color: #a3998f;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--letter-spacing-mono);
   text-transform: uppercase;
 }
 
@@ -546,8 +520,8 @@
   z-index: 1;
 }
 
-.discovery-input-wrap .discovery-input-icon + .discovery-compact-input,
-.discovery-input-wrap .discovery-input-icon + .discovery-compact-select {
+.discovery-input-wrap .discovery-input-icon+.discovery-compact-input,
+.discovery-input-wrap .discovery-input-icon+.discovery-compact-select {
   padding-left: 26px;
 }
 
@@ -559,9 +533,10 @@
   background-color: #fafaf7;
   border: 1px solid #eee1d4;
   border-radius: 6px;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.76rem;
-  font-weight: 500;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-control);
   color: #1d1d1d;
   outline: none;
   transition: all 0.15s ease;
@@ -598,8 +573,8 @@
 .discovery-compact-select option {
   background-color: #ffffff;
   color: #1d1d1d;
-  font-weight: 500;
-  font-size: 0.74rem;
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
   padding: 6px 8px;
 }
 
@@ -624,9 +599,11 @@
   border: 1px solid #eee1d4;
   border-radius: 5px;
   padding: 4px 10px;
-  font-family: "DM Mono", monospace;
-  font-size: 0.70rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-compact);
+  letter-spacing: var(--letter-spacing-mono);
   color: #1d1d1d;
   cursor: pointer;
   display: inline-flex;
@@ -645,153 +622,4 @@
 
 .discovery-suggestion-chip:hover svg {
   color: #ffffff !important;
-}
-
-/* =========================================================
-   AI SEARCH LOADER COMPONENT
-   ========================================================= */
-
-.ai-loader-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px 16px;
-  width: 100%;
-}
-
-.ai-loader-card {
-  width: 100%;
-  max-width: 440px;
-  background-color: #ffffff;
-  border: 1px solid #eee1d4;
-  border-radius: 8px;
-  padding: 24px;
-  box-shadow: 0 16px 40px rgba(50, 48, 47, 0.08);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.ai-loader-icon-wrap {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 14px;
-}
-
-.ai-loader-pulse {
-  width: 46px;
-  height: 46px;
-  border-radius: 8px;
-  background: #2563eb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: ai-pulse 2s infinite;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-}
-
-.ai-loader-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.90rem;
-  font-weight: 700;
-  color: #1d1d1d;
-  margin-bottom: 4px;
-  letter-spacing: -0.01em;
-}
-
-.ai-loader-status {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.72rem;
-  color: #7a7169;
-  margin-bottom: 16px;
-}
-
-.ai-loader-counter-box {
-  margin-bottom: 14px;
-}
-
-.ai-loader-counter-badge {
-  font-family: "DM Mono", monospace;
-  font-size: 0.70rem;
-  font-weight: 700;
-  color: #2563eb;
-  background-color: #fafaf7;
-  border: 1px solid #eee1d4;
-  padding: 3px 10px;
-  border-radius: 4px;
-  display: inline-block;
-  letter-spacing: 0.04em;
-}
-
-.ai-loader-track {
-  width: 100%;
-  height: 5px;
-  background-color: #fafaf7;
-  border: 1px solid #eee1d4;
-  border-radius: 4px;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-
-.ai-loader-fill {
-  height: 100%;
-  background: #2563eb;
-  border-radius: 4px;
-  transition: width 0.35s ease-out;
-}
-
-.ai-loader-percent-wrap,
-.ai-loader-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-family: "DM Mono", monospace;
-  font-size: 0.68rem;
-  color: #7a7169;
-  font-weight: 600;
-}
-
-.ai-loader-counter-label {
-  font-family: "DM Mono", monospace;
-  font-size: 0.64rem;
-  color: #7a7169;
-  margin-top: 5px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.ai-loader-shimmer {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.4) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  animation: shimmer 1.8s infinite;
-}
-
-@keyframes ai-pulse {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-  }
-  50% {
-    transform: scale(1.05);
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
 }
