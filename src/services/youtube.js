@@ -101,7 +101,24 @@ const pollSearchJob = async (ids, filters, onProgress) => {
           ? Math.max(Number(filters.maxResults), 1)
           : 50;
 
-        // Final results from the results endpoint
+        // For keyword search jobs, trust the SearchJob result directly (no DB fallback override)
+        if (jobData?.type === "query") {
+          const videoResults = Array.isArray(jobData.searchResults)
+            ? jobData.searchResults.slice(0, limitToRequest)
+            : [];
+          const summary = jobData.resultSummary || {};
+          const similarQueries = summary.similarQueries || [];
+
+          return {
+            results: videoResults,
+            job: jobData,
+            resultSummary: summary,
+            similarQueries,
+            unfilteredDbCount: 0,
+          };
+        }
+
+        // Fallback for channel search / jobs without type === "query"
         const queryRes = await getQueryResults({
           ...filters,
           limit: limitToRequest,

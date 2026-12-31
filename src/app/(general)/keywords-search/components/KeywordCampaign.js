@@ -51,6 +51,7 @@ const YouTubeTableKeywordCampaign = () => {
   const [originalQuery, setOriginalQuery] = useState("");
   const [triedQueries, setTriedQueries] = useState(new Set());
   const [unfilteredDbCount, setUnfilteredDbCount] = useState(0);
+  const [belowThresholdInfo, setBelowThresholdInfo] = useState(null);
   const [hasSearched, setHasSearched] = useState(false);
   const [filters, setFilters] = useState({
     query: "",
@@ -126,6 +127,7 @@ const YouTubeTableKeywordCampaign = () => {
 
     setLoading(true);
     setHasSearched(true);
+    setBelowThresholdInfo(null);
     setJobProgress({
       processed: 0,
       total: activeFilters.maxResults || 100,
@@ -160,12 +162,14 @@ const YouTubeTableKeywordCampaign = () => {
           : res?.resultSummary?.unfilteredDbCount !== undefined
             ? res.resultSummary.unfilteredDbCount
             : 0;
+      const isBelowThreshold = Boolean(res?.resultSummary?.belowThreshold);
 
-      if (videoList.length > 0) {
+      if (videoList.length > 0 && !isBelowThreshold) {
         setVideos(videoList);
         setSimilarQueries([]);
         setAllSuggestions([]);
         setUnfilteredDbCount(0);
+        setBelowThresholdInfo(null);
 
         const targetQuery = (effectiveOriginalQuery || currentQuery || "").trim();
         const uid = filters.userId || session?.user?.id;
@@ -176,8 +180,20 @@ const YouTubeTableKeywordCampaign = () => {
         router.push("/youtube-data");
         return;
       } else {
-        // Zero videos found -> Stay on keyword search page and show suggestions
+        // 0 videos OR < 20% threshold (saved to DB) -> stay here and show status + suggested keywords
         setVideos([]);
+        setBelowThresholdInfo(
+          isBelowThreshold
+            ? {
+                savedCount: res?.resultSummary?.savedCount ?? videoList.length,
+                targetCount: res?.resultSummary?.targetCount || activeFilters.maxResults,
+                minRequiredCount:
+                  res?.resultSummary?.minRequiredCount ||
+                  Math.ceil((Number(activeFilters.maxResults) || 50) * 0.2),
+                query: currentQuery,
+              }
+            : null,
+        );
         setAllSuggestions((prev) => {
           if (prev && prev.length > 0) return prev;
           return suggestions;
@@ -494,23 +510,55 @@ const YouTubeTableKeywordCampaign = () => {
           </div>
         </div>
 
-        {/* No Videos Found / Query Expansion Suggestions */}
+        {/* No Videos / Below-Threshold Notice & Query Expansion Suggestions */}
         {hasSearched && videos.length === 0 && !loading && (
           <div className="discovery-suggestions-box">
-            <div className="d-flex align-items-center gap-2 mb-2">
-              <AlertCircle size={18} color="#85242B" />
-              <h5
-                style={{
-                  margin: 0,
-                  fontFamily: "var(--font-primary)",
-                  fontSize: "var(--font-size-md)",
-                  fontWeight: 600,
-                  lineHeight: 1.4,
-                  color: "#85242B",
-                }}
-              >
-                No videos found for &quot;{filters.query}&quot;
-              </h5>
+            <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+              <div className="d-flex align-items-center gap-2">
+                {belowThresholdInfo ? (
+                  <Database size={18} color="#2563eb" />
+                ) : (
+                  <AlertCircle size={18} color="#85242B" />
+                )}
+                <h5
+                  style={{
+                    margin: 0,
+                    fontFamily: "var(--font-primary)",
+                    fontSize: "var(--font-size-md)",
+                    fontWeight: 600,
+                    lineHeight: 1.4,
+                    color: belowThresholdInfo ? "#1d1d1d" : "#85242B",
+                  }}
+                >
+                  {belowThresholdInfo
+                    ? `Only ${belowThresholdInfo.savedCount} video${belowThresholdInfo.savedCount === 1 ? "" : "s"} matched and saved for "${belowThresholdInfo.query || filters.query}" — try related keywords below or adjust your filters for more results`
+                    : `No videos found for "${filters.query}"`}
+                </h5>
+              </div>
+
+              {belowThresholdInfo && (
+                <button
+                  type="button"
+                  onClick={handleViewUnfilteredData}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
+                    padding: "5px 12px",
+                    background: "#eff6ff",
+                    color: "#2563eb",
+                    border: "1px solid #bfdbfe",
+                    borderRadius: "6px",
+                    fontFamily: "var(--font-primary)",
+                    fontSize: "var(--font-size-xs)",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  <span>View Saved in YouTube Data</span>
+                  <ExternalLink size={12} />
+                </button>
+              )}
             </div>
 
             {(() => {
